@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mabin Computer — Online Store (Concept Demo)</title>
+<meta name="description" content="Concept demo of an online store for Mabin Computer: laptops, gaming, routers, printers and accessories with bKash, Nagad and cash on delivery.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar">Concept demo prepared for Mabin Computer · Prices, stock and checkout are sample data · No real orders or payments</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#top" aria-label="Mabin Computer home">
+      <span class="logo-mark">MC</span>
+      <span class="logo-text">MABIN <b>COMPUTER</b></span>
+    </a>
+    <form class="search" onsubmit="event.preventDefault();applySearch()">
+      <input id="q" type="search" placeholder="Search laptops, routers, printers…" aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="top-actions">
+      <button class="lang" id="langBtn" type="button" title="Switch language">বাংলা</button>
+      <a href="#builder">PC Builder</a>
+      <a href="#service">Service</a>
+      <button class="cart-btn" type="button" onclick="openCart()" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+    </nav>
+  </div>
+  <div class="catbar">
+    <div class="wrap catbar-inner" id="catbar"></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="pill" data-i18n="heroPill">Genuine ASUS · ROG · TP-Link · Epson products</span>
+        <h1 data-i18n="heroTitle">Your trusted neighbourhood computer shop — now open 24/7 online</h1>
+        <p data-i18n="heroSub">Original laptops, gaming gear, routers and printers with official warranty. Pay with bKash, Nagad, card or cash on delivery. Same-day pickup from our shop.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#shop" data-i18n="shopNow">Shop now</a>
+          <a class="btn ghost" href="#builder" data-i18n="buildPc">Build your PC</a>
+        </div>
+        <ul class="trust">
+          <li>✅ <span data-i18n="t1">Official warranty</span></li>
+          <li>🚚 <span data-i18n="t2">Nationwide delivery</span></li>
+          <li>💵 <span data-i18n="t3">Cash on delivery</span></li>
+          <li>🛠️ <span data-i18n="t4">In-house service centre</span></li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/storefront.jpg" alt="Mabin Computer shop front at night with illuminated signage">
+        <div class="photo-tag">📍 <span data-i18n="visit">Visit our shop · Pick up the same day</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deals wrap">
+    <div class="deal-card d1"><b>ROG Gaming Week</b><span>Up to ৳8,000 off gaming laptops</span></div>
+    <div class="deal-card d2"><b>Wi-Fi 6 Upgrade</b><span>Free setup with any router</span></div>
+    <div class="deal-card d3"><b>Printer + Ink Combo</b><span>Save ৳1,500 on EcoTank bundles</span></div>
+    <div class="deal-card d4"><b>EMI 0%</b><span>3–12 months on selected cards</span></div>
+  </section>
+
+  <section id="shop" class="wrap shop">
+    <div class="shop-head">
+      <h2 id="shopTitle">All products</h2>
+      <div class="shop-tools">
+        <select id="sort" aria-label="Sort products" onchange="render()">
+          <option value="pop">Popular</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="builder" class="builder">
+    <div class="wrap">
+      <h2>PC Builder</h2>
+      <p class="muted">Choose each part. We check compatibility and assemble it in our shop for free.</p>
+      <div class="builder-grid">
+        <div class="builder-parts" id="parts"></div>
+        <aside class="builder-sum">
+          <h3>Your build</h3>
+          <ul id="buildList"></ul>
+          <div class="build-total">Total <b id="buildTotal">৳0</b></div>
+          <div class="compat" id="compat">Pick a CPU and motherboard to check compatibility</div>
+          <button class="btn primary full" type="button" onclick="addBuild()">Add build to cart</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" class="wrap service">
+    <div class="service-copy">
+      <h2>Book a repair or service</h2>
+      <p class="muted">Laptop servicing, OS installation, printer repair and router setup. Get a ticket number and track status online.</p>
+      <ol class="steps">
+        <li><b>Book</b> online in 30 seconds</li>
+        <li><b>Drop off</b> or request pickup</li>
+        <li><b>Track</b> diagnosis and repair status</li>
+        <li><b>Collect</b> with a service warranty</li>
+      </ol>
+    </div>
+    <form class="service-form" onsubmit="bookService(event)">
+      <label>Device type
+        <select id="svcDevice"><option>Laptop</option><option>Desktop PC</option><option>Printer</option><option>Router / Network</option></select>
+      </label>
+      <label>Problem
+        <select id="svcIssue"><option>Running slow / virus</option><option>Display / keyboard</option><option>Not powering on</option><option>Windows installation</option><option>Other</option></select>
+      </label>
+      <label>Preferred date <input type="date" id="svcDate" required></label>
+      <button class="btn primary full" type="submit">Get a service ticket</button>
+      <div class="ticket" id="ticket" hidden></div>
+    </form>
+  </section>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div><span>🏪</span><b>Real shop, real people</b><p>Buy online, pick up in store or get it delivered.</p></div>
+      <div><span>🔒</span><b>Genuine products</b><p>Sourced from official distributors with warranty cards.</p></div>
+      <div><span>💬</span><b>WhatsApp support</b><p>Ask a question before you buy and get a quick reply.</p></div>
+      <div><span>⭐</span><b>Loyalty points</b><p>Earn points on every purchase and redeem on accessories.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="logo light"><span class="logo-mark">MC</span><span class="logo-text">MABIN <b>COMPUTER</b></span></div>
+      <p class="muted-light">Laptops · Gaming · Networking · Printers · Accessories · Service centre</p>
+    </div>
+    <div>
+      <b>Contact</b>
+      <p class="muted-light">📞 01712-221470 · 01812-221470<br>✉️ mabincomputer@gmail.com</p>
+    </div>
+    <div>
+      <b>We accept</b>
+      <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>VISA</span><span>Mastercard</span><span>COD</span></div>
+    </div>
+  </div>
+  <div class="wrap copy">Concept demo, not a live store. Designed as a proposal for Mabin Computer.</div>
+</footer>
+
+<a class="wa-float" href="#" onclick="event.preventDefault();toast('Demo: this opens a WhatsApp chat with the shop')" aria-label="Chat on WhatsApp">💬</a>
+
+<div class="drawer-bg" id="drawerBg" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your cart</h3><button type="button" onclick="closeCart()" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
+    <div class="row"><span>Delivery</span><select id="ship" onchange="renderCart()"><option value="0">Shop pickup — Free</option><option value="80">Inside city — ৳80</option><option value="150">Outside city — ৳150</option></select></div>
+    <div class="row total"><span>Total</span><b id="grandTotal">৳0</b></div>
+    <div class="paygrid" id="payMethods">
+      <label><input type="radio" name="pm" value="bKash" checked> bKash</label>
+      <label><input type="radio" name="pm" value="Nagad"> Nagad</label>
+      <label><input type="radio" name="pm" value="Card"> Card</label>
+      <label><input type="radio" name="pm" value="Cash on delivery"> COD</label>
+    </div>
+    <button class="btn primary full" type="button" onclick="checkout()">Place demo order</button>
+  </div>
+</aside>
+
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="big">🎉</div>
+    <h3>Demo order placed</h3>
+    <p id="orderMsg"></p>
+    <p class="muted small">In the live store the customer gets an SMS confirmation and the shop gets the order on its dashboard.</p>
+    <button class="btn primary" type="button" onclick="document.getElementById('modalBg').hidden=true">Continue shopping</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
