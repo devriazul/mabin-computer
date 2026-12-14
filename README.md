@@ -2,7 +2,7 @@
 
 Concept online store for **Mabin Computer, Shariatpur Sadar**, set up to make it the first computer shop in Shariatpur that takes orders online. Includes the proposal deck.
 
-Designed and developed by **[Devriazul](https://github.com/devriazul)**.
+Designed and developed by **[Devriazul](https://devriazul.pro.bd)** (Riazul Islam).
 
 **Live demo:** https://devriazul.github.io/mabin-computer/
 

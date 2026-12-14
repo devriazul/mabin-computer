@@ -12,9 +12,9 @@ const ROOT = "/Users/riazul/Desktop/Mabin Computer";
 const OUT = ROOT + "/deck/Mabin-Computer-Digital-Store-Proposal.pptx";
 const DEMO_URL = "devriazul.github.io/mabin-computer";
 const ME = {
-  name: "Riazul", brand: "Devriazul",
+  name: "Riazul Islam", brand: "Devriazul",
   email: "dev.riazul@gmail.com", phone: "01722-754100", wa: "https://wa.me/8801722754100",
-  github: "github.com/devriazul",
+  github: "github.com/devriazul", web: "devriazul.pro.bd",
   addr1: "4B, Ground Floor, Muktijoddha Complex", addr2: "Bhedarganj, Shariatpur",
 };
 
@@ -94,7 +94,7 @@ async function icon(Comp, color, size = 256) {
   });
 
   const IC = {};
-  const ICONS = { store: fa.FaStore, cart: fa.FaShoppingCart, mobile: fa.FaMobileAlt, cog: fa.FaTools, desktop: fa.FaDesktop, lang: fa.FaLanguage, wa: fa.FaWhatsapp, search: fa.FaSearch, chart: fa.FaChartLine, box: fa.FaBoxes, sms: fa.FaSms, users: fa.FaUsers, fb: fa.FaFacebookF, google: fa.FaGoogle, star: fa.FaStar, check: fa.FaCheck, times: fa.FaTimes, map: fa.FaMapMarkerAlt, bolt: fa.FaBolt, tag: fa.FaTag, mail: fa.FaEnvelope, phone: fa.FaPhoneAlt, github: fa.FaGithub, code: fa.FaCode, paint: fa.FaPaintBrush, plug: fa.FaPlug, headset: fa.FaHeadset };
+  const ICONS = { store: fa.FaStore, cart: fa.FaShoppingCart, mobile: fa.FaMobileAlt, cog: fa.FaTools, desktop: fa.FaDesktop, lang: fa.FaLanguage, wa: fa.FaWhatsapp, search: fa.FaSearch, chart: fa.FaChartLine, box: fa.FaBoxes, sms: fa.FaSms, users: fa.FaUsers, fb: fa.FaFacebookF, google: fa.FaGoogle, star: fa.FaStar, check: fa.FaCheck, times: fa.FaTimes, map: fa.FaMapMarkerAlt, bolt: fa.FaBolt, tag: fa.FaTag, mail: fa.FaEnvelope, phone: fa.FaPhoneAlt, github: fa.FaGithub, globe: fa.FaGlobe, code: fa.FaCode, paint: fa.FaPaintBrush, plug: fa.FaPlug, headset: fa.FaHeadset };
   for (const [k, Comp] of Object.entries(ICONS)) IC[k] = await icon(Comp, HEX.white);
 
   const circleIcon = (s, data, x, y, d, fill, name) => {
@@ -115,7 +115,7 @@ async function icon(Comp, color, size = 256) {
     [
       [IC.mail, ME.email, "mailto:" + ME.email],
       [IC.wa, ME.phone + "  (WhatsApp / phone)", ME.wa],
-      [IC.github, ME.github, "https://" + ME.github],
+      [IC.globe, ME.web, "https://" + ME.web],
     ].forEach(([ic, label, url], i) => {
       const yy = y + i * gap;
       circleIcon(s, ic, x, yy, 0.42, i === 1 ? HEX.red : (dark ? HEX.char2 : HEX.black), "Contact " + (i + 1));
@@ -142,8 +142,9 @@ async function icon(Comp, color, size = 256) {
   devLogo(s, M, 6.2, 0.4, true);
   txt(s, [
     { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, breakLine: true } },
-    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white } },
-  ], { x: M + 1.8, y: 6.15, w: 3.6, h: 0.55, fontSize: 13, valign: "middle" });
+    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, breakLine: true } },
+    { text: ME.web, options: { hyperlink: { url: "https://" + ME.web }, color: HEX.white, bold: true } },
+  ], { x: M + 1.8, y: 6.05, w: 3.6, h: 0.8, fontSize: 13, valign: "middle" });
   // product showcase panel (official product photos on white)
   s.addShape(pres.shapes.RECTANGLE, { x: 7.05, y: 0.6, w: 5.68, h: 6.3, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Product showcase panel" });
   s.addImage({ path: P(4), x: 7.8, y: 1.2, w: 4.2, h: 3.29, objectName: "ROG Strix laptop", altText: "ASUS ROG Strix G16 laptop" });
@@ -386,16 +387,16 @@ async function icon(Comp, color, size = 256) {
   s.addText("Who will build your store", { placeholder: "title" });
   // left: identity card
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
-  devLogo(s, M + 0.4, 2.35, 0.62, true);
-  txt(s, ME.name, { x: M + 0.4, y: 3.25, w: 3.8, h: 0.55, fontSize: 28, bold: true, color: HEX.white });
-  txt(s, "WEB DEVELOPER · DEVRIAZUL", { x: M + 0.4, y: 3.8, w: 3.8, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.red });
-  txt(s, "I design and build websites and online stores. I made this Mabin Computer demo, logo and proposal from scratch, so you can see the result before you pay for anything.", { x: M + 0.4, y: 4.2, w: 3.8, h: 1.15, fontSize: 14, color: HEX.mutedDk });
+  devLogo(s, M + 0.4, 2.3, 0.6, true);
+  txt(s, ME.name, { x: M + 0.4, y: 3.05, w: 3.9, h: 0.5, fontSize: 26, bold: true, color: HEX.white });
+  txt(s, "PRINCIPAL SOFTWARE ENGINEER", { x: M + 0.4, y: 3.55, w: 3.9, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.red });
+  txt(s, "Full-stack engineer and system architect. I build online stores, custom CRMs, booking platforms and mobile apps for businesses in Bangladesh, the UK, Australia and Europe.", { x: M + 0.4, y: 3.92, w: 3.9, h: 1.15, fontSize: 13, color: HEX.mutedDk });
   txt(s, [
+    { text: ME.web, options: { hyperlink: { url: "https://" + ME.web }, color: HEX.red, bold: true, breakLine: true } },
     { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, bold: true, breakLine: true } },
     { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, bold: true, breakLine: true } },
-    { text: ME.addr1, options: { color: HEX.mutedDk, breakLine: true } },
-    { text: ME.addr2, options: { color: HEX.mutedDk } },
-  ], { x: M + 0.4, y: 5.4, w: 3.9, h: 1.1, fontSize: 13, valign: "middle", paraSpaceAfter: 2 });
+    { text: ME.addr1 + ", " + ME.addr2, options: { color: HEX.mutedDk } },
+  ], { x: M + 0.4, y: 5.15, w: 3.9, h: 1.35, fontSize: 12, valign: "top", paraSpaceAfter: 3 });
   // right: what I do
   txt(s, "WHAT I DO FOR MABIN", { x: 5.7, y: 1.95, w: 6, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   [
@@ -404,10 +405,21 @@ async function icon(Comp, color, size = 256) {
     [IC.plug, "Connect payments and delivery", "bKash, Nagad, cards, courier booking and SMS alerts"],
     [IC.headset, "Launch and support", "Google listing, Facebook shop, training and ongoing help after launch"],
   ].forEach((r, i) => {
-    const y = 2.45 + i * 1.05;
+    const y = 2.4 + i * 0.88;
     circleIcon(s, r[0], 5.7, y, 0.62, i === 0 ? HEX.red : HEX.black, r[1]);
     txt(s, r[1], { x: 6.5, y: y - 0.02, w: 6.2, h: 0.38, fontSize: 18, bold: true });
-    txt(s, r[2], { x: 6.5, y: y + 0.36, w: 6.2, h: 0.5, fontSize: 14, color: HEX.muted });
+    txt(s, r[2], { x: 6.5, y: y + 0.36, w: 6.2, h: 0.4, fontSize: 14, color: HEX.muted });
+  });
+  // proof row
+  [
+    ["45+", "projects delivered"],
+    ["Web · App · Cloud", "Laravel, Next.js, Flutter, AWS"],
+    ["Fixed price", "written scope, you own the code"],
+  ].forEach((st, i) => {
+    const x = 5.7 + i * 2.37;
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 5.95, w: 2.24, h: 0.7, fill: { color: HEX.paper }, line: { color: HEX.paper }, objectName: "Proof " + (i + 1) });
+    txt(s, st[0], { x: x + 0.15, y: 5.99, w: 2.0, h: 0.32, fontSize: 15, bold: true, color: i === 0 ? HEX.red : HEX.black });
+    txt(s, st[1], { x: x + 0.15, y: 6.3, w: 2.05, h: 0.28, fontSize: 10, color: HEX.muted });
   });
   s.addNotes("Introduce yourself briefly: who you are, that you built everything they've seen today, and how to reach you. Add years of experience or past projects here if you want to.");
 
@@ -429,7 +441,7 @@ async function icon(Comp, color, size = 256) {
   s.addShape(pres.shapes.RECTANGLE, { x: 7.55, y: 1.95, w: 5.18, h: 4.7, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Contact card" });
   txt(s, "CONTACT", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   devLogo(s, 7.95, 2.7, 0.55, false);
-  txt(s, ME.name + " · Web developer", { x: 7.95, y: 3.4, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: HEX.black });
+  txt(s, ME.name + " · Software engineer", { x: 7.95, y: 3.4, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: HEX.black });
   contactRows(s, 7.95, 3.85, false, 0.5, 15);
   s.addShape(pres.shapes.RECTANGLE, { x: 7.95, y: 6.1, w: 4.38, h: 0.4, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block closing" });
   txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 8.1, y: 6.1, w: 4.2, h: 0.4, fontSize: 12, color: HEX.white, valign: "middle" });
