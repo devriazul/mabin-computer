@@ -25,12 +25,12 @@ const HEX = {
 };
 const THEME = {
   name: "Devriazul",
-  headFontFace: "Nirmala UI",
-  bodyFontFace: "Nirmala UI",
+  headFontFace: "Kohinoor Bangla",
+  bodyFontFace: "Kohinoor Bangla",
   colors: { dk1: HEX.black, lt1: HEX.white, dk2: HEX.char, lt2: HEX.paper, accent1: HEX.red, accent2: HEX.char2, accent3: HEX.redD, accent4: "71717A", accent5: "D4D4D8", accent6: "52525B", hlink: HEX.red, folHlink: HEX.redD },
 };
 const MONO = "Courier New";
-const LBL = "Nirmala UI";
+const LBL = "Kohinoor Bangla";
 
 async function icon(Comp, color, size = 256) {
   const svg = RDS.renderToStaticMarkup(React.createElement(Comp, { color: "#" + color, size: String(size) }));
@@ -80,7 +80,7 @@ async function icon(Comp, color, size = 256) {
     title: "TITLE_DARK", background: { color: HEX.black },
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: M, y: 2.05, w: 6.1, h: 1.55, fontSize: 34, bold: true, fontFace: LBL, color: C.background1, valign: "top", align: "left" }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 16, fontFace: LBL, lineSpacingMultiple: 1.15, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 16, fontFace: LBL, lineSpacingMultiple: 1.0, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
     ],
   });
   pres.defineSlideMaster({
@@ -102,7 +102,7 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill }, line: { color: fill }, objectName: name + " circle" });
     s.addImage({ data, x: x + d * 0.27, y: y + d * 0.27, w: d * 0.46, h: d * 0.46, objectName: name + " icon", altText: name });
   };
-  const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, lineSpacingMultiple: 1.12, fontSize: 15, color: C.text1, valign: "top" }, o));
+  const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, lineSpacingMultiple: 1.0, fontSize: 15, color: C.text1, valign: "top" }, o));
   // Logo-inspired kicker: [ 01 ][ SECTION ] — black block + red block, monospace.
   const kicker = (s, num, label, dark, y = 0.42) => {
     const lw = 0.32 + label.length * 0.105;

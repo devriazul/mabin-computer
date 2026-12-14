@@ -3,13 +3,13 @@ src = open("/Users/riazul/Desktop/Mabin Computer/deck/build_deck.js", encoding="
 T = [
  # ---- code ----
  ('const OUT = ROOT + "/deck/Mabin-Computer-Digital-Store-Proposal.pptx";', 'const OUT = ROOT + "/deck/Mabin-Computer-Digital-Store-Proposal-Bangla.pptx";'),
- ('headFontFace: "Arial",', 'headFontFace: "Nirmala UI",'),
- ('bodyFontFace: "Calibri",', 'bodyFontFace: "Nirmala UI",'),
- ('const MONO = "Courier New";', 'const MONO = "Courier New";\nconst LBL = "Nirmala UI";'),
- ('const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0,', 'const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, lineSpacingMultiple: 1.12,'),
+ ('headFontFace: "Arial",', 'headFontFace: "Kohinoor Bangla",'),
+ ('bodyFontFace: "Calibri",', 'bodyFontFace: "Kohinoor Bangla",'),
+ ('const MONO = "Courier New";', 'const MONO = "Courier New";\nconst LBL = "Kohinoor Bangla";'),
+ ('const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0,', 'const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, lineSpacingMultiple: 1.0,'),
  ('h: 0.85, fontSize: 32, bold: true, color, valign: "middle"', 'h: 0.85, fontSize: 28, bold: true, fontFace: LBL, color, valign: "middle"'),
  ('w: 6.1, h: 1.55, fontSize: 40, bold: true,', 'w: 6.1, h: 1.55, fontSize: 34, bold: true, fontFace: LBL,'),
- ('h: 0.9, fontSize: 18, color: HEX.mutedDk,', 'h: 0.9, fontSize: 16, fontFace: LBL, lineSpacingMultiple: 1.15, color: HEX.mutedDk,'),
+ ('h: 0.9, fontSize: 18, color: HEX.mutedDk,', 'h: 0.9, fontSize: 16, fontFace: LBL, lineSpacingMultiple: 1.0, color: HEX.mutedDk,'),
  ('w: 5, h: 0.28, fontSize: 10, color: dark', 'w: 5, h: 0.28, fontSize: 10, fontFace: LBL, color: dark'),
  ('"+mn-lt"', 'LBL'),
  ('fontSize: 15, fontFace: "Calibri"', 'fontSize: 15, fontFace: LBL'),
