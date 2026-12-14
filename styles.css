@@ -499,3 +499,8 @@ body{letter-spacing:0}
   .deal-card b{font-size:.92rem}.deal-card span{font-size:.8rem}
 }
 .mnav button.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+/* mobile: product showcase first, then the headline */
+@media (max-width:900px){
+  .hero-stage{order:-1}
+  .hero-inner{padding-top:20px;gap:28px}
+}
