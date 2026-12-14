@@ -381,10 +381,35 @@ async function icon(Comp, color, size = 256) {
   txt(s, "মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
   s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
 
+  // ---------- 12. Monthly marketing ----------
+  s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
+  kicker(s, "11", "MARKETING", false);
+  s.addText("মাসিক মার্কেটিং: কাস্টমার যেন বারবার আসে", { placeholder: "title" });
+  [
+    ["Lite", 6000, ["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "দোকানের ব্র্যান্ডে প্রোডাক্ট আর অফারের ডিজাইন", "লোকাল SEO সাপোর্ট: Google Business Profile, Maps"], "START WITH THE BASICS"],
+    ["Premium", 12000, ["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "Reels আর শর্ট ভিডিও", "On-page SEO: প্রোডাক্ট পেজ, টাইটেল, স্পিড", "Off-page SEO: ব্যাকলিংক আর লোকাল লিস্টিং"], "MORE REACH, MORE SALES"],
+  ].forEach(([name, price, feats, foot], i) => {
+    const x = M + i * 6.17, y = 1.95, w = 5.96, h = 4.35, dk = i === 1;
+    const fg = dk ? HEX.white : HEX.black, mt = dk ? HEX.mutedDk : HEX.muted;
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: dk ? HEX.black : HEX.paper }, line: { color: dk ? HEX.black : HEX.paper }, objectName: "Marketing " + name });
+    txt(s, name, { x: x + 0.4, y: y + 0.3, w: 3, h: 0.45, fontSize: 22, bold: true, color: fg });
+    txt(s, [{ text: bdt(price), options: { bold: true, color: HEX.red } }, { text: " /মাস", options: { fontSize: 14, color: mt } }], { x: x + 0.4, y: y + 0.8, w: 5, h: 0.6, fontSize: 30, valign: "bottom" });
+    s.addShape(pres.shapes.LINE, { x: x + 0.4, y: y + 1.6, w: w - 0.8, h: 0, line: { color: dk ? HEX.char2 : HEX.line, width: 1 }, objectName: "Divider" });
+    feats.forEach((f, j) => {
+      const fy = y + 1.82 + j * 0.47;
+      circleIcon(s, IC.check, x + 0.4, fy, 0.3, dk ? HEX.red : HEX.black, name + " item " + (j + 1));
+      txt(s, f, { x: x + 0.85, y: fy - 0.04, w: w - 1.25, h: 0.38, fontSize: 14, color: fg, valign: "middle" });
+    });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + 0.4, y: y + h - 0.6, w: w - 0.8, h: 0.34, fill: { color: dk ? HEX.red : HEX.black }, line: { color: dk ? HEX.red : HEX.black }, objectName: "Marketing label" });
+    txt(s, foot, { x: x + 0.4, y: y + h - 0.6, w: w - 0.8, h: 0.34, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
+  });
+  txt(s, "যেকোনো ওয়েবসাইট প্যাকেজের সাথে নেওয়া যাবে, বিল মাসে মাসে।", { x: M, y: 6.48, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.muted });
+  s.addNotes("ওয়েবসাইট চালুর পর বিক্রি চালু রাখতে মাসিক মার্কেটিং। Lite মাসে ৳6,000: নিয়মিত পোস্ট আর লোকাল SEO। Premium মাসে ৳12,000: সাথে Reels, On-page আর Off-page SEO। Lite দিয়ে শুরু করে অর্ডার বাড়লে Premium-এ যেতে বলবেন।");
+
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Close" });
-  kicker(s, "11", "ABOUT ME", false);
+  kicker(s, "12", "ABOUT ME", false);
   s.addText("কে বানাবে আপনার স্টোর", { placeholder: "title" });
   // left: identity card
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
@@ -426,7 +451,7 @@ async function icon(Comp, color, size = 256) {
 
   // ---------- 13. Next steps + contact ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
-  kicker(s, "12", "NEXT STEPS", true);
+  kicker(s, "13", "NEXT STEPS", true);
   s.addText("চলুন, মাবিনকে অনলাইনে নিয়ে আসি", { placeholder: "title" });
   [
     ["একসাথে ডেমোটা দেখি", "দোকানে বসে ৩০ মিনিট, আপনার ফোনেই"],

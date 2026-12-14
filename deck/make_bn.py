@@ -176,6 +176,14 @@ T = [
  ('"Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price."', '"মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।"'),
  ('"All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Pro adds a branded Android and iOS app for repeat customers."',
   '"সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।"'),
+ # ---- marketing ----
+ ('"Monthly marketing: keep customers coming back"', '"মাসিক মার্কেটিং: কাস্টমার যেন বারবার আসে"'),
+ ('["Social media posts on Facebook and Instagram", "Product and offer designs in the shop\'s branding", "Local SEO support: Google Business Profile and Maps"]', '["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "দোকানের ব্র্যান্ডে প্রোডাক্ট আর অফারের ডিজাইন", "লোকাল SEO সাপোর্ট: Google Business Profile, Maps"]'),
+ ('["Social media posts on Facebook and Instagram", "Reels and short videos", "On-page SEO: product pages, titles and speed", "Off-page SEO: backlinks and local listings"]', '["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "Reels আর শর্ট ভিডিও", "On-page SEO: প্রোডাক্ট পেজ, টাইটেল, স্পিড", "Off-page SEO: ব্যাকলিংক আর লোকাল লিস্টিং"]'),
+ ('" /month"', '" /মাস"'),
+ ('"Marketing packages run alongside any website package and are billed monthly."', '"যেকোনো ওয়েবসাইট প্যাকেজের সাথে নেওয়া যাবে, বিল মাসে মাসে।"'),
+ ('"Monthly marketing keeps the store busy after launch. Lite at BDT 6,000/month covers regular posts and local SEO. Premium at BDT 12,000/month adds reels plus on-page and off-page SEO. Suggest starting with Lite and moving up once orders come in."',
+  '"ওয়েবসাইট চালুর পর বিক্রি চালু রাখতে মাসিক মার্কেটিং। Lite মাসে ৳6,000: নিয়মিত পোস্ট আর লোকাল SEO। Premium মাসে ৳12,000: সাথে Reels, On-page আর Off-page SEO। Lite দিয়ে শুরু করে অর্ডার বাড়লে Premium-এ যেতে বলবেন।"'),
  # ---- 12 ----
  ('"Who will build your store"', '"কে বানাবে আপনার স্টোর"'),
  ('"Full-stack engineer and system architect. I build online stores, custom CRMs, booking platforms and mobile apps for businesses in Bangladesh, the UK, Australia and Europe."',

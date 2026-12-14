@@ -380,10 +380,35 @@ async function icon(Comp, color, size = 256) {
   txt(s, "Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price.", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
   s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Pro adds a branded Android and iOS app for repeat customers.");
 
+  // ---------- 12. Monthly marketing ----------
+  s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
+  kicker(s, "11", "MARKETING", false);
+  s.addText("Monthly marketing: keep customers coming back", { placeholder: "title" });
+  [
+    ["Lite", 6000, ["Social media posts on Facebook and Instagram", "Product and offer designs in the shop's branding", "Local SEO support: Google Business Profile and Maps"], "START WITH THE BASICS"],
+    ["Premium", 12000, ["Social media posts on Facebook and Instagram", "Reels and short videos", "On-page SEO: product pages, titles and speed", "Off-page SEO: backlinks and local listings"], "MORE REACH, MORE SALES"],
+  ].forEach(([name, price, feats, foot], i) => {
+    const x = M + i * 6.17, y = 1.95, w = 5.96, h = 4.35, dk = i === 1;
+    const fg = dk ? HEX.white : HEX.black, mt = dk ? HEX.mutedDk : HEX.muted;
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: dk ? HEX.black : HEX.paper }, line: { color: dk ? HEX.black : HEX.paper }, objectName: "Marketing " + name });
+    txt(s, name, { x: x + 0.4, y: y + 0.3, w: 3, h: 0.45, fontSize: 22, bold: true, color: fg });
+    txt(s, [{ text: bdt(price), options: { bold: true, color: HEX.red } }, { text: " /month", options: { fontSize: 14, color: mt } }], { x: x + 0.4, y: y + 0.8, w: 5, h: 0.6, fontSize: 30, valign: "bottom" });
+    s.addShape(pres.shapes.LINE, { x: x + 0.4, y: y + 1.6, w: w - 0.8, h: 0, line: { color: dk ? HEX.char2 : HEX.line, width: 1 }, objectName: "Divider" });
+    feats.forEach((f, j) => {
+      const fy = y + 1.82 + j * 0.47;
+      circleIcon(s, IC.check, x + 0.4, fy, 0.3, dk ? HEX.red : HEX.black, name + " item " + (j + 1));
+      txt(s, f, { x: x + 0.85, y: fy - 0.04, w: w - 1.25, h: 0.38, fontSize: 14, color: fg, valign: "middle" });
+    });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + 0.4, y: y + h - 0.6, w: w - 0.8, h: 0.34, fill: { color: dk ? HEX.red : HEX.black }, line: { color: dk ? HEX.red : HEX.black }, objectName: "Marketing label" });
+    txt(s, foot, { x: x + 0.4, y: y + h - 0.6, w: w - 0.8, h: 0.34, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
+  });
+  txt(s, "Marketing packages run alongside any website package and are billed monthly.", { x: M, y: 6.48, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.muted });
+  s.addNotes("Monthly marketing keeps the store busy after launch. Lite at BDT 6,000/month covers regular posts and local SEO. Premium at BDT 12,000/month adds reels plus on-page and off-page SEO. Suggest starting with Lite and moving up once orders come in.");
+
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Close" });
-  kicker(s, "11", "ABOUT ME", false);
+  kicker(s, "12", "ABOUT ME", false);
   s.addText("Who will build your store", { placeholder: "title" });
   // left: identity card
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
@@ -425,7 +450,7 @@ async function icon(Comp, color, size = 256) {
 
   // ---------- 13. Next steps + contact ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
-  kicker(s, "12", "NEXT STEPS", true);
+  kicker(s, "13", "NEXT STEPS", true);
   s.addText("Let's put Mabin online", { placeholder: "title" });
   [
     ["Walk through the demo together", "30 minutes at the shop, on your own phone"],
