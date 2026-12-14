@@ -378,8 +378,12 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: hl ? HEX.black : HEX.char2 }, line: { color: hl ? HEX.black : HEX.char2 }, objectName: "Package label" });
     txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
-  txt(s, "মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
-  s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
+  txt(s, [
+    { text: "EASY PAYMENT  ", options: { fontFace: MONO, bold: true, color: HEX.red } },
+    { text: "৫০% অ্যাডভান্স, বাকি ৫০% চালুর দিন", options: { bold: true, color: HEX.white } },
+    { text: "   ·   মাসিক খরচে হোস্টিং, আপডেট আর সাপোর্ট ধরা আছে। ২০% ছাড় দুটোতেই।", options: { color: HEX.mutedDk } },
+  ], { x: M, y: 6.5, w: W - 2 * M - 0.8, h: 0.34, fontSize: 12, valign: "middle" });
+  s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। পেমেন্ট দুই ভাগে: ৫০% অ্যাডভান্স দিয়ে কাজ শুরু, বাকি ৫০% স্টোর চালুর দিন। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
 
   // ---------- Value / payback ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
@@ -484,7 +488,7 @@ async function icon(Comp, color, size = 256) {
   [
     ["একসাথে ডেমোটা দেখি", "দোকানে বসে ৩০ মিনিট, আপনার ফোনেই"],
     ["প্রোডাক্ট আর দামের লিস্ট দিন", "Excel শিট বা দামের লিস্টের ছবি হলেই চলবে"],
-    ["প্যাকেজ ঠিক করে কাজ শুরু", "৪ সপ্তাহের মধ্যে ক্যাশ অন ডেলিভারিসহ স্টোর চালু"],
+    ["প্যাকেজ ঠিক করে কাজ শুরু", "৫০% দিয়ে কাজ শুরু, ৪ সপ্তাহে স্টোর চালু"],
   ].forEach((st, i) => {
     const y = 2.05 + i * 1.15;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.85, h: 0.85, fill: { color: i === 0 ? HEX.red : HEX.char2 }, line: { color: i === 0 ? HEX.red : HEX.char2 }, objectName: "Step " + (i + 1) + " block" });

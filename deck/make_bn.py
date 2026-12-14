@@ -173,9 +173,10 @@ T = [
  ('"Loyalty points and reports"', '"পয়েন্ট সিস্টেম আর রিপোর্ট"'),
  ('"one-time + "', '"এককালীন + "'),
  ('"/month"', '"/মাস"'),
- ('"Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price."', '"মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।"'),
- ('"All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Pro adds a branded Android and iOS app for repeat customers."',
-  '"সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।"'),
+ ('"50% advance, 50% at launch"', '"৫০% অ্যাডভান্স, বাকি ৫০% চালুর দিন"'),
+ ('"   ·   Monthly fee covers hosting, security updates and support. 20% off applies to both prices."', '"   ·   মাসিক খরচে হোস্টিং, আপডেট আর সাপোর্ট ধরা আছে। ২০% ছাড় দুটোতেই।"'),
+ ('"All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Payment is in two parts: 50% advance to start, 50% at launch. Pro adds a branded Android and iOS app for repeat customers."',
+  '"সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। পেমেন্ট দুই ভাগে: ৫০% অ্যাডভান্স দিয়ে কাজ শুরু, বাকি ৫০% স্টোর চালুর দিন। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।"'),
  # ---- value ----
  ('"The store pays for itself"', '"খরচটা স্টোর নিজেই তুলে দেবে"'),
  ('["1 laptop", "one extra sale a month covers the BDT 4,000 monthly fee"]', '["1টা ল্যাপটপ", "মাসে একটা বাড়তি বিক্রিতেই ৳4,000 মাসিক খরচ উঠে যায়"]'),
@@ -220,7 +221,7 @@ T = [
  ('"Share your product list and prices"', '"প্রোডাক্ট আর দামের লিস্ট দিন"'),
  ('"An Excel sheet or photos of price lists is enough to start"', '"Excel শিট বা দামের লিস্টের ছবি হলেই চলবে"'),
  ('"Pick a package and start"', '"প্যাকেজ ঠিক করে কাজ শুরু"'),
- ('"Store live with cash on delivery within 4 weeks"', '"৪ সপ্তাহের মধ্যে ক্যাশ অন ডেলিভারিসহ স্টোর চালু"'),
+ ('"Pay 50% to start; store live within 4 weeks"', '"৫০% দিয়ে কাজ শুরু, ৪ সপ্তাহে স্টোর চালু"'),
  ('" · Software engineer"', '" · সফটওয়্যার ইঞ্জিনিয়ার"'),
  ('"Close by asking for the 30-minute walkthrough rather than a signature. Leave the demo link and your contact details with them."', '"শেষে সাইন করাতে চাপ দেবেন না, শুধু ৩০ মিনিট সময় চান ডেমোটা একসাথে দেখার জন্য। ডেমো লিংক আর আপনার নম্বর রেখে আসবেন।"'),
 ]

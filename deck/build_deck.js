@@ -377,8 +377,12 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: hl ? HEX.black : HEX.char2 }, line: { color: hl ? HEX.black : HEX.char2 }, objectName: "Package label" });
     txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
-  txt(s, "Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price.", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
-  s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Pro adds a branded Android and iOS app for repeat customers.");
+  txt(s, [
+    { text: "EASY PAYMENT  ", options: { fontFace: MONO, bold: true, color: HEX.red } },
+    { text: "50% advance, 50% at launch", options: { bold: true, color: HEX.white } },
+    { text: "   ·   Monthly fee covers hosting, security updates and support. 20% off applies to both prices.", options: { color: HEX.mutedDk } },
+  ], { x: M, y: 6.5, w: W - 2 * M - 0.8, h: 0.34, fontSize: 12, valign: "middle" });
+  s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Payment is in two parts: 50% advance to start, 50% at launch. Pro adds a branded Android and iOS app for repeat customers.");
 
   // ---------- Value / payback ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
@@ -483,7 +487,7 @@ async function icon(Comp, color, size = 256) {
   [
     ["Walk through the demo together", "30 minutes at the shop, on your own phone"],
     ["Share your product list and prices", "An Excel sheet or photos of price lists is enough to start"],
-    ["Pick a package and start", "Store live with cash on delivery within 4 weeks"],
+    ["Pick a package and start", "Pay 50% to start; store live within 4 weeks"],
   ].forEach((st, i) => {
     const y = 2.05 + i * 1.15;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.85, h: 0.85, fill: { color: i === 0 ? HEX.red : HEX.char2 }, line: { color: i === 0 ? HEX.red : HEX.char2 }, objectName: "Step " + (i + 1) + " block" });
