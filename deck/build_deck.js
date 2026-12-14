@@ -15,6 +15,7 @@ const ME = {
   name: "Riazul", brand: "Devriazul",
   email: "dev.riazul@gmail.com", phone: "01722-754100", wa: "https://wa.me/8801722754100",
   github: "github.com/devriazul",
+  addr1: "4B, Ground Floor, Muktijoddha Complex", addr2: "Bhedarganj, Shariatpur",
 };
 
 // Devriazul palette: black dominant, one sharp red accent, white.
@@ -120,6 +121,12 @@ async function icon(Comp, color, size = 256) {
       circleIcon(s, ic, x, yy, 0.42, i === 1 ? HEX.red : (dark ? HEX.char2 : HEX.black), "Contact " + (i + 1));
       txt(s, [{ text: label, options: { hyperlink: { url }, color: dark ? HEX.white : HEX.black, bold: i < 2 } }], { x: x + 0.58, y: yy, w: 4.4, h: 0.42, fontSize: fs, valign: "middle" });
     });
+    const ya = y + 3 * gap;
+    circleIcon(s, IC.map, x, ya, 0.42, dark ? HEX.char2 : HEX.black, "Contact address");
+    txt(s, [
+      { text: ME.addr1, options: { breakLine: true } },
+      { text: ME.addr2 },
+    ], { x: x + 0.58, y: ya - 0.07, w: 4.4, h: 0.56, fontSize: fs - 2, color: dark ? HEX.white : HEX.black, valign: "middle" });
   };
 
   // ---------- 1. Title ----------
@@ -382,11 +389,13 @@ async function icon(Comp, color, size = 256) {
   devLogo(s, M + 0.4, 2.35, 0.62, true);
   txt(s, ME.name, { x: M + 0.4, y: 3.25, w: 3.8, h: 0.55, fontSize: 28, bold: true, color: HEX.white });
   txt(s, "WEB DEVELOPER · DEVRIAZUL", { x: M + 0.4, y: 3.8, w: 3.8, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.red });
-  txt(s, "I design and build websites and online stores. I made this Mabin Computer demo, logo and proposal from scratch, so you can see the result before you pay for anything.", { x: M + 0.4, y: 4.3, w: 3.8, h: 1.25, fontSize: 14, color: HEX.mutedDk });
+  txt(s, "I design and build websites and online stores. I made this Mabin Computer demo, logo and proposal from scratch, so you can see the result before you pay for anything.", { x: M + 0.4, y: 4.2, w: 3.8, h: 1.15, fontSize: 14, color: HEX.mutedDk });
   txt(s, [
     { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, bold: true, breakLine: true } },
-    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, bold: true } },
-  ], { x: M + 0.4, y: 5.7, w: 3.8, h: 0.7, fontSize: 14, valign: "middle", paraSpaceAfter: 4 });
+    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, bold: true, breakLine: true } },
+    { text: ME.addr1, options: { color: HEX.mutedDk, breakLine: true } },
+    { text: ME.addr2, options: { color: HEX.mutedDk } },
+  ], { x: M + 0.4, y: 5.4, w: 3.9, h: 1.1, fontSize: 13, valign: "middle", paraSpaceAfter: 2 });
   // right: what I do
   txt(s, "WHAT I DO FOR MABIN", { x: 5.7, y: 1.95, w: 6, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   [
@@ -421,9 +430,9 @@ async function icon(Comp, color, size = 256) {
   txt(s, "CONTACT", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   devLogo(s, 7.95, 2.7, 0.55, false);
   txt(s, ME.name + " · Web developer", { x: 7.95, y: 3.4, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: HEX.black });
-  contactRows(s, 7.95, 4.05, false, 0.62, 15);
-  s.addShape(pres.shapes.RECTANGLE, { x: 7.95, y: 5.95, w: 4.38, h: 0.45, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block closing" });
-  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 8.1, y: 5.95, w: 4.2, h: 0.45, fontSize: 12, color: HEX.white, valign: "middle" });
+  contactRows(s, 7.95, 3.85, false, 0.5, 15);
+  s.addShape(pres.shapes.RECTANGLE, { x: 7.95, y: 6.1, w: 4.38, h: 0.4, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block closing" });
+  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 8.1, y: 6.1, w: 4.2, h: 0.4, fontSize: 12, color: HEX.white, valign: "middle" });
   s.addNotes("Close by asking for the 30-minute walkthrough rather than a signature. Leave the demo link and your contact details with them.");
 
   await pres.writeFile({ fileName: OUT });
