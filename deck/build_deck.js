@@ -11,6 +11,11 @@ const { applyTheme } = require("/Users/riazul/.claude/skills/synced/158de660-849
 const ROOT = "/Users/riazul/Desktop/Mabin Computer";
 const OUT = ROOT + "/deck/Mabin-Computer-Digital-Store-Proposal.pptx";
 const DEMO_URL = "devriazul.github.io/mabin-computer";
+const ME = {
+  name: "Riazul", brand: "Devriazul",
+  email: "dev.riazul@gmail.com", phone: "01722-754100", wa: "https://wa.me/8801722754100",
+  github: "github.com/devriazul",
+};
 
 // Devriazul palette: black dominant, one sharp red accent, white.
 const HEX = {
@@ -41,22 +46,39 @@ async function icon(Comp, color, size = 256) {
   const W = 13.333, M = 0.6;
 
   const LOGO_MARK = ROOT + "/assets/logo-mark-512.png";
-  const DEV_LOGO = ROOT + "/assets/devriazul.png";
+  const P = n => ROOT + "/assets/products/" + n + ".jpg";
   const shopImg = ROOT + "/assets/storefront.jpg";
   const siteImg = SP + "/site-hero.png";
   const mobImg = SP + "/site-mobile.png";
 
+  // Devriazul logo drawn with native shapes (sharp at any size, no image artefacts).
+  // Proportions follow the badge: "Dev" block ~39%, "riazul" block ~61%.
+  const devParts = (x, y, h, dark) => {
+    const w = h * 3.83, a = w * 0.39, fs = Math.round(h * 72 * 0.52);
+    const devFill = dark ? HEX.char2 : HEX.black;
+    return [
+      { rect: { x, y, w: a, h, fill: { color: devFill }, line: { color: devFill } } },
+      { rect: { x: x + a, y, w: w - a, h, fill: { color: HEX.red }, line: { color: HEX.red } } },
+      { text: { text: "Dev", options: { x, y, w: a, h, fontFace: MONO, fontSize: fs, color: HEX.white, align: "center", valign: "middle", margin: 0 } } },
+      { text: { text: "riazul", options: { x: x + a, y, w: w - a, h, fontFace: MONO, fontSize: fs, color: HEX.white, align: "center", valign: "middle", margin: 0 } } },
+    ];
+  };
+  const devLogo = (s, x, y, h, dark) => devParts(x, y, h, dark).forEach(o => {
+    if (o.rect) s.addShape(pres.shapes.RECTANGLE, Object.assign({ objectName: "Devriazul logo block" }, o.rect));
+    else s.addText(o.text.text, Object.assign({ isTextBox: true, objectName: "Devriazul logo text" }, o.text.options));
+  });
+
   // ---------- layouts ----------
   const footerObjs = (dark) => [
-    { image: { x: M, y: 6.98, w: 0.92, h: 0.24, path: DEV_LOGO } },
-    { text: { text: "Mabin Computer · Digital store proposal", options: { x: M + 1.05, y: 6.96, w: 5, h: 0.28, fontSize: 10, color: dark ? HEX.mutedDk : HEX.muted, valign: "middle" } } },
+    ...devParts(M, 6.98, 0.24, dark),
+    { text: { text: "Mabin Computer · Digital store proposal", options: { x: M + 1.08, y: 6.96, w: 5, h: 0.28, fontSize: 10, color: dark ? HEX.mutedDk : HEX.muted, valign: "middle" } } },
   ];
   const titlePh = (color) => ({ placeholder: { options: { name: "title", type: "title", x: M, y: 0.88, w: W - 2 * M, h: 0.85, fontSize: 32, bold: true, color, valign: "middle", align: "left" }, text: "" } });
   pres.defineSlideMaster({
     title: "TITLE_DARK", background: { color: HEX.black },
     objects: [
-      { placeholder: { options: { name: "title", type: "title", x: M, y: 2.1, w: 6.6, h: 2.1, fontSize: 40, bold: true, color: C.background1, valign: "top", align: "left" }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: M, y: 4.45, w: 6.2, h: 0.9, fontSize: 18, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
+      { placeholder: { options: { name: "title", type: "title", x: M, y: 2.05, w: 6.1, h: 1.55, fontSize: 40, bold: true, color: C.background1, valign: "top", align: "left" }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 18, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
     ],
   });
   pres.defineSlideMaster({
@@ -71,7 +93,7 @@ async function icon(Comp, color, size = 256) {
   });
 
   const IC = {};
-  const ICONS = { store: fa.FaStore, cart: fa.FaShoppingCart, mobile: fa.FaMobileAlt, cog: fa.FaTools, desktop: fa.FaDesktop, lang: fa.FaLanguage, wa: fa.FaWhatsapp, search: fa.FaSearch, chart: fa.FaChartLine, box: fa.FaBoxes, sms: fa.FaSms, users: fa.FaUsers, fb: fa.FaFacebookF, google: fa.FaGoogle, star: fa.FaStar, check: fa.FaCheck, times: fa.FaTimes, map: fa.FaMapMarkerAlt, bolt: fa.FaBolt, tag: fa.FaTag };
+  const ICONS = { store: fa.FaStore, cart: fa.FaShoppingCart, mobile: fa.FaMobileAlt, cog: fa.FaTools, desktop: fa.FaDesktop, lang: fa.FaLanguage, wa: fa.FaWhatsapp, search: fa.FaSearch, chart: fa.FaChartLine, box: fa.FaBoxes, sms: fa.FaSms, users: fa.FaUsers, fb: fa.FaFacebookF, google: fa.FaGoogle, star: fa.FaStar, check: fa.FaCheck, times: fa.FaTimes, map: fa.FaMapMarkerAlt, bolt: fa.FaBolt, tag: fa.FaTag, mail: fa.FaEnvelope, phone: fa.FaPhoneAlt, github: fa.FaGithub, code: fa.FaCode, paint: fa.FaPaintBrush, plug: fa.FaPlug, headset: fa.FaHeadset };
   for (const [k, Comp] of Object.entries(ICONS)) IC[k] = await icon(Comp, HEX.white);
 
   const circleIcon = (s, data, x, y, d, fill, name) => {
@@ -87,28 +109,52 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.RECTANGLE, { x: M + 0.52, y, w: lw, h: 0.34, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Kicker label" });
     txt(s, label, { x: M + 0.52, y, w: lw, h: 0.34, fontFace: MONO, fontSize: 12, bold: true, color: HEX.white, align: "center", valign: "middle" });
   };
+  // Contact rows: icon in a circle + linked text.
+  const contactRows = (s, x, y, dark, gap = 0.58, fs = 16) => {
+    [
+      [IC.mail, ME.email, "mailto:" + ME.email],
+      [IC.wa, ME.phone + "  (WhatsApp / phone)", ME.wa],
+      [IC.github, ME.github, "https://" + ME.github],
+    ].forEach(([ic, label, url], i) => {
+      const yy = y + i * gap;
+      circleIcon(s, ic, x, yy, 0.42, i === 1 ? HEX.red : (dark ? HEX.char2 : HEX.black), "Contact " + (i + 1));
+      txt(s, [{ text: label, options: { hyperlink: { url }, color: dark ? HEX.white : HEX.black, bold: i < 2 } }], { x: x + 0.58, y: yy, w: 4.4, h: 0.42, fontSize: fs, valign: "middle" });
+    });
+  };
 
   // ---------- 1. Title ----------
   pres.addSection({ title: "Opening" });
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Opening" });
-  s.addImage({ path: shopImg, x: 7.4, y: 0, w: 5.933, h: 7.5, sizing: { type: "cover", w: 5.933, h: 7.5 }, objectName: "Storefront photo", altText: "Mabin Computer shop front at night" });
   s.addImage({ path: LOGO_MARK, x: M, y: 0.6, w: 0.72, h: 0.72, objectName: "Mabin logo", altText: "Mabin Computer logo" });
-  kicker(s, "MC", "SHARIATPUR SADAR", true, 1.55);
+  kicker(s, "MC", "SHARIATPUR SADAR", true, 1.5);
   s.addText([{ text: "Shariatpur's " }, { text: "first", options: { color: HEX.red } }, { text: " computer shop online" }], { placeholder: "title" });
   s.addText("A complete e-commerce store and digital growth plan, with a working demo you can try today", { placeholder: "body" });
-  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.6, w: 5.0, h: 0.62, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block" });
-  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: M + 0.2, y: 5.6, w: 4.7, h: 0.62, fontSize: 14, color: C.background1, valign: "middle" });
-  txt(s, "Prepared by", { x: M, y: 6.6, w: 1.1, h: 0.36, fontSize: 12, color: HEX.mutedDk, valign: "middle" });
-  s.addImage({ path: DEV_LOGO, x: M + 1.1, y: 6.6, w: 1.38, h: 0.36, objectName: "Devriazul logo", altText: "Devriazul" });
-  s.addNotes("Open with the photo of their own shop: they already have a strong brand on the street. The pitch is to put that same brand online and be the first in Shariatpur to do it. The demo is live; they can tap through it on their phone during the meeting.");
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 4.85, w: 5.0, h: 0.62, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block" });
+  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: M + 0.2, y: 4.85, w: 4.7, h: 0.62, fontSize: 14, color: C.background1, valign: "middle" });
+  txt(s, "PREPARED BY", { x: M, y: 5.85, w: 2, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.mutedDk });
+  devLogo(s, M, 6.2, 0.4, true);
+  txt(s, [
+    { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, breakLine: true } },
+    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white } },
+  ], { x: M + 1.8, y: 6.15, w: 3.6, h: 0.55, fontSize: 13, valign: "middle" });
+  // product showcase panel (official product photos on white)
+  s.addShape(pres.shapes.RECTANGLE, { x: 7.05, y: 0.6, w: 5.68, h: 6.3, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Product showcase panel" });
+  s.addImage({ path: P(4), x: 7.8, y: 1.2, w: 4.2, h: 3.29, objectName: "ROG Strix laptop", altText: "ASUS ROG Strix G16 laptop" });
+  s.addImage({ path: P(7), x: 7.35, y: 4.5, w: 2.1, h: 2.11, objectName: "Router", altText: "TP-Link Archer C6 router" });
+  s.addImage({ path: P(11), x: 9.85, y: 4.95, w: 2.6, h: 1.64, objectName: "Printer", altText: "Epson EcoTank L3210 printer" });
+  s.addShape(pres.shapes.RECTANGLE, { x: 7.3, y: 0.85, w: 2.45, h: 0.42, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Location chip" });
+  txt(s, "SHARIATPUR SADAR", { x: 7.3, y: 0.85, w: 2.45, h: 0.42, fontFace: MONO, fontSize: 11, bold: true, color: HEX.white, align: "center", valign: "middle" });
+  s.addShape(pres.shapes.RECTANGLE, { x: 10.6, y: 0.85, w: 1.88, h: 0.42, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Online chip" });
+  txt(s, "ORDER ONLINE", { x: 10.6, y: 0.85, w: 1.88, h: 0.42, fontFace: MONO, fontSize: 11, bold: true, color: HEX.white, align: "center", valign: "middle" });
+  s.addNotes("Open with the promise: Mabin becomes the first computer shop in Shariatpur that customers can order from online. The demo is live; they can tap through it on their phone during the meeting. Your contact details are on this slide and the last two.");
 
-  // ---------- 2. The gap ----------
+  // ---------- 2. The gap (original store photo) ----------
   pres.addSection({ title: "Today" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Today" });
   kicker(s, "01", "TODAY", false);
   s.addText("A strong brand on the street, invisible online", { placeholder: "title" });
-  s.addImage({ path: shopImg, x: M, y: 1.95, w: 5.6, h: 4.2, sizing: { type: "cover", w: 5.6, h: 4.2 }, objectName: "Shop photo", altText: "Mabin Computer storefront" });
-  txt(s, "Three illuminated signs, ROG branding and a full window display", { x: M, y: 6.25, w: 5.6, h: 0.4, fontSize: 12, italic: true, color: HEX.muted });
+  s.addImage({ path: shopImg, x: M, y: 1.95, w: 5.6, h: 4.2, sizing: { type: "cover", w: 5.6, h: 4.2 }, objectName: "Shop photo", altText: "Mabin Computer storefront at night" });
+  txt(s, "The Mabin Computer shop today: three illuminated signs, ROG branding and a full window display", { x: M, y: 6.25, w: 5.6, h: 0.5, fontSize: 12, italic: true, color: HEX.muted });
   [
     ["Trusted brands in stock", "ASUS, ROG, TP-Link, Tenda, Epson and Canon on the shelves"],
     ["Own service centre", "Repairs and support, which online-only rivals can't match"],
@@ -214,13 +260,12 @@ async function icon(Comp, color, size = 256) {
   s.addImage({ path: mobImg, x: 8.3, y: 1.95, w: 2.3, h: 4.6, objectName: "Mobile screenshot", altText: "Screenshot of the demo store on a phone" });
   txt(s, "Desktop", { x: M, y: 6.62, w: 2, h: 0.25, fontSize: 11, color: HEX.mutedDk });
   txt(s, "Phone", { x: 8.3, y: 6.62, w: 2, h: 0.25, fontSize: 11, color: HEX.mutedDk });
-  txt(s, [
-    { text: "TRY THIS", options: { fontFace: MONO, bold: true, color: HEX.red, breakLine: true } },
-    { text: "Tap a product for quick view", options: { bullet: true, breakLine: true } },
-    { text: "Add to cart and check out", options: { bullet: true, breakLine: true } },
-    { text: "Switch to Bangla", options: { bullet: true, breakLine: true } },
-    { text: "Build a PC", options: { bullet: true } },
-  ], { x: 10.9, y: 1.95, w: 1.85, h: 3.2, fontSize: 13, color: HEX.white, paraSpaceAfter: 8 });
+  s.addShape(pres.shapes.RECTANGLE, { x: 10.85, y: 1.95, w: 1.88, h: 4.6, fill: { color: HEX.char }, line: { color: HEX.char2 }, objectName: "Try this card" });
+  txt(s, "TRY THIS", { x: 11.05, y: 2.15, w: 1.5, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.red });
+  ["Tap a product for quick view", "Add to cart and check out", "Switch to Bangla", "Build a PC", "Book a repair"].forEach((t, i) => {
+    txt(s, "0" + (i + 1), { x: 11.05, y: 2.6 + i * 0.75, w: 0.4, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.mutedDk });
+    txt(s, t, { x: 11.05, y: 2.85 + i * 0.75, w: 1.55, h: 0.45, fontSize: 12, color: HEX.white });
+  });
   s.addNotes("Hand them a phone with the demo open. Walkthrough: tap the ROG laptop for quick view, add to cart, switch to Bangla, build a PC with a mismatched CPU to show the compatibility warning, then book a service ticket. Everything runs on sample data; nothing is charged.");
 
   // ---------- 8. Admin ----------
@@ -291,10 +336,12 @@ async function icon(Comp, color, size = 256) {
     const x = M + i * 4.1;
     txt(s, p[0], { x, y: 1.95, w: 3.8, h: 0.35, fontFace: MONO, fontSize: 13, bold: true, color: HEX.redD });
     s.addShape(pres.shapes.OVAL, { x: x + 0.1, y: 2.37, w: 0.46, h: 0.46, fill: { color: i === 0 ? HEX.red : HEX.black }, line: { color: HEX.white, width: 3 }, objectName: "Milestone " + (i + 1) });
-    s.addShape(pres.shapes.RECTANGLE, { x, y: 3.15, w: 3.8, h: 3.0, fill: { color: HEX.paper }, line: { color: HEX.paper }, objectName: "Phase card " + (i + 1) });
-    txt(s, p[1], { x: x + 0.3, y: 3.4, w: 3.3, h: 0.45, fontSize: 20, bold: true });
-    txt(s, p[2].map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < p[2].length - 1 } })), { x: x + 0.3, y: 4.0, w: 3.3, h: 2.0, fontSize: 15, color: HEX.black, paraSpaceAfter: 8 });
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 3.1, w: 3.8, h: 2.55, fill: { color: HEX.paper }, line: { color: HEX.paper }, objectName: "Phase card " + (i + 1) });
+    txt(s, p[1], { x: x + 0.3, y: 3.32, w: 3.3, h: 0.45, fontSize: 20, bold: true });
+    txt(s, p[2].map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < p[2].length - 1 } })), { x: x + 0.3, y: 3.9, w: 3.3, h: 1.65, fontSize: 15, color: HEX.black, paraSpaceAfter: 6 });
   });
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.9, w: W - 2 * M, h: 0.75, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Roadmap takeaway" });
+  txt(s, [{ text: "SELLING FROM WEEK 4  ", options: { bold: true, fontFace: MONO, color: HEX.red } }, { text: "cash on delivery and shop pickup go live first, so there's no waiting for payment gateway approval.", options: { color: HEX.white } }], { x: M + 0.3, y: 5.9, w: W - 2 * M - 0.6, h: 0.75, fontSize: 15, valign: "middle" });
   s.addNotes("Sales start in phase 1 with cash on delivery and pickup, so there's no waiting for the payment gateway approval, which can take a few weeks.");
 
   // ---------- 11. Packages (20% off) ----------
@@ -304,52 +351,80 @@ async function icon(Comp, color, size = 256) {
   const bdt = n => "BDT " + n.toLocaleString("en-IN");
   const off = n => Math.round(n * 0.8);
   [
-    ["Starter", 45000, 3000, ["Online catalogue (up to 300 products)", "Cash on delivery and pickup", "WhatsApp ordering", "Google Business Profile setup"], false],
-    ["Growth", 85000, 5000, ["Everything in Starter", "bKash, Nagad and card payments", "PC Builder and service tickets", "Admin dashboard and SMS alerts"], true],
-    ["Pro", 150000, 8000, ["Everything in Growth", "Courier and stock sync", "Facebook shop and SEO for 3 months", "Loyalty points and reports"], false],
-  ].forEach(([name, one, mon, feats, hl], i) => {
-    const x = M + i * 4.1, y = 1.95;
+    ["Starter", 45000, 3000, ["Online catalogue (up to 300 products)", "Cash on delivery and pickup", "WhatsApp ordering", "Google Business Profile setup"], "BEST TO START SMALL"],
+    ["Growth", 85000, 5000, ["Everything in Starter", "bKash, Nagad and card payments", "PC Builder and service tickets", "Admin dashboard and SMS alerts"], "RECOMMENDED FOR MABIN"],
+    ["Pro", 150000, 8000, ["Everything in Growth", "Courier and stock sync", "Facebook shop and SEO for 3 months", "Loyalty points and reports"], "FULL GROWTH PACKAGE"],
+  ].forEach(([name, one, mon, feats, foot], i) => {
+    const x = M + i * 4.1, y = 1.95, hl = i === 1;
     const fg = hl ? HEX.black : HEX.white, mt = hl ? HEX.muted : HEX.mutedDk;
     s.addShape(pres.shapes.RECTANGLE, { x, y, w: 3.8, h: 4.45, fill: { color: hl ? HEX.white : HEX.char }, line: { color: hl ? HEX.white : HEX.char2 }, objectName: "Package " + name });
     txt(s, name, { x: x + 0.3, y: y + 0.25, w: 2, h: 0.45, fontSize: 22, bold: true, color: fg });
-    const tagX = x + 2.55;
-    if (hl) {
-      s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Recommended tag" });
-      txt(s, "RECOMMENDED FOR MABIN", { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
-    }
-    s.addShape(pres.shapes.RECTANGLE, { x: tagX, y: y + 0.28, w: 0.95, h: 0.34, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Discount tag" });
-    txt(s, "20% OFF", { x: tagX, y: y + 0.28, w: 0.95, h: 0.34, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + 2.55, y: y + 0.28, w: 0.95, h: 0.34, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Discount tag" });
+    txt(s, "20% OFF", { x: x + 2.55, y: y + 0.28, w: 0.95, h: 0.34, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
     txt(s, bdt(one), { x: x + 0.3, y: y + 0.85, w: 3.3, h: 0.32, fontSize: 14, color: mt, strike: "sngStrike" });
     txt(s, bdt(off(one)), { x: x + 0.3, y: y + 1.15, w: 3.3, h: 0.6, fontSize: 30, bold: true, color: HEX.red });
     txt(s, [{ text: "one-time + " }, { text: bdt(mon), options: { strike: "sngStrike" } }, { text: " " + bdt(off(mon)) + "/month", options: { bold: true, color: fg } }], { x: x + 0.3, y: y + 1.8, w: 3.3, h: 0.32, fontSize: 12, color: mt });
     s.addShape(pres.shapes.LINE, { x: x + 0.3, y: y + 2.3, w: 3.2, h: 0, line: { color: hl ? HEX.line : HEX.char2, width: 1 }, objectName: "Divider" });
     txt(s, feats.map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < feats.length - 1 } })), { x: x + 0.3, y: y + 2.45, w: 3.3, h: 1.45, fontSize: 14, color: fg, paraSpaceAfter: 5 });
+    s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: hl ? HEX.black : HEX.char2 }, line: { color: hl ? HEX.black : HEX.char2 }, objectName: "Package label" });
+    txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
   txt(s, "Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price.", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
   s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight.");
 
-  // ---------- 12. Next steps ----------
+  // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
+  s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Close" });
+  kicker(s, "11", "ABOUT ME", false);
+  s.addText("Who will build your store", { placeholder: "title" });
+  // left: identity card
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
+  devLogo(s, M + 0.4, 2.35, 0.62, true);
+  txt(s, ME.name, { x: M + 0.4, y: 3.25, w: 3.8, h: 0.55, fontSize: 28, bold: true, color: HEX.white });
+  txt(s, "WEB DEVELOPER · DEVRIAZUL", { x: M + 0.4, y: 3.8, w: 3.8, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.red });
+  txt(s, "I design and build websites and online stores. I made this Mabin Computer demo, logo and proposal from scratch, so you can see the result before you pay for anything.", { x: M + 0.4, y: 4.3, w: 3.8, h: 1.25, fontSize: 14, color: HEX.mutedDk });
+  txt(s, [
+    { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, bold: true, breakLine: true } },
+    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, bold: true } },
+  ], { x: M + 0.4, y: 5.7, w: 3.8, h: 0.7, fontSize: 14, valign: "middle", paraSpaceAfter: 4 });
+  // right: what I do
+  txt(s, "WHAT I DO FOR MABIN", { x: 5.7, y: 1.95, w: 6, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
+  [
+    [IC.code, "Build the online store", "Catalogue, cart, checkout, PC Builder and service booking, fast on phones"],
+    [IC.paint, "Design and branding", "Logo, product photos and a clean look that matches the shop"],
+    [IC.plug, "Connect payments and delivery", "bKash, Nagad, cards, courier booking and SMS alerts"],
+    [IC.headset, "Launch and support", "Google listing, Facebook shop, training and ongoing help after launch"],
+  ].forEach((r, i) => {
+    const y = 2.45 + i * 1.05;
+    circleIcon(s, r[0], 5.7, y, 0.62, i === 0 ? HEX.red : HEX.black, r[1]);
+    txt(s, r[1], { x: 6.5, y: y - 0.02, w: 6.2, h: 0.38, fontSize: 18, bold: true });
+    txt(s, r[2], { x: 6.5, y: y + 0.36, w: 6.2, h: 0.5, fontSize: 14, color: HEX.muted });
+  });
+  s.addNotes("Introduce yourself briefly: who you are, that you built everything they've seen today, and how to reach you. Add years of experience or past projects here if you want to.");
+
+  // ---------- 13. Next steps + contact ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
-  kicker(s, "11", "NEXT STEPS", true);
+  kicker(s, "12", "NEXT STEPS", true);
   s.addText("Let's put Mabin online", { placeholder: "title" });
   [
     ["Walk through the demo together", "30 minutes at the shop, on your own phone"],
     ["Share your product list and prices", "An Excel sheet or photos of price lists is enough to start"],
     ["Pick a package and start", "Store live with cash on delivery within 4 weeks"],
   ].forEach((st, i) => {
-    const y = 2.05 + i * 1.35;
+    const y = 2.05 + i * 1.4;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.85, h: 0.85, fill: { color: i === 0 ? HEX.red : HEX.char2 }, line: { color: i === 0 ? HEX.red : HEX.char2 }, objectName: "Step " + (i + 1) + " block" });
     txt(s, "0" + (i + 1), { x: M, y, w: 0.85, h: 0.85, fontFace: MONO, fontSize: 24, bold: true, color: HEX.white, align: "center", valign: "middle" });
-    txt(s, st[0], { x: M + 1.15, y: y + 0.02, w: 6, h: 0.42, fontSize: 21, bold: true, color: HEX.white });
-    txt(s, st[1], { x: M + 1.15, y: y + 0.46, w: 6, h: 0.38, fontSize: 15, color: HEX.mutedDk });
+    txt(s, st[0], { x: M + 1.15, y: y + 0.02, w: 5.6, h: 0.42, fontSize: 21, bold: true, color: HEX.white });
+    txt(s, st[1], { x: M + 1.15, y: y + 0.46, w: 5.6, h: 0.38, fontSize: 15, color: HEX.mutedDk });
   });
-  s.addImage({ path: shopImg, x: 8.1, y: 1.95, w: 4.63, h: 3.2, sizing: { type: "cover", w: 4.63, h: 3.2 }, objectName: "Shop photo small", altText: "Mabin Computer storefront" });
-  s.addShape(pres.shapes.RECTANGLE, { x: 8.1, y: 5.35, w: 4.63, h: 1.3, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Developer card" });
-  txt(s, "YOUR DEVELOPER", { x: 8.35, y: 5.5, w: 2.4, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.redD });
-  s.addImage({ path: DEV_LOGO, x: 8.35, y: 5.88, w: 1.91, h: 0.5, objectName: "Devriazul logo closing", altText: "Devriazul" });
-  txt(s, [{ text: "github.com/devriazul", options: { hyperlink: { url: "https://github.com/devriazul" }, color: HEX.black, bold: true } }], { x: 10.45, y: 5.93, w: 2.2, h: 0.4, fontSize: 13, valign: "middle" });
-  s.addNotes("Close by asking for the 30-minute walkthrough rather than a signature. Leave the demo link with them.");
+  s.addShape(pres.shapes.RECTANGLE, { x: 7.55, y: 1.95, w: 5.18, h: 4.7, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Contact card" });
+  txt(s, "CONTACT", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
+  devLogo(s, 7.95, 2.7, 0.55, false);
+  txt(s, ME.name + " · Web developer", { x: 7.95, y: 3.4, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: HEX.black });
+  contactRows(s, 7.95, 4.05, false, 0.62, 15);
+  s.addShape(pres.shapes.RECTANGLE, { x: 7.95, y: 5.95, w: 4.38, h: 0.45, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block closing" });
+  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 8.1, y: 5.95, w: 4.2, h: 0.45, fontSize: 12, color: HEX.white, valign: "middle" });
+  s.addNotes("Close by asking for the 30-minute walkthrough rather than a signature. Leave the demo link and your contact details with them.");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
