@@ -136,7 +136,7 @@ async function icon(Comp, color, size = 256) {
   s.addImage({ path: LOGO_MARK, x: M, y: 0.6, w: 0.72, h: 0.72, objectName: "Mabin logo", altText: "Mabin Computer logo" });
   kicker(s, "MC", "SHARIATPUR SADAR", true, 1.5);
   s.addText([{ text: "শরীয়তপুরের " }, { text: "প্রথম", options: { color: HEX.red } }, { text: " অনলাইন কম্পিউটার শপ" }], { placeholder: "title" });
-  s.addText("পুরো একটা ই-কমার্স ওয়েবসাইট আর অনলাইনে বিক্রির প্ল্যান। ডেমো লাইভ, আজই ফোনে চালিয়ে দেখুন।", { placeholder: "body" });
+  s.addText("পুরো একটা অনলাইন স্টোর আর মার্কেটিং প্ল্যান। ৪ সপ্তাহেই অনলাইনে বিক্রি শুরু, ডেমো আজই চালিয়ে দেখুন।", { placeholder: "body" });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 4.85, w: 5.0, h: 0.62, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block" });
   txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: M + 0.2, y: 4.85, w: 4.7, h: 0.62, fontSize: 14, color: C.background1, valign: "middle" });
   txt(s, "PREPARED BY", { x: M, y: 5.85, w: 2, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.mutedDk });
@@ -184,8 +184,8 @@ async function icon(Comp, color, size = 256) {
   kicker(s, "02", "MARKET", true);
   s.addText("কম্পিউটার কেনার আগে মানুষ এখন অনলাইনে দেখে নেয়", { placeholder: "title" });
   [
-    ["$6.0 বিলিয়ন", "২০২৫ সালে দেশের ই-কমার্স বাজার", "ECDB"],
-    ["$1.4 বিলিয়ন", "এর মধ্যে শুধু ইলেকট্রনিক্স", "ECDB"],
+    ["৳72,000 কোটি", "২০২৫ সালে দেশের ই-কমার্স বাজার (প্রায় $6.0 বিলিয়ন)", "ECDB"],
+    ["৳16,800 কোটি", "এর মধ্যে শুধু ইলেকট্রনিক্স (প্রায় $1.4 বিলিয়ন)", "ECDB"],
     ["57 লাখ", "Star Tech-এর ওয়েবসাইটে এক মাসে ভিজিট (ফেব্রুয়ারি ২০২৫)", "Dhaka Tribune (SEMrush)"],
   ].forEach((st, i) => {
     const x = M + i * 4.1;
@@ -196,7 +196,7 @@ async function icon(Comp, color, size = 256) {
   });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.05, w: W - 2 * M, h: 1.3, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "So-what banner" });
   circleIcon(s, IC.search, M + 0.3, 5.35, 0.7, HEX.red, "Search");
-  txt(s, [{ text: "তাহলে দাঁড়াল: ", options: { bold: true, color: HEX.redD } }, { text: "কাস্টমার দোকানে আসার আগেই ফোনে দাম আর স্টক দেখে নেয়। সেখানে মাবিন না থাকলে বিক্রিটা অন্য দোকানে চলে যায়।", options: { color: HEX.black } }], { x: M + 1.3, y: 5.05, w: 10.5, h: 1.3, fontSize: 17, valign: "middle" });
+  txt(s, [{ text: "তাহলে দাঁড়াল: ", options: { bold: true, color: HEX.redD } }, { text: "ঢাকার সাইটগুলো এখন শরীয়তপুরেও ডেলিভারি দেয়। কাস্টমার আগে ফোনে ওদের দাম দেখে; সেখানে মাবিন না থাকলে বিক্রিটা ঢাকায় চলে যায়।", options: { color: HEX.black } }], { x: M + 1.3, y: 5.05, w: 10.5, h: 1.3, fontSize: 17, valign: "middle" });
   s.addNotes("বাজারের সংখ্যাগুলো ECDB-এর হিসাব, অন্য জায়গায় একটু কমবেশি আছে, তাই 'প্রায়' বলে বলবেন। Star Tech-এর সংখ্যাটা দেখায় একটা অনলাইন কম্পিউটার শপে কত মানুষ ঢোকে।");
 
   // ---------- 4. Competitors ----------
@@ -338,7 +338,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("তিন ধাপে ১২ সপ্তাহে পুরোটা চালু", { placeholder: "title" });
   s.addShape(pres.shapes.LINE, { x: M + 0.3, y: 2.6, w: W - 2 * M - 0.6, h: 0, line: { color: HEX.line, width: 3 }, objectName: "Timeline line" });
   [
-    ["WEEKS 1–4", "স্টোর চালু", ["প্রোডাক্টের ছবি আর লিস্ট", "ডোমেইন, হোস্টিং, SSL", "ক্যাশ অন ডেলিভারি ও পিকআপ", "Google Business Profile"]],
+    ["WEEKS 1–4", "স্টোর চালু", ["প্রোডাক্টের ছবি আর লিস্ট", "নিজের ডোমেইন আর হোস্টিং", "ক্যাশ অন ডেলিভারি ও পিকআপ", "Google Business Profile"]],
     ["WEEKS 5–8", "পেমেন্ট আর সার্ভিস", ["বিকাশ, নগদ, কার্ড গেটওয়ে", "কুরিয়ার কানেক্ট", "অনলাইন রিপেয়ার টিকিট, SMS", "ড্যাশবোর্ড চালানো শেখানো"]],
     ["WEEKS 9–12", "বিক্রি বাড়ানো", ["ফেসবুক-ইনস্টাগ্রাম শপ", "লোকাল সার্চের SEO", "পয়েন্ট আর রিভিউ", "মাসিক সেলস রিপোর্ট"]],
   ].forEach((p, i) => {
@@ -381,13 +381,41 @@ async function icon(Comp, color, size = 256) {
   txt(s, "মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
   s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
 
+  // ---------- Value / payback ----------
+  s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
+  kicker(s, "11", "VALUE", false);
+  s.addText("খরচটা স্টোর নিজেই তুলে দেবে", { placeholder: "title" });
+  [
+    ["1টা ল্যাপটপ", "মাসে একটা বাড়তি বিক্রিতেই ৳4,000 মাসিক খরচ উঠে যায়"],
+    ["3টা ল্যাপটপ", "মাসে তিনটা বাড়তি বিক্রিতে ৯ মাসেই Growth-এর খরচ উঠে আসে"],
+    ["24/7", "দোকান বন্ধ থাকলেও অর্ডার আসতে থাকবে"],
+  ].forEach((t, i) => {
+    const x = M + i * 4.1, on = i === 1;
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 1.95, w: 3.8, h: 1.95, fill: { color: on ? HEX.red : HEX.paper }, line: { color: on ? HEX.red : HEX.paper }, objectName: "Value tile " + (i + 1) });
+    txt(s, t[0], { x: x + 0.3, y: 2.15, w: 3.3, h: 0.7, fontSize: 34, bold: true, color: on ? HEX.white : HEX.red });
+    txt(s, t[1], { x: x + 0.3, y: 2.9, w: 3.3, h: 0.85, fontSize: 15, color: on ? HEX.white : HEX.black });
+  });
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 4.2, w: W - 2 * M, h: 1.75, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Payback example" });
+  txt(s, "THE MATHS, AS AN EXAMPLE", { x: M + 0.4, y: 4.4, w: 6, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.red });
+  [
+    ["3টা ল্যাপটপ × ৳4,000 লাভ", "= মাসে ৳12,000"],
+    ["− ৳4,000 মাসিক খরচ", "= মাসে ৳8,000 বাড়তি"],
+    ["৳68,000 ÷ ৳8,000", "≈ ৯ মাসে খরচ উঠে আসে"],
+  ].forEach((c, i) => {
+    const x = M + 0.4 + i * 3.95;
+    txt(s, c[0], { x, y: 4.85, w: 3.7, h: 0.4, fontSize: 15, color: HEX.mutedDk });
+    txt(s, c[1], { x, y: 5.25, w: 3.7, h: 0.5, fontSize: 20, bold: true, color: HEX.white });
+  });
+  txt(s, "ল্যাপটপপ্রতি ৳4,000 লাভ ধরে উদাহরণ দেওয়া। আপনার আসল মার্জিন দিয়ে একসাথে হিসাবটা করে নেব।", { x: M, y: 6.2, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.muted });
+  s.addNotes("মালিকের কাছে সবচেয়ে জরুরি স্লাইড এটা। সহজ করে বলবেন: মাসে একটা বাড়তি ল্যাপটপেই মাসিক খরচ উঠে যায়, তিনটা হলে ৯ মাসের মধ্যে Growth-এর পুরো টাকা ফেরত। ল্যাপটপপ্রতি ৳4,000 লাভটা অনুমান, উনার আসল মার্জিন জিজ্ঞেস করে হিসাবটা সামনে বসে করে দেখান।");
+
   // ---------- 12. Monthly marketing ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
-  kicker(s, "11", "MARKETING", false);
+  kicker(s, "12", "MARKETING", false);
   s.addText("মাসিক মার্কেটিং: কাস্টমার যেন বারবার আসে", { placeholder: "title" });
   [
-    ["Lite", 6000, ["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "দোকানের ব্র্যান্ডে প্রোডাক্ট আর অফারের ডিজাইন", "লোকাল SEO সাপোর্ট: Google Business Profile, Maps"], "START WITH THE BASICS"],
-    ["Premium", 12000, ["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "Reels আর শর্ট ভিডিও", "On-page SEO: প্রোডাক্ট পেজ, টাইটেল, স্পিড", "Off-page SEO: ব্যাকলিংক আর লোকাল লিস্টিং"], "MORE REACH, MORE SALES"],
+    ["Lite", 6000, ["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "দোকানের ব্র্যান্ডে প্রোডাক্ট আর অফারের ডিজাইন", "লোকাল SEO: Google Maps-এ দোকান উপরে আনা"], "START WITH THE BASICS"],
+    ["Premium", 12000, ["ফেসবুক আর ইনস্টাগ্রামে নিয়মিত পোস্ট", "Reels আর শর্ট ভিডিও", "On-page SEO: সাইটটা গুগলে উপরে আনা", "Off-page SEO: অন্য সাইট থেকে লিংক আর লিস্টিং"], "MORE REACH, MORE SALES"],
   ].forEach(([name, price, feats, foot], i) => {
     const x = M + i * 6.17, y = 1.95, w = 5.96, h = 4.35, dk = i === 1;
     const fg = dk ? HEX.white : HEX.black, mt = dk ? HEX.mutedDk : HEX.muted;
@@ -409,7 +437,7 @@ async function icon(Comp, color, size = 256) {
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Close" });
-  kicker(s, "12", "ABOUT ME", false);
+  kicker(s, "13", "ABOUT ME", false);
   s.addText("কে বানাবে আপনার স্টোর", { placeholder: "title" });
   // left: identity card
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
@@ -451,19 +479,22 @@ async function icon(Comp, color, size = 256) {
 
   // ---------- 13. Next steps + contact ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
-  kicker(s, "13", "NEXT STEPS", true);
+  kicker(s, "14", "NEXT STEPS", true);
   s.addText("চলুন, মাবিনকে অনলাইনে নিয়ে আসি", { placeholder: "title" });
   [
     ["একসাথে ডেমোটা দেখি", "দোকানে বসে ৩০ মিনিট, আপনার ফোনেই"],
     ["প্রোডাক্ট আর দামের লিস্ট দিন", "Excel শিট বা দামের লিস্টের ছবি হলেই চলবে"],
     ["প্যাকেজ ঠিক করে কাজ শুরু", "৪ সপ্তাহের মধ্যে ক্যাশ অন ডেলিভারিসহ স্টোর চালু"],
   ].forEach((st, i) => {
-    const y = 2.05 + i * 1.4;
+    const y = 2.05 + i * 1.15;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.85, h: 0.85, fill: { color: i === 0 ? HEX.red : HEX.char2 }, line: { color: i === 0 ? HEX.red : HEX.char2 }, objectName: "Step " + (i + 1) + " block" });
     txt(s, "0" + (i + 1), { x: M, y, w: 0.85, h: 0.85, fontFace: MONO, fontSize: 24, bold: true, color: HEX.white, align: "center", valign: "middle" });
     txt(s, st[0], { x: M + 1.15, y: y + 0.02, w: 5.6, h: 0.42, fontSize: 21, bold: true, color: HEX.white });
     txt(s, st[1], { x: M + 1.15, y: y + 0.46, w: 5.6, h: 0.38, fontSize: 15, color: HEX.mutedDk });
   });
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.55, w: 6.55, h: 1.1, fill: { color: HEX.char }, line: { color: HEX.char2 }, objectName: "Reassurance" });
+  circleIcon(s, IC.check, M + 0.3, 5.82, 0.56, HEX.red, "No technical work");
+  txt(s, "আপনাকে টেকনিক্যাল কিছু শিখতে হবে না। সেটআপ, ট্রেনিং আর চালুর পরের সাপোর্ট সব আমার দায়িত্ব।", { x: M + 1.1, y: 5.55, w: 5.25, h: 1.1, fontSize: 15, color: HEX.white, valign: "middle" });
   s.addShape(pres.shapes.RECTANGLE, { x: 7.55, y: 1.95, w: 5.18, h: 4.7, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Contact card" });
   txt(s, "CONTACT", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   devLogo(s, 7.95, 2.7, 0.55, false);

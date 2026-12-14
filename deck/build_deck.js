@@ -135,7 +135,7 @@ async function icon(Comp, color, size = 256) {
   s.addImage({ path: LOGO_MARK, x: M, y: 0.6, w: 0.72, h: 0.72, objectName: "Mabin logo", altText: "Mabin Computer logo" });
   kicker(s, "MC", "SHARIATPUR SADAR", true, 1.5);
   s.addText([{ text: "Shariatpur's " }, { text: "first", options: { color: HEX.red } }, { text: " computer shop online" }], { placeholder: "title" });
-  s.addText("A complete e-commerce store and digital growth plan, with a working demo you can try today", { placeholder: "body" });
+  s.addText("A complete online store and marketing plan. Start selling online in 4 weeks; try the live demo today.", { placeholder: "body" });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 4.85, w: 5.0, h: 0.62, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block" });
   txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: M + 0.2, y: 4.85, w: 4.7, h: 0.62, fontSize: 14, color: C.background1, valign: "middle" });
   txt(s, "PREPARED BY", { x: M, y: 5.85, w: 2, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.mutedDk });
@@ -183,8 +183,8 @@ async function icon(Comp, color, size = 256) {
   kicker(s, "02", "MARKET", true);
   s.addText("Customers in Bangladesh shop for tech online first", { placeholder: "title" });
   [
-    ["US$6.0bn", "Bangladesh e-commerce revenue, 2025", "ECDB"],
-    ["US$1.4bn", "of that from electronics, 2025", "ECDB"],
+    ["US$6.0bn", "Bangladesh e-commerce in 2025 (about BDT 72,000 crore)", "ECDB"],
+    ["US$1.4bn", "of that from electronics (about BDT 16,800 crore)", "ECDB"],
     ["5.7M", "monthly visits to Star Tech's website (Feb 2025)", "Dhaka Tribune, citing SEMrush"],
   ].forEach((st, i) => {
     const x = M + i * 4.1;
@@ -195,7 +195,7 @@ async function icon(Comp, color, size = 256) {
   });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.05, w: W - 2 * M, h: 1.3, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "So-what banner" });
   circleIcon(s, IC.search, M + 0.3, 5.35, 0.7, HEX.red, "Search");
-  txt(s, [{ text: "What this means: ", options: { bold: true, color: HEX.redD } }, { text: "a buyer checks prices and stock on their phone before visiting a shop. If Mabin isn't in those results, the sale goes to a shop that is.", options: { color: HEX.black } }], { x: M + 1.3, y: 5.05, w: 10.5, h: 1.3, fontSize: 17, valign: "middle" });
+  txt(s, [{ text: "What this means: ", options: { bold: true, color: HEX.redD } }, { text: "Dhaka websites already deliver to Shariatpur. Your customers check their prices on the phone first; if Mabin isn't there, the sale goes to Dhaka.", options: { color: HEX.black } }], { x: M + 1.3, y: 5.05, w: 10.5, h: 1.3, fontSize: 17, valign: "middle" });
   s.addNotes("Market sizes are ECDB estimates; other research firms give somewhat different totals, so present them as 'around'. The Star Tech number shows how much traffic one online computer retailer gets.");
 
   // ---------- 4. Competitors ----------
@@ -337,7 +337,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("Live in 12 weeks, in three steps", { placeholder: "title" });
   s.addShape(pres.shapes.LINE, { x: M + 0.3, y: 2.6, w: W - 2 * M - 0.6, h: 0, line: { color: HEX.line, width: 3 }, objectName: "Timeline line" });
   [
-    ["WEEKS 1–4", "Launch the store", ["Product photos and catalogue", "Domain, hosting and SSL", "Cash on delivery and pickup", "Google Business Profile"]],
+    ["WEEKS 1–4", "Launch the store", ["Product photos and catalogue", "Own domain and hosting", "Cash on delivery and pickup", "Google Business Profile"]],
     ["WEEKS 5–8", "Payments and service", ["bKash, Nagad and card gateway", "Courier integration", "Online repair tickets and SMS", "Admin dashboard training"]],
     ["WEEKS 9–12", "Grow", ["Facebook and Instagram shop", "SEO for local searches", "Loyalty points and reviews", "Monthly sales report"]],
   ].forEach((p, i) => {
@@ -380,13 +380,41 @@ async function icon(Comp, color, size = 256) {
   txt(s, "Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price.", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
   s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Pro adds a branded Android and iOS app for repeat customers.");
 
+  // ---------- Value / payback ----------
+  s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
+  kicker(s, "11", "VALUE", false);
+  s.addText("The store pays for itself", { placeholder: "title" });
+  [
+    ["1 laptop", "one extra sale a month covers the BDT 4,000 monthly fee"],
+    ["3 laptops", "three extra sales a month recover the Growth package in about 9 months"],
+    ["24/7", "orders keep coming in even when the shop is closed"],
+  ].forEach((t, i) => {
+    const x = M + i * 4.1, on = i === 1;
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 1.95, w: 3.8, h: 1.95, fill: { color: on ? HEX.red : HEX.paper }, line: { color: on ? HEX.red : HEX.paper }, objectName: "Value tile " + (i + 1) });
+    txt(s, t[0], { x: x + 0.3, y: 2.15, w: 3.3, h: 0.7, fontSize: 34, bold: true, color: on ? HEX.white : HEX.red });
+    txt(s, t[1], { x: x + 0.3, y: 2.9, w: 3.3, h: 0.85, fontSize: 15, color: on ? HEX.white : HEX.black });
+  });
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 4.2, w: W - 2 * M, h: 1.75, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Payback example" });
+  txt(s, "THE MATHS, AS AN EXAMPLE", { x: M + 0.4, y: 4.4, w: 6, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.red });
+  [
+    ["3 laptops × BDT 4,000 profit", "= BDT 12,000 a month"],
+    ["− BDT 4,000 monthly fee", "= BDT 8,000 a month extra"],
+    ["BDT 68,000 ÷ 8,000", "≈ 9 months to recover"],
+  ].forEach((c, i) => {
+    const x = M + 0.4 + i * 3.95;
+    txt(s, c[0], { x, y: 4.85, w: 3.7, h: 0.4, fontSize: 15, color: HEX.mutedDk });
+    txt(s, c[1], { x, y: 5.25, w: 3.7, h: 0.5, fontSize: 20, bold: true, color: HEX.white });
+  });
+  txt(s, "Assumes about BDT 4,000 profit per laptop. We'll redo these numbers together with your real margins.", { x: M, y: 6.2, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.muted });
+  s.addNotes("This is the slide the owner cares about most. Keep it simple: one extra laptop a month pays the monthly fee; three extra a month pays back Growth in about 9 months. The BDT 4,000 profit per laptop is an assumption, so ask the owner for their real margin and redo the maths together.");
+
   // ---------- 12. Monthly marketing ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
-  kicker(s, "11", "MARKETING", false);
+  kicker(s, "12", "MARKETING", false);
   s.addText("Monthly marketing: keep customers coming back", { placeholder: "title" });
   [
-    ["Lite", 6000, ["Social media posts on Facebook and Instagram", "Product and offer designs in the shop's branding", "Local SEO support: Google Business Profile and Maps"], "START WITH THE BASICS"],
-    ["Premium", 12000, ["Social media posts on Facebook and Instagram", "Reels and short videos", "On-page SEO: product pages, titles and speed", "Off-page SEO: backlinks and local listings"], "MORE REACH, MORE SALES"],
+    ["Lite", 6000, ["Social media posts on Facebook and Instagram", "Product and offer designs in the shop's branding", "Local SEO: rank the shop higher on Google Maps"], "START WITH THE BASICS"],
+    ["Premium", 12000, ["Social media posts on Facebook and Instagram", "Reels and short videos", "On-page SEO: make the site rank higher on Google", "Off-page SEO: links from other sites and listings"], "MORE REACH, MORE SALES"],
   ].forEach(([name, price, feats, foot], i) => {
     const x = M + i * 6.17, y = 1.95, w = 5.96, h = 4.35, dk = i === 1;
     const fg = dk ? HEX.white : HEX.black, mt = dk ? HEX.mutedDk : HEX.muted;
@@ -408,7 +436,7 @@ async function icon(Comp, color, size = 256) {
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Close" });
-  kicker(s, "12", "ABOUT ME", false);
+  kicker(s, "13", "ABOUT ME", false);
   s.addText("Who will build your store", { placeholder: "title" });
   // left: identity card
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
@@ -450,19 +478,22 @@ async function icon(Comp, color, size = 256) {
 
   // ---------- 13. Next steps + contact ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
-  kicker(s, "13", "NEXT STEPS", true);
+  kicker(s, "14", "NEXT STEPS", true);
   s.addText("Let's put Mabin online", { placeholder: "title" });
   [
     ["Walk through the demo together", "30 minutes at the shop, on your own phone"],
     ["Share your product list and prices", "An Excel sheet or photos of price lists is enough to start"],
     ["Pick a package and start", "Store live with cash on delivery within 4 weeks"],
   ].forEach((st, i) => {
-    const y = 2.05 + i * 1.4;
+    const y = 2.05 + i * 1.15;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.85, h: 0.85, fill: { color: i === 0 ? HEX.red : HEX.char2 }, line: { color: i === 0 ? HEX.red : HEX.char2 }, objectName: "Step " + (i + 1) + " block" });
     txt(s, "0" + (i + 1), { x: M, y, w: 0.85, h: 0.85, fontFace: MONO, fontSize: 24, bold: true, color: HEX.white, align: "center", valign: "middle" });
     txt(s, st[0], { x: M + 1.15, y: y + 0.02, w: 5.6, h: 0.42, fontSize: 21, bold: true, color: HEX.white });
     txt(s, st[1], { x: M + 1.15, y: y + 0.46, w: 5.6, h: 0.38, fontSize: 15, color: HEX.mutedDk });
   });
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.55, w: 6.55, h: 1.1, fill: { color: HEX.char }, line: { color: HEX.char2 }, objectName: "Reassurance" });
+  circleIcon(s, IC.check, M + 0.3, 5.82, 0.56, HEX.red, "No technical work");
+  txt(s, "You don't need any technical skills. Setup, training and support after launch are all on me.", { x: M + 1.1, y: 5.55, w: 5.25, h: 1.1, fontSize: 15, color: HEX.white, valign: "middle" });
   s.addShape(pres.shapes.RECTANGLE, { x: 7.55, y: 1.95, w: 5.18, h: 4.7, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Contact card" });
   txt(s, "CONTACT", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   devLogo(s, 7.95, 2.7, 0.55, false);
