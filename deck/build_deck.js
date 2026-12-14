@@ -356,6 +356,8 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Plan" });
   kicker(s, "10", "PRICING", true);
   s.addText("Choose a package: 20% off for Mabin Computer", { placeholder: "title" });
+  s.addShape(pres.shapes.RECTANGLE, { x: 9.9, y: 0.4, w: 2.83, h: 0.38, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Offer deadline" });
+  txt(s, "OFFER ENDS 31 DEC 2026", { x: 9.9, y: 0.4, w: 2.83, h: 0.38, fontFace: MONO, fontSize: 12, bold: true, color: HEX.white, align: "center", valign: "middle" });
   const bdt = n => "BDT " + n.toLocaleString("en-IN");
   const off = n => Math.round(n * 0.8);
   [
@@ -382,7 +384,7 @@ async function icon(Comp, color, size = 256) {
     { text: "50% advance, 50% at launch", options: { bold: true, color: HEX.white } },
     { text: "   ·   Monthly fee covers hosting, security updates and support. 20% off applies to both prices.", options: { color: HEX.mutedDk } },
   ], { x: M, y: 6.5, w: W - 2 * M - 0.8, h: 0.34, fontSize: 12, valign: "middle" });
-  s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Payment is in two parts: 50% advance to start, 50% at launch. Pro adds a branded Android and iOS app for repeat customers.");
+  s.addNotes("The 20% discount is valid until 31 December 2026. All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Payment is in two parts: 50% advance to start, 50% at launch. Pro adds a branded Android and iOS app for repeat customers.");
 
   // ---------- Value / payback ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });

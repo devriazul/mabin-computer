@@ -175,8 +175,9 @@ T = [
  ('"/month"', '"/মাস"'),
  ('"50% advance, 50% at launch"', '"৫০% অ্যাডভান্স, বাকি ৫০% চালুর দিন"'),
  ('"   ·   Monthly fee covers hosting, security updates and support. 20% off applies to both prices."', '"   ·   মাসিক খরচে হোস্টিং, আপডেট আর সাপোর্ট ধরা আছে। ২০% ছাড় দুটোতেই।"'),
- ('"All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Payment is in two parts: 50% advance to start, 50% at launch. Pro adds a branded Android and iOS app for repeat customers."',
-  '"সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। পেমেন্ট দুই ভাগে: ৫০% অ্যাডভান্স দিয়ে কাজ শুরু, বাকি ৫০% স্টোর চালুর দিন। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।"'),
+ ('"OFFER ENDS 31 DEC 2026", { x: 9.9, y: 0.4, w: 2.83, h: 0.38, fontFace: MONO, fontSize: 12,', '"অফার ৩১ ডিসেম্বর ২০২৬ পর্যন্ত", { x: 9.9, y: 0.4, w: 2.83, h: 0.38, fontFace: LBL, fontSize: 13,'),
+ ('"The 20% discount is valid until 31 December 2026. All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Payment is in two parts: 50% advance to start, 50% at launch. Pro adds a branded Android and iOS app for repeat customers."',
+  '"২০% ছাড়টা ৩১ ডিসেম্বর ২০২৬ পর্যন্ত। সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। পেমেন্ট দুই ভাগে: ৫০% অ্যাডভান্স দিয়ে কাজ শুরু, বাকি ৫০% স্টোর চালুর দিন। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।"'),
  # ---- value ----
  ('"The store pays for itself"', '"খরচটা স্টোর নিজেই তুলে দেবে"'),
  ('["1 laptop", "one extra sale a month covers the BDT 4,000 monthly fee"]', '["1টা ল্যাপটপ", "মাসে একটা বাড়তি বিক্রিতেই ৳4,000 মাসিক খরচ উঠে যায়"]'),

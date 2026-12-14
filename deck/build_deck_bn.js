@@ -357,6 +357,8 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Plan" });
   kicker(s, "10", "PRICING", true);
   s.addText("প্যাকেজ: মাবিন কম্পিউটারের জন্য ২০% ছাড়", { placeholder: "title" });
+  s.addShape(pres.shapes.RECTANGLE, { x: 9.9, y: 0.4, w: 2.83, h: 0.38, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Offer deadline" });
+  txt(s, "অফার ৩১ ডিসেম্বর ২০২৬ পর্যন্ত", { x: 9.9, y: 0.4, w: 2.83, h: 0.38, fontFace: LBL, fontSize: 13, bold: true, color: HEX.white, align: "center", valign: "middle" });
   const bdt = n => "৳" + n.toLocaleString("en-IN");
   const off = n => Math.round(n * 0.8);
   [
@@ -383,7 +385,7 @@ async function icon(Comp, color, size = 256) {
     { text: "৫০% অ্যাডভান্স, বাকি ৫০% চালুর দিন", options: { bold: true, color: HEX.white } },
     { text: "   ·   মাসিক খরচে হোস্টিং, আপডেট আর সাপোর্ট ধরা আছে। ২০% ছাড় দুটোতেই।", options: { color: HEX.mutedDk } },
   ], { x: M, y: 6.5, w: W - 2 * M - 0.8, h: 0.34, fontSize: 12, valign: "middle" });
-  s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। পেমেন্ট দুই ভাগে: ৫০% অ্যাডভান্স দিয়ে কাজ শুরু, বাকি ৫০% স্টোর চালুর দিন। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
+  s.addNotes("২০% ছাড়টা ৩১ ডিসেম্বর ২০২৬ পর্যন্ত। সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। পেমেন্ট দুই ভাগে: ৫০% অ্যাডভান্স দিয়ে কাজ শুরু, বাকি ৫০% স্টোর চালুর দিন। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
 
   // ---------- Value / payback ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
