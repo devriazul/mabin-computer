@@ -6,6 +6,9 @@
 <title>Mabin Computer — Shariatpur's First Online Computer Shop (Demo)</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Mabin Computer, Shariatpur Sadar: laptops, gaming, routers, printers and accessories online with bKash, Nagad and cash on delivery. Concept demo by Devriazul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -199,6 +202,17 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<div class="qv-bg" id="qvBg" onclick="closeQV()"></div>
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvName" hidden></div>
+
+<nav class="mnav" aria-label="Quick navigation">
+  <a href="#top"><i data-ic="home"></i><span>Home</span></a>
+  <a href="#shop"><i data-ic="grid"></i><span>Shop</span></a>
+  <a href="#builder"><i data-ic="cpu"></i><span>Build PC</span></a>
+  <button type="button" onclick="openCart()"><i data-ic="cart"></i><span>Cart</span><b class="mnav-badge" id="mCartCount">0</b></button>
+  <a href="#" class="mnav-wa" onclick="event.preventDefault();toast('Demo: this opens a WhatsApp chat with the shop','chat')"><i data-ic="chat"></i><span>WhatsApp</span></a>
+</nav>
 
 <script src="icons.js"></script>
 <script src="app.js"></script>

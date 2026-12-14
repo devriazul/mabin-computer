@@ -58,7 +58,7 @@ document.querySelectorAll("[data-i18n]").forEach(el => (EN[el.dataset.i18n] = el
 // Products with an official photo in assets/products/<id>.jpg; others fall back to a flat category icon.
 const pic = p => `assets/products/${p.id}.jpg`;
 const catIcon = p => (CATS.find(c => c.id === p.cat) || {}).icon || "box";
-const thumbHtml = p => `<img src="${pic(p)}" alt="${p.brand} ${p.name}" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="emo">${ic(p.id === 17 ? "box" : catIcon(p))}</span>`;
+const thumbHtml = p => `<img src="${pic(p)}" alt="${p.brand} ${p.name}" loading="lazy" onload="this.parentNode.classList.add('has-img');this.parentNode.classList.remove('loading')" onerror="this.parentNode.classList.remove('loading');this.remove()"><span class="emo">${ic(p.id === 17 ? "box" : catIcon(p))}</span>`;
 const tk = n => "৳" + n.toLocaleString("en-IN");
 const $ = id => document.getElementById(id);
 let cat = "all", query = "", lang = "en";
@@ -79,23 +79,64 @@ function render() {
   const c = CATS.find(x => x.id === cat);
   $("shopTitle").textContent = query ? `Results for “${query}” (${list.length})` : (cat === "all" ? "All products" : c.label);
   $("grid").innerHTML = list.length ? list.map((p, n) => {
-    const bg = CATS.find(x => x.id === p.cat).bg;
-    const badge = p.tag === "sale" && p.old ? `<span class="badge">-${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tag === "new" ? `<span class="badge new">NEW</span>` : "";
-    return `<article class="card" data-reveal style="--d:${n % 4}">
-      <div class="thumb" style="background:${bg}">${badge}${thumbHtml(p)}</div>
+    return `<article class="card" data-reveal style="--d:${n % 4}" tabindex="0" aria-label="${p.name}, quick view" onclick="openQV(${p.id})" onkeydown="if(event.key==='Enter')openQV(${p.id})">
+      <div class="thumb loading">${badgeHtml(p)}${thumbHtml(p)}<span class="qv-hint">${ic("eye")}Quick view</span></div>
       <div class="card-body">
         <span class="brand">${p.brand}</span>
         <span class="name">${p.name}</span>
         <span class="spec">${p.spec}</span>
-        <span class="stock ${p.stock < 5 ? "low" : ""}">${p.stock < 5 ? `Only ${p.stock} left` : "In stock"}</span>
-        <div class="price-row"><span class="price">${tk(p.price)}</span>${p.old ? `<span class="old">${tk(p.old)}</span>` : ""}</div>
-        <button class="add" type="button" onclick="addToCart(${p.id}, this)">${ic("cart")}Add to cart</button>
+        <div class="price-row">
+          <div class="prices"><span class="price">${tk(p.price)}</span>${p.old ? `<span class="old">${tk(p.old)}</span>` : ""}</div>
+          <button class="add-ic" type="button" aria-label="Add ${p.name} to cart" onclick="event.stopPropagation();addToCart(${p.id}, this)">${ic("cart")}</button>
+        </div>
+        ${stockHtml(p)}
       </div></article>`;
   }).join("") : `<p class="muted empty-res">${ic("search")}No products match. Try “router” or “laptop”.</p>`;
   observeReveal();
 }
 
-function save() { localStorage.setItem("mabinCart", JSON.stringify(cart)); $("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0); }
+function save() {
+  localStorage.setItem("mabinCart", JSON.stringify(cart));
+  const n = cart.reduce((s, i) => s + i.qty, 0);
+  $("cartCount").textContent = n; $("mCartCount").textContent = n; $("mCartCount").hidden = !n;
+}
+const badgeHtml = p => p.tag === "sale" && p.old ? `<span class="badge">−${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tag === "new" ? `<span class="badge new">New</span>` : "";
+const stockHtml = p => `<span class="stock ${p.stock < 5 ? "low" : ""}"><i></i>${p.stock < 5 ? `Only ${p.stock} left` : "In stock"}</span>`;
+
+// ---------- quick view ----------
+let qvLast = null;
+function openQV(id) {
+  const p = PRODUCTS.find(x => x.id === id); qvLast = document.activeElement;
+  $("qv").innerHTML = `
+    <button class="qv-close" type="button" aria-label="Close" onclick="closeQV()">${ic("x")}</button>
+    <div class="qv-img thumb loading">${badgeHtml(p)}${thumbHtml(p)}</div>
+    <div class="qv-info">
+      <span class="brand">${p.brand}</span>
+      <h3 id="qvName">${p.name}</h3>
+      <p class="spec">${p.spec}</p>
+      ${stockHtml(p)}
+      <div class="qv-price"><span class="price">${tk(p.price)}</span>${p.old ? `<span class="old">${tk(p.old)}</span><span class="save">Save ${tk(p.old - p.price)}</span>` : ""}</div>
+      <ul class="qv-perks">
+        <li>${ic("shield")}Official brand warranty</li>
+        <li>${ic("truck")}Same-day delivery in Shariatpur Sadar</li>
+        <li>${ic("card")}0% EMI on selected cards${p.price >= 20000 ? ` · from ${tk(Math.ceil(p.price / 12))}/month` : ""}</li>
+        <li>${ic("store")}Free pickup from our shop</li>
+      </ul>
+      <div class="qv-actions">
+        <button class="btn primary" type="button" onclick="addToCart(${p.id}, this)">${ic("cart")}Add to cart</button>
+        <button class="btn soft" type="button" onclick="toast('Demo: this asks about the ${p.brand} product on WhatsApp','chat')">${ic("chat")}Ask on WhatsApp</button>
+      </div>
+    </div>`;
+  $("qv").hidden = false; $("qvBg").classList.add("open"); document.body.classList.add("noscroll");
+  requestAnimationFrame(() => $("qv").classList.add("open"));
+  $("qv").querySelector(".qv-close").focus();
+}
+function closeQV() {
+  $("qv").classList.remove("open"); $("qvBg").classList.remove("open"); document.body.classList.remove("noscroll");
+  setTimeout(() => { $("qv").hidden = true; }, 250);
+  if (qvLast) qvLast.focus({ preventScroll: true });
+}
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("qv").hidden) closeQV(); });
 function addToCart(id, btn) {
   const p = PRODUCTS.find(x => x.id === id);
   const line = cart.find(i => i.id === id);
@@ -191,8 +232,8 @@ function scrollToShop() {
   scrollTo({ top: $("shop").getBoundingClientRect().top + scrollY - headerH(), behavior: reduceMotion ? "auto" : "smooth" });
 }
 function flyToCart(btn) {
-  const card = btn && btn.closest(".card"), img = card && card.querySelector(".thumb img");
-  const cartBtn = $("cartBtn"), target = cartBtn.getBoundingClientRect();
+  const card = btn && btn.closest(".card, .qv"), img = card && card.querySelector(".thumb img");
+  const cartBtn = $("cartBtn").offsetParent ? $("cartBtn") : document.querySelector(".mnav button"), target = cartBtn.getBoundingClientRect();
   const bump = () => { cartBtn.classList.remove("bump"); void cartBtn.offsetWidth; cartBtn.classList.add("bump"); };
   if (!img || reduceMotion || !img.complete || !img.naturalWidth) return bump();
   const r = img.getBoundingClientRect(), ghost = img.cloneNode();
