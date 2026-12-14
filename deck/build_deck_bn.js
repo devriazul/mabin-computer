@@ -81,7 +81,7 @@ async function icon(Comp, color, size = 256) {
     title: "TITLE_DARK", background: { color: HEX.black },
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: M, y: 2.05, w: 6.1, h: 1.55, fontSize: 34, bold: true, fontFace: LBL, color: C.background1, valign: "top", align: "left" }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 17, fontFace: LBL, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 17, fontFace: LBL, lineSpacingMultiple: 1.15, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
     ],
   });
   pres.defineSlideMaster({
@@ -103,7 +103,7 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill }, line: { color: fill }, objectName: name + " circle" });
     s.addImage({ data, x: x + d * 0.27, y: y + d * 0.27, w: d * 0.46, h: d * 0.46, objectName: name + " icon", altText: name });
   };
-  const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, fontSize: 15, color: C.text1, valign: "top" }, o));
+  const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, lineSpacingMultiple: 1.12, fontSize: 15, color: C.text1, valign: "top" }, o));
   // Logo-inspired kicker: [ 01 ][ SECTION ] — black block + red block, monospace.
   const kicker = (s, num, label, dark, y = 0.42) => {
     const lw = 0.4 + label.length * 0.12;
@@ -248,7 +248,7 @@ async function icon(Comp, color, size = 256) {
   [
     [IC.cart, "পূর্ণ অনলাইন ক্যাটালগ", "ল্যাপটপ, গেমিং, রাউটার, প্রিন্টার ও এক্সেসরিজ, লাইভ দাম ও স্টকসহ"],
     [IC.mobile, "লোকাল পেমেন্ট", "বিকাশ, নগদ, রকেট, কার্ড ও ক্যাশ অন ডেলিভারি, নির্দিষ্ট কার্ডে EMI"],
-    [IC.desktop, "পিসি বিল্ডার", "ক্রেতা পার্টস বাছবেন, সাইট কম্প্যাটিবিলিটি চেক করবে, দোকান অ্যাসেম্বল করবে"],
+    [IC.desktop, "পিসি বিল্ডার", "পার্টস বাছাই, অটো কম্প্যাটিবিলিটি চেক, দোকানে অ্যাসেম্বল"],
     [IC.cog, "সার্ভিস বুকিং", "অনলাইনে রিপেয়ার টিকিট, SMS-এ স্ট্যাটাস আপডেট"],
     [IC.lang, "বাংলা + ইংরেজি", "এক ট্যাপে ভাষা বদল, মোবাইল-ফার্স্ট ডিজাইন"],
     [IC.wa, "হোয়াটসঅ্যাপ ও ফেসবুক", "কেনার আগে চ্যাট; পণ্য সরাসরি সোশ্যালে শেয়ার"],
@@ -361,8 +361,8 @@ async function icon(Comp, color, size = 256) {
   const bdt = n => "৳" + bnD(n.toLocaleString("en-IN"));
   const off = n => Math.round(n * 0.8);
   [
-    ["স্টার্টার", 45000, 3000, ["অনলাইন ক্যাটালগ (৩০০ পণ্য পর্যন্ত)", "ক্যাশ অন ডেলিভারি ও পিকআপ", "হোয়াটসঅ্যাপে অর্ডার", "গুগল বিজনেস প্রোফাইল সেটআপ"], "ছোট পরিসরে শুরুর জন্য সেরা"],
-    ["গ্রোথ", 85000, 5000, ["স্টার্টারের সবকিছু", "বিকাশ, নগদ ও কার্ড পেমেন্ট", "পিসি বিল্ডার ও সার্ভিস টিকিট", "অ্যাডমিন ড্যাশবোর্ড ও SMS অ্যালার্ট"], "মাবিনের জন্য প্রস্তাবিত"],
+    ["স্টার্টার", 45000, 3000, ["৩০০ পণ্যের অনলাইন ক্যাটালগ", "ক্যাশ অন ডেলিভারি ও পিকআপ", "হোয়াটসঅ্যাপে অর্ডার", "গুগল প্রোফাইল সেটআপ"], "ছোট পরিসরে শুরুর জন্য সেরা"],
+    ["গ্রোথ", 85000, 5000, ["স্টার্টারের সবকিছু", "বিকাশ, নগদ ও কার্ড পেমেন্ট", "পিসি বিল্ডার ও সার্ভিস টিকিট", "ড্যাশবোর্ড ও SMS অ্যালার্ট"], "মাবিনের জন্য প্রস্তাবিত"],
     ["প্রো", 150000, 8000, ["গ্রোথের সবকিছু", "কুরিয়ার ও স্টক সিঙ্ক", "৩ মাস ফেসবুক শপ ও SEO", "লয়্যালটি পয়েন্ট ও রিপোর্ট"], "পূর্ণ গ্রোথ প্যাকেজ"],
   ].forEach(([name, one, mon, feats, foot], i) => {
     const x = M + i * 4.1, y = 1.95, hl = i === 1;
@@ -375,7 +375,7 @@ async function icon(Comp, color, size = 256) {
     txt(s, bdt(off(one)), { x: x + 0.3, y: y + 1.15, w: 3.3, h: 0.6, fontSize: 30, bold: true, color: HEX.red });
     txt(s, [{ text: "এককালীন + " }, { text: bdt(mon), options: { strike: "sngStrike" } }, { text: " " + bdt(off(mon)) + "/মাস", options: { bold: true, color: fg } }], { x: x + 0.3, y: y + 1.8, w: 3.3, h: 0.32, fontSize: 12, color: mt });
     s.addShape(pres.shapes.LINE, { x: x + 0.3, y: y + 2.3, w: 3.2, h: 0, line: { color: hl ? HEX.line : HEX.char2, width: 1 }, objectName: "Divider" });
-    txt(s, feats.map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < feats.length - 1 } })), { x: x + 0.3, y: y + 2.45, w: 3.3, h: 1.45, fontSize: 14, color: fg, paraSpaceAfter: 5 });
+    txt(s, feats.map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < feats.length - 1 } })), { x: x + 0.3, y: y + 2.45, w: 3.3, h: 1.45, fontSize: 13, color: fg, paraSpaceAfter: 3 });
     s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: hl ? HEX.black : HEX.char2 }, line: { color: hl ? HEX.black : HEX.char2 }, objectName: "Package label" });
     txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: LBL, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
