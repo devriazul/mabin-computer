@@ -200,3 +200,125 @@ body{overflow-x:hidden}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.hero-stage img{animation:none}}
 @media (max-width:560px){.chip{font-size:.72rem;padding:7px 10px}.chip span{font-size:.66rem}.chip-loc{max-width:170px}.stage-logo{width:40px}}
+
+/* ================= flat icons ================= */
+.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;display:inline-block}
+.search button,.cart-btn,.lang,.top-actions a,.btn,.add,.catbar button,.pill,.trust li,.chip,.ic-line,.drawer-head h3,.toast,.compat,.ticket{display:inline-flex;align-items:center;gap:8px}
+.btn{justify-content:center}
+.search button .i{width:18px;height:18px}
+.cart-btn .i{width:20px;height:20px}
+.trust li .i{color:#4FC3F7}
+.chip{align-items:flex-start;flex-wrap:wrap;column-gap:8px}
+.chip b,.chip span{flex-basis:calc(100% - 26px)}
+.chip .chip-i{width:18px;height:18px;margin-top:1px;color:#4FC3F7}
+.chip-pay .chip-i{color:#1E9BD7}.chip-del .chip-i{color:#fff}
+.chip span{margin-left:26px;flex-basis:100%}
+.deal-card{position:relative;overflow:hidden}
+.deal-i{position:absolute;right:-6px;bottom:-10px;width:78px!important;height:78px!important;opacity:.18;stroke-width:1.5}
+.h-ic{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#EAF6FC;color:#137BB0;margin-right:12px;vertical-align:middle}
+.h-ic .i{width:22px;height:22px}
+.part .ico{color:#137BB0}.part .ico .i{width:22px;height:22px}
+.why-i{display:inline-grid!important;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(30,155,215,.15);color:#4FC3F7;font-size:1rem!important}
+.why-i .i{width:26px;height:26px}
+.ic-line .i{color:#1E9BD7}
+.ic-list{display:flex;flex-direction:column;gap:6px}
+.ic-list span{display:inline-flex;align-items:center;gap:8px}
+.ic-list .i{color:#4FC3F7}
+.wa-float .i{width:28px;height:28px;color:#fff}
+.thumb .emo{color:#137BB0}.thumb .emo .i{width:64px;height:64px;stroke-width:1.5}
+.ci .e .i{width:32px;height:32px;color:#137BB0}
+.empty-i{display:block!important;width:48px!important;height:48px!important;margin:0 auto 10px;color:#9AA4B5}
+.qty button{display:grid;place-items:center}.qty .i{width:14px;height:14px}
+.modal .big .i{width:56px;height:56px;color:#1E9BD7}
+.compat .i,.ticket .i{flex:none}
+.ticket{align-items:flex-start}
+.empty-res{display:flex;align-items:center;gap:8px}
+.add .i{width:16px;height:16px}
+.btn .i{width:18px;height:18px}
+.btn.primary .i:last-child{transition:transform .25s}
+.btn.primary:hover .i:last-child{transform:translateX(4px)}
+
+/* ================= motion ================= */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4FC3F7,#1E9BD7,#E8A317);transform-origin:0 50%;transform:scaleX(0);z-index:100}
+.topbar{transition:box-shadow .3s,background .3s}
+.topbar-inner{transition:padding .3s}
+.logo-img{transition:height .3s}
+body.scrolled .topbar{background:rgba(11,18,32,.94);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+body.scrolled .topbar-inner{padding-top:8px;padding-bottom:8px}
+body.scrolled .logo-img{height:36px}
+
+/* hero entrance */
+.hero-anim{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 120ms + 100ms)}
+body.loaded .hero-anim{opacity:1;transform:none}
+.hero-stage.hero-anim{transform:translateY(30px) scale(.97)}
+body.loaded .hero-stage.hero-anim{transform:none}
+.hero-stage{transition:transform .4s ease-out,opacity .8s,box-shadow .4s;will-change:transform}
+.chip{animation:chipIn .7s cubic-bezier(.2,.7,.2,1) both}
+.chip-loc{animation-delay:.7s}.chip-pay{animation-delay:.9s}.chip-del{animation-delay:1.1s}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+
+/* reveal on scroll */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+[data-reveal].in{opacity:1;transform:none}
+.card[data-reveal].in{transition:opacity .7s cubic-bezier(.2,.7,.2,1) calc(var(--d,0) * 90ms),transform .25s ease,box-shadow .25s ease}
+
+/* hover micro-interactions */
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(11,18,32,.12)}
+.thumb img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.07)}
+.deal-card{transition:transform .25s ease,box-shadow .25s ease}
+.deal-card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 16px 32px rgba(11,18,32,.25)}
+.deal-card:hover .deal-i{transform:rotate(-10deg) scale(1.1);opacity:.28}
+.deal-i{transition:transform .4s ease,opacity .4s}
+.catbar button{transition:background .2s,color .2s,transform .2s}
+.catbar button:active{transform:scale(.95)}
+.btn,.add,.cart-btn,.search button{transition:background .2s,transform .15s,box-shadow .2s}
+.btn:active,.add:active{transform:scale(.97)}
+.btn.primary:hover{box-shadow:0 8px 20px rgba(30,155,215,.4)}
+.part{transition:border-color .2s,box-shadow .2s}
+.part:focus-within{border-color:#1E9BD7;box-shadow:0 0 0 3px rgba(30,155,215,.15)}
+.why-grid>div:hover .why-i{transform:translateY(-3px);background:rgba(30,155,215,.28)}
+.why-i{transition:transform .25s,background .25s}
+.visit-img{overflow:hidden;border-radius:18px}
+.visit-img img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.visit-img:hover img{transform:scale(1.04)}
+
+/* cart bump, drawer, toast, top button */
+.cart-btn.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.drawer{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.drawer-bg{transition:opacity .3s}
+.ci{animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.toast{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast .i{color:#4FC3F7}
+.compat{transition:background .3s,color .3s}
+.ticket{animation:fadeUp .4s ease both}
+.to-top{position:fixed;right:24px;bottom:88px;width:44px;height:44px;border-radius:50%;border:0;background:#0B1220;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s;z-index:30}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#1E9BD7}
+.wa-float{transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* view transition for category / search switches */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-anim,[data-reveal]{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
+/* chip layout: icon column + two text rows */
+.chip{display:grid!important;grid-template-columns:18px auto;column-gap:8px;row-gap:1px;align-items:center}
+.chip .chip-i{grid-row:span 2;align-self:start;margin-top:2px}
+.chip b,.chip span{flex-basis:auto;margin-left:0}
+/* lazy images must stay in layout to load: fade in instead of display:none */
+.thumb img{display:block!important;opacity:0;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.thumb.has-img img{opacity:1}
+.thumb .emo{position:absolute;inset:0;display:grid!important;place-items:center;transition:opacity .3s}
+.thumb.has-img .emo{opacity:0;pointer-events:none}

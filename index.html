@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <div class="demo-bar">Concept demo by <a href="https://github.com/devriazul" target="_blank" rel="noopener"><b>Devriazul</b></a> for Mabin Computer · Prices, stock and checkout are sample data · No real orders or payments</div>
 
 <header class="topbar">
@@ -18,13 +19,13 @@
     </a>
     <form class="search" onsubmit="event.preventDefault();applySearch()">
       <input id="q" type="search" placeholder="Search laptops, routers, printers…" aria-label="Search products">
-      <button type="submit">Search</button>
+      <button type="submit"><i data-ic="search"></i><span>Search</span></button>
     </form>
     <nav class="top-actions">
-      <button class="lang" id="langBtn" type="button" title="Switch language">বাংলা</button>
-      <a href="#builder">PC Builder</a>
-      <a href="#service">Service</a>
-      <button class="cart-btn" type="button" onclick="openCart()" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+      <button class="lang" type="button" title="Switch language" onclick="toggleLang()"><i data-ic="lang"></i><span id="langBtn">বাংলা</span></button>
+      <a href="#builder"><i data-ic="cpu"></i>PC Builder</a>
+      <a href="#service"><i data-ic="wrench"></i>Service</a>
+      <button class="cart-btn" id="cartBtn" type="button" onclick="openCart()" aria-label="Open cart"><i data-ic="cart"></i><span id="cartCount">0</span></button>
     </nav>
   </div>
   <div class="catbar">
@@ -36,42 +37,42 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="pill" data-i18n="heroPill">📍 Shariatpur Sadar · The first computer shop in Shariatpur you can order from online</span>
-        <h1 data-i18n="heroTitle">Shariatpur's trusted computer shop, now open 24/7 online</h1>
-        <p data-i18n="heroSub">Genuine laptops, gaming gear, routers and printers with official warranty. Order from home, pay with bKash, Nagad or cash on delivery, and get it the same day in Shariatpur Sadar.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#shop" data-i18n="shopNow">Shop now</a>
-          <a class="btn ghost" href="#builder" data-i18n="buildPc">Build your PC</a>
+        <span class="pill hero-anim" style="--d:0"><i data-ic="pin"></i><span data-i18n="heroPill">Shariatpur Sadar · The first computer shop in Shariatpur you can order from online</span></span>
+        <h1 class="hero-anim" style="--d:1" data-i18n="heroTitle">Shariatpur's trusted computer shop, now open 24/7 online</h1>
+        <p class="hero-anim" style="--d:2" data-i18n="heroSub">Genuine laptops, gaming gear, routers and printers with official warranty. Order from home, pay with bKash, Nagad or cash on delivery, and get it the same day in Shariatpur Sadar.</p>
+        <div class="hero-cta hero-anim" style="--d:3">
+          <a class="btn primary" href="#shop"><span data-i18n="shopNow">Shop now</span><i data-ic="arrow"></i></a>
+          <a class="btn ghost" href="#builder"><i data-ic="cpu"></i><span data-i18n="buildPc">Build your PC</span></a>
         </div>
-        <ul class="trust">
-          <li>✅ <span data-i18n="t1">Official warranty</span></li>
-          <li>🚚 <span data-i18n="t2">Same-day delivery in Shariatpur</span></li>
-          <li>💵 <span data-i18n="t3">Cash on delivery</span></li>
-          <li>🛠️ <span data-i18n="t4">In-house service centre</span></li>
+        <ul class="trust hero-anim" style="--d:4">
+          <li><i data-ic="shield"></i><span data-i18n="t1">Official warranty</span></li>
+          <li><i data-ic="truck"></i><span data-i18n="t2">Same-day delivery in Shariatpur</span></li>
+          <li><i data-ic="cash"></i><span data-i18n="t3">Cash on delivery</span></li>
+          <li><i data-ic="wrench"></i><span data-i18n="t4">In-house service centre</span></li>
         </ul>
       </div>
-      <div class="hero-stage" aria-label="Featured products">
+      <div class="hero-stage hero-anim" style="--d:2" aria-label="Featured products" id="stage">
         <div class="stage-glow"></div>
         <img class="st-main" src="assets/products/4.jpg" alt="ASUS ROG Strix G16 gaming laptop">
         <img class="st-left" src="assets/products/7.jpg" alt="TP-Link Archer C6 router">
         <img class="st-right" src="assets/products/11.jpg" alt="Epson EcoTank L3210 printer">
-        <div class="chip chip-loc">📍 <b>Shariatpur Sadar</b><span>First online computer shop in Shariatpur</span></div>
-        <div class="chip chip-pay"><b>bKash · Nagad · COD</b><span>Pay your way</span></div>
-        <div class="chip chip-del">🚚 <b>Same-day</b><span>delivery in Sadar</span></div>
+        <div class="chip chip-loc"><i data-ic="pin" class="chip-i"></i><b>Shariatpur Sadar</b><span>First online computer shop in Shariatpur</span></div>
+        <div class="chip chip-pay"><i data-ic="wallet" class="chip-i"></i><b>bKash · Nagad · COD</b><span>Pay your way</span></div>
+        <div class="chip chip-del"><i data-ic="truck" class="chip-i"></i><b>Same-day</b><span>delivery in Sadar</span></div>
         <img class="stage-logo" src="assets/logo-mark.svg" alt="">
       </div>
     </div>
   </section>
 
   <section class="deals wrap">
-    <div class="deal-card d1"><b>ROG Gaming Week</b><span>Up to ৳8,000 off gaming laptops</span></div>
-    <div class="deal-card d2"><b>Wi-Fi 6 Upgrade</b><span>Free setup with any router</span></div>
-    <div class="deal-card d3"><b>Printer + Ink Combo</b><span>Save ৳1,500 on EcoTank bundles</span></div>
-    <div class="deal-card d4"><b>EMI 0%</b><span>3–12 months on selected cards</span></div>
+    <div class="deal-card d1" data-reveal style="--d:0"><i data-ic="gamepad" class="deal-i"></i><b>ROG Gaming Week</b><span>Up to ৳8,000 off gaming laptops</span></div>
+    <div class="deal-card d2" data-reveal style="--d:1"><i data-ic="wifi" class="deal-i"></i><b>Wi-Fi 6 Upgrade</b><span>Free setup with any router</span></div>
+    <div class="deal-card d3" data-reveal style="--d:2"><i data-ic="printer" class="deal-i"></i><b>Printer + Ink Combo</b><span>Save ৳1,500 on EcoTank bundles</span></div>
+    <div class="deal-card d4" data-reveal style="--d:3"><i data-ic="percent" class="deal-i"></i><b>EMI 0%</b><span>3–12 months on selected cards</span></div>
   </section>
 
   <section id="shop" class="wrap shop">
-    <div class="shop-head">
+    <div class="shop-head" data-reveal>
       <h2 id="shopTitle">All products</h2>
       <div class="shop-tools">
         <select id="sort" aria-label="Sort products" onchange="render()">
@@ -86,9 +87,9 @@
 
   <section id="builder" class="builder">
     <div class="wrap">
-      <h2>PC Builder</h2>
-      <p class="muted">Choose each part. We check compatibility and assemble it in our shop for free.</p>
-      <div class="builder-grid">
+      <h2 data-reveal><span class="h-ic"><i data-ic="cpu"></i></span>PC Builder</h2>
+      <p class="muted" data-reveal>Choose each part. We check compatibility and assemble it in our shop for free.</p>
+      <div class="builder-grid" data-reveal>
         <div class="builder-parts" id="parts"></div>
         <aside class="builder-sum">
           <h3>Your build</h3>
@@ -102,8 +103,8 @@
   </section>
 
   <section id="service" class="wrap service">
-    <div class="service-copy">
-      <h2>Book a repair or service</h2>
+    <div class="service-copy" data-reveal>
+      <h2><span class="h-ic"><i data-ic="wrench"></i></span>Book a repair or service</h2>
       <p class="muted">Laptop servicing, OS installation, printer repair and router setup. Get a ticket number and track status online.</p>
       <ol class="steps">
         <li><b>Book</b> online in 30 seconds</li>
@@ -112,7 +113,7 @@
         <li><b>Collect</b> with a service warranty</li>
       </ol>
     </div>
-    <form class="service-form" onsubmit="bookService(event)">
+    <form class="service-form" data-reveal style="--d:1" onsubmit="bookService(event)">
       <label>Device type
         <select id="svcDevice"><option>Laptop</option><option>Desktop PC</option><option>Printer</option><option>Router / Network</option></select>
       </label>
@@ -120,28 +121,28 @@
         <select id="svcIssue"><option>Running slow / virus</option><option>Display / keyboard</option><option>Not powering on</option><option>Windows installation</option><option>Other</option></select>
       </label>
       <label>Preferred date <input type="date" id="svcDate" required></label>
-      <button class="btn primary full" type="submit">Get a service ticket</button>
+      <button class="btn primary full" type="submit"><i data-ic="ticket"></i>Get a service ticket</button>
       <div class="ticket" id="ticket" hidden></div>
     </form>
   </section>
 
   <section class="wrap visit">
-    <img src="assets/storefront.jpg" alt="The real Mabin Computer shop front at night">
+    <div class="visit-img" data-reveal><img src="assets/storefront.jpg" alt="The real Mabin Computer shop front at night"></div>
     <div>
-      <span class="pill dark">Our real shop</span>
+      <span class="pill dark"><i data-ic="store"></i>Our real shop</span>
       <h2>Order online, pick up in person</h2>
       <p class="muted">Reserve any product on the website and collect it from our shop in Shariatpur Sadar the same day. Our service centre handles setup and repairs.</p>
-      <p>📍 <b>Shariatpur Sadar, Shariatpur</b></p>
-      <p><b>📞 01712-221470 · 01812-221470</b></p>
+      <p class="ic-line"><i data-ic="pin"></i><b>Shariatpur Sadar, Shariatpur</b></p>
+      <p class="ic-line"><i data-ic="phone"></i><b>01712-221470 · 01812-221470</b></p>
     </div>
   </section>
 
   <section class="why">
     <div class="wrap why-grid">
-      <div><span>🏪</span><b>Real shop, real people</b><p>Buy online, pick up in store or get it delivered.</p></div>
-      <div><span>🔒</span><b>Genuine products</b><p>Sourced from official distributors with warranty cards.</p></div>
-      <div><span>💬</span><b>WhatsApp support</b><p>Ask a question before you buy and get a quick reply.</p></div>
-      <div><span>⭐</span><b>Loyalty points</b><p>Earn points on every purchase and redeem on accessories.</p></div>
+      <div data-reveal style="--d:0"><span class="why-i"><i data-ic="store"></i></span><b>Real shop, real people</b><p>Buy online, pick up in store or get it delivered.</p></div>
+      <div data-reveal style="--d:1"><span class="why-i"><i data-ic="shield"></i></span><b>Genuine products</b><p>Sourced from official distributors with warranty cards.</p></div>
+      <div data-reveal style="--d:2"><span class="why-i"><i data-ic="chat"></i></span><b>WhatsApp support</b><p>Ask a question before you buy and get a quick reply.</p></div>
+      <div data-reveal style="--d:3"><span class="why-i"><i data-ic="star"></i></span><b>Loyalty points</b><p>Earn points on every purchase and redeem on accessories.</p></div>
     </div>
   </section>
 </main>
@@ -154,7 +155,7 @@
     </div>
     <div>
       <b>Contact</b>
-      <p class="muted-light">📍 Shariatpur Sadar, Shariatpur<br>📞 01712-221470 · 01812-221470<br>✉️ mabincomputer@gmail.com</p>
+      <p class="muted-light ic-list"><span><i data-ic="pin"></i>Shariatpur Sadar, Shariatpur</span><span><i data-ic="phone"></i>01712-221470 · 01812-221470</span><span><i data-ic="mail"></i>mabincomputer@gmail.com</span></p>
     </div>
     <div>
       <b>We accept</b>
@@ -167,11 +168,12 @@
   </div>
 </footer>
 
-<a class="wa-float" href="#" onclick="event.preventDefault();toast('Demo: this opens a WhatsApp chat with the shop')" aria-label="Chat on WhatsApp">💬</a>
+<a class="wa-float" href="#" onclick="event.preventDefault();toast('Demo: this opens a WhatsApp chat with the shop')" aria-label="Chat on WhatsApp"><i data-ic="chat"></i></a>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})"><i data-ic="up"></i></button>
 
 <div class="drawer-bg" id="drawerBg" onclick="closeCart()"></div>
 <aside class="drawer" id="drawer" aria-label="Shopping cart">
-  <div class="drawer-head"><h3>Your cart</h3><button type="button" onclick="closeCart()" aria-label="Close cart">✕</button></div>
+  <div class="drawer-head"><h3><i data-ic="cart"></i>Your cart</h3><button type="button" onclick="closeCart()" aria-label="Close cart"><i data-ic="x"></i></button></div>
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
@@ -183,13 +185,13 @@
       <label><input type="radio" name="pm" value="Card"> Card</label>
       <label><input type="radio" name="pm" value="Cash on delivery"> COD</label>
     </div>
-    <button class="btn primary full" type="button" onclick="checkout()">Place demo order</button>
+    <button class="btn primary full" type="button" onclick="checkout()"><i data-ic="check"></i>Place demo order</button>
   </div>
 </aside>
 
 <div class="modal-bg" id="modalBg" hidden>
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="big">🎉</div>
+    <div class="big"><i data-ic="party"></i></div>
     <h3>Demo order placed</h3>
     <p id="orderMsg"></p>
     <p class="muted small">In the live store the customer gets an SMS confirmation and the shop gets the order on its dashboard.</p>
@@ -198,6 +200,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

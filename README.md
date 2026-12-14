@@ -7,7 +7,7 @@ Designed and developed by **[Devriazul](https://github.com/devriazul)**.
 **Live demo:** https://devriazul.github.io/mabin-computer/
 
 ## What's here
-- `index.html`, `styles.css`, `app.js`: static demo store (no build step). Catalogue with search, categories and sort; cart with bKash / Nagad / card / COD and Shariatpur delivery zones; PC Builder with compatibility checks; service-ticket booking; English / Bangla toggle. Products, prices and orders are sample data; nothing is charged.
+- `index.html`, `styles.css`, `app.js`, `icons.js`: static demo store (no build step). Catalogue with search, categories and sort; cart with bKash / Nagad / card / COD and Shariatpur delivery zones; PC Builder with compatibility checks; service-ticket booking; English / Bangla toggle. Flat line icons (Lucide-style, ISC), scroll-reveal animations, sticky header, scroll progress bar, fly-to-cart animation and smooth anchor scrolling, all respecting reduced-motion settings. Products, prices and orders are sample data; nothing is charged.
 - `assets/logo-*.svg`, `assets/logo-mark-512.png`, `favicon.svg`: Mabin Computer logo (concept).
 - `assets/devriazul.svg`: developer badge.
 - `assets/storefront.jpg`: photo of the real shop.
