@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mabin Computer — Online Store (Concept Demo)</title>
-<meta name="description" content="Concept demo of an online store for Mabin Computer: laptops, gaming, routers, printers and accessories with bKash, Nagad and cash on delivery.">
+<title>Mabin Computer — Shariatpur's First Online Computer Shop (Demo)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Mabin Computer, Shariatpur Sadar: laptops, gaming, routers, printers and accessories online with bKash, Nagad and cash on delivery. Concept demo by Devriazul.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="demo-bar">Concept demo prepared for Mabin Computer · Prices, stock and checkout are sample data · No real orders or payments</div>
+<div class="demo-bar">Concept demo by <a href="https://github.com/devriazul" target="_blank" rel="noopener"><b>Devriazul</b></a> for Mabin Computer · Prices, stock and checkout are sample data · No real orders or payments</div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="logo" href="#top" aria-label="Mabin Computer home">
-      <span class="logo-mark">MC</span>
-      <span class="logo-text">MABIN <b>COMPUTER</b></span>
+      <img src="assets/logo-light.svg" alt="Mabin Computer" class="logo-img">
     </a>
     <form class="search" onsubmit="event.preventDefault();applySearch()">
       <input id="q" type="search" placeholder="Search laptops, routers, printers…" aria-label="Search products">
@@ -36,23 +36,29 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <span class="pill" data-i18n="heroPill">Genuine ASUS · ROG · TP-Link · Epson products</span>
-        <h1 data-i18n="heroTitle">Your trusted neighbourhood computer shop — now open 24/7 online</h1>
-        <p data-i18n="heroSub">Original laptops, gaming gear, routers and printers with official warranty. Pay with bKash, Nagad, card or cash on delivery. Same-day pickup from our shop.</p>
+        <span class="pill" data-i18n="heroPill">📍 Shariatpur Sadar · The first computer shop in Shariatpur you can order from online</span>
+        <h1 data-i18n="heroTitle">Shariatpur's trusted computer shop, now open 24/7 online</h1>
+        <p data-i18n="heroSub">Genuine laptops, gaming gear, routers and printers with official warranty. Order from home, pay with bKash, Nagad or cash on delivery, and get it the same day in Shariatpur Sadar.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#shop" data-i18n="shopNow">Shop now</a>
           <a class="btn ghost" href="#builder" data-i18n="buildPc">Build your PC</a>
         </div>
         <ul class="trust">
           <li>✅ <span data-i18n="t1">Official warranty</span></li>
-          <li>🚚 <span data-i18n="t2">Nationwide delivery</span></li>
+          <li>🚚 <span data-i18n="t2">Same-day delivery in Shariatpur</span></li>
           <li>💵 <span data-i18n="t3">Cash on delivery</span></li>
           <li>🛠️ <span data-i18n="t4">In-house service centre</span></li>
         </ul>
       </div>
-      <div class="hero-photo">
-        <img src="assets/storefront.jpg" alt="Mabin Computer shop front at night with illuminated signage">
-        <div class="photo-tag">📍 <span data-i18n="visit">Visit our shop · Pick up the same day</span></div>
+      <div class="hero-stage" aria-label="Featured products">
+        <div class="stage-glow"></div>
+        <img class="st-main" src="assets/products/4.jpg" alt="ASUS ROG Strix G16 gaming laptop">
+        <img class="st-left" src="assets/products/7.jpg" alt="TP-Link Archer C6 router">
+        <img class="st-right" src="assets/products/11.jpg" alt="Epson EcoTank L3210 printer">
+        <div class="chip chip-loc">📍 <b>Shariatpur Sadar</b><span>First online computer shop in Shariatpur</span></div>
+        <div class="chip chip-pay"><b>bKash · Nagad · COD</b><span>Pay your way</span></div>
+        <div class="chip chip-del">🚚 <b>Same-day</b><span>delivery in Sadar</span></div>
+        <img class="stage-logo" src="assets/logo-mark.svg" alt="">
       </div>
     </div>
   </section>
@@ -119,6 +125,17 @@
     </form>
   </section>
 
+  <section class="wrap visit">
+    <img src="assets/storefront.jpg" alt="The real Mabin Computer shop front at night">
+    <div>
+      <span class="pill dark">Our real shop</span>
+      <h2>Order online, pick up in person</h2>
+      <p class="muted">Reserve any product on the website and collect it from our shop in Shariatpur Sadar the same day. Our service centre handles setup and repairs.</p>
+      <p>📍 <b>Shariatpur Sadar, Shariatpur</b></p>
+      <p><b>📞 01712-221470 · 01812-221470</b></p>
+    </div>
+  </section>
+
   <section class="why">
     <div class="wrap why-grid">
       <div><span>🏪</span><b>Real shop, real people</b><p>Buy online, pick up in store or get it delivered.</p></div>
@@ -132,19 +149,22 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div>
-      <div class="logo light"><span class="logo-mark">MC</span><span class="logo-text">MABIN <b>COMPUTER</b></span></div>
+      <img src="assets/logo-light.svg" alt="Mabin Computer" class="logo-img footer-logo">
       <p class="muted-light">Laptops · Gaming · Networking · Printers · Accessories · Service centre</p>
     </div>
     <div>
       <b>Contact</b>
-      <p class="muted-light">📞 01712-221470 · 01812-221470<br>✉️ mabincomputer@gmail.com</p>
+      <p class="muted-light">📍 Shariatpur Sadar, Shariatpur<br>📞 01712-221470 · 01812-221470<br>✉️ mabincomputer@gmail.com</p>
     </div>
     <div>
       <b>We accept</b>
       <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>VISA</span><span>Mastercard</span><span>COD</span></div>
     </div>
   </div>
-  <div class="wrap copy">Concept demo, not a live store. Designed as a proposal for Mabin Computer.</div>
+  <div class="wrap copy dev-credit">
+    <span>Concept demo, not a live store · Proposal for Mabin Computer</span>
+    <a href="https://github.com/devriazul" target="_blank" rel="noopener" class="dev-link">Designed &amp; developed by <img src="assets/devriazul.svg" alt="Devriazul" height="26"></a>
+  </div>
 </footer>
 
 <a class="wa-float" href="#" onclick="event.preventDefault();toast('Demo: this opens a WhatsApp chat with the shop')" aria-label="Chat on WhatsApp">💬</a>
@@ -155,7 +175,7 @@
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
-    <div class="row"><span>Delivery</span><select id="ship" onchange="renderCart()"><option value="0">Shop pickup — Free</option><option value="80">Inside city — ৳80</option><option value="150">Outside city — ৳150</option></select></div>
+    <div class="row"><span>Delivery</span><select id="ship" onchange="renderCart()"><option value="0">Shop pickup — Free</option><option value="50">Shariatpur Sadar — ৳50</option><option value="80">Shariatpur district — ৳80</option><option value="150">Rest of Bangladesh — ৳150</option></select></div>
     <div class="row total"><span>Total</span><b id="grandTotal">৳0</b></div>
     <div class="paygrid" id="payMethods">
       <label><input type="radio" name="pm" value="bKash" checked> bKash</label>

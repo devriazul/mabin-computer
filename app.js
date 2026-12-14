@@ -18,7 +18,7 @@ const PRODUCTS = [
   { id: 6, cat: "gaming", brand: "ASUS ROG", name: "ROG Xbox Ally handheld", spec: "Windows handheld gaming PC", price: 82000, stock: 2, pop: 7, emoji: "🕹️", tag: "new" },
   { id: 7, cat: "network", brand: "TP-Link", name: "Archer C6 AC1200 Router", spec: "Dual band · 4 antennas · MU-MIMO", price: 3450, old: 3800, stock: 40, pop: 10, emoji: "📶" },
   { id: 8, cat: "network", brand: "TP-Link", name: "Archer AX23 Wi-Fi 6 Router", spec: "AX1800 · OneMesh", price: 6200, stock: 22, pop: 8, emoji: "📶", tag: "new" },
-  { id: 9, cat: "network", brand: "TP-Link", name: "Deco M4 Mesh (2-pack)", spec: "Whole-home Wi-Fi", price: 9800, stock: 9, pop: 6, emoji: "🏠" },
+  { id: 9, cat: "network", brand: "TP-Link", name: "Deco M4 Mesh (3-pack)", spec: "Whole-home Wi-Fi", price: 9800, stock: 9, pop: 6, emoji: "🏠" },
   { id: 10, cat: "network", brand: "Tenda", name: "F3 300Mbps Router", spec: "3 antennas · easy setup", price: 1350, stock: 60, pop: 9, emoji: "📡" },
   { id: 11, cat: "printer", brand: "Epson", name: "EcoTank L3210 All-in-One", spec: "Print · Scan · Copy · Ink tank", price: 16800, old: 17500, stock: 15, pop: 10, emoji: "🖨️", tag: "sale" },
   { id: 12, cat: "printer", brand: "Canon", name: "imageCLASS LBP6030 Laser", spec: "Mono laser · 18 ppm", price: 14200, stock: 7, pop: 6, emoji: "🖨️" },
@@ -43,17 +43,20 @@ const BUILD = {
 
 const I18N = {
   bn: {
-    heroPill: "আসল ASUS · ROG · TP-Link · Epson পণ্য",
-    heroTitle: "আপনার বিশ্বস্ত কম্পিউটার দোকান — এখন ২৪/৭ অনলাইনে",
-    heroSub: "অফিসিয়াল ওয়ারেন্টিসহ আসল ল্যাপটপ, গেমিং, রাউটার ও প্রিন্টার। বিকাশ, নগদ, কার্ড বা ক্যাশ অন ডেলিভারিতে পেমেন্ট করুন।",
+    heroPill: "📍 শরীয়তপুর সদর · শরীয়তপুরের প্রথম অনলাইন কম্পিউটার শপ",
+    heroTitle: "শরীয়তপুরের বিশ্বস্ত কম্পিউটার দোকান, এখন ২৪/৭ অনলাইনে",
+    heroSub: "অফিসিয়াল ওয়ারেন্টিসহ আসল ল্যাপটপ, গেমিং, রাউটার ও প্রিন্টার। ঘরে বসে অর্ডার করুন, বিকাশ, নগদ বা ক্যাশ অন ডেলিভারিতে পেমেন্ট করুন, শরীয়তপুর সদরে একই দিনে ডেলিভারি।",
     shopNow: "এখনই কিনুন", buildPc: "পিসি বিল্ড করুন",
-    t1: "অফিসিয়াল ওয়ারেন্টি", t2: "সারাদেশে ডেলিভারি", t3: "ক্যাশ অন ডেলিভারি", t4: "নিজস্ব সার্ভিস সেন্টার",
+    t1: "অফিসিয়াল ওয়ারেন্টি", t2: "শরীয়তপুরে একই দিনে ডেলিভারি", t3: "ক্যাশ অন ডেলিভারি", t4: "নিজস্ব সার্ভিস সেন্টার",
     visit: "আমাদের দোকানে আসুন · একই দিনে পিকআপ",
   },
 };
 const EN = {};
 document.querySelectorAll("[data-i18n]").forEach(el => (EN[el.dataset.i18n] = el.textContent));
 
+// Products with an official photo in assets/products/<id>.jpg; others fall back to the emoji.
+const pic = p => `assets/products/${p.id}.jpg`;
+const thumbHtml = p => `<img src="${pic(p)}" alt="${p.brand} ${p.name}" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="emo">${p.emoji}</span>`;
 const tk = n => "৳" + n.toLocaleString("en-IN");
 const $ = id => document.getElementById(id);
 let cat = "all", query = "", lang = "en";
@@ -77,7 +80,7 @@ function render() {
     const bg = CATS.find(x => x.id === p.cat).bg;
     const badge = p.tag === "sale" && p.old ? `<span class="badge">-${Math.round((1 - p.price / p.old) * 100)}%</span>` : p.tag === "new" ? `<span class="badge new">NEW</span>` : "";
     return `<article class="card">
-      <div class="thumb" style="background:${bg}">${badge}${p.emoji}</div>
+      <div class="thumb" style="background:${bg}">${badge}${thumbHtml(p)}</div>
       <div class="card-body">
         <span class="brand">${p.brand}</span>
         <span class="name">${p.name}</span>
@@ -93,7 +96,7 @@ function save() { localStorage.setItem("mabinCart", JSON.stringify(cart)); $("ca
 function addToCart(id) {
   const p = PRODUCTS.find(x => x.id === id);
   const line = cart.find(i => i.id === id);
-  line ? line.qty++ : cart.push({ id, name: p.name, price: p.price, emoji: p.emoji, qty: 1 });
+  line ? line.qty++ : cart.push({ id, name: p.name, price: p.price, emoji: p.emoji, img: pic(p), qty: 1 });
   save(); toast(`Added: ${p.name}`);
 }
 function changeQty(n, d) {
@@ -102,7 +105,7 @@ function changeQty(n, d) {
   save(); renderCart();
 }
 function renderCart() {
-  $("cartItems").innerHTML = cart.length ? cart.map((i, n) => `<div class="ci"><span class="e">${i.emoji}</span>
+  $("cartItems").innerHTML = cart.length ? cart.map((i, n) => `<div class="ci"><span class="e">${i.img ? `<img src="${i.img}" alt="" onerror="this.replaceWith('${i.emoji}')">` : i.emoji}</span>
     <span class="n"><b>${i.name}</b>${tk(i.price)}</span>
     <span class="qty"><button type="button" onclick="changeQty(${n},-1)">−</button>${i.qty}<button type="button" onclick="changeQty(${n},1)">+</button></span></div>`).join("")
     : `<div class="empty">Your cart is empty.<br>Add a laptop, router or printer to try checkout.</div>`;

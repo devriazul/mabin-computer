@@ -34,7 +34,7 @@ async function icon(Comp, color, size = 256) {
   const W = 13.333, H = 7.5, M = 0.6;
 
   // ---------- layouts ----------
-  const footer = (dark) => ({ text: { text: "Mabin Computer · Digital store proposal", options: { x: M, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: dark ? "8E9AB0" : C.text2 , isTextBox: true } } });
+  const footer = (dark) => ({ text: { text: "Mabin Computer · Digital store proposal · by Devriazul", options: { x: M, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: dark ? "8E9AB0" : C.text2 , isTextBox: true } } });
   pres.defineSlideMaster({
     title: "TITLE_DARK", background: { color: HEX.ink },
     objects: [{ placeholder: { options: { name: "title", type: "title", x: M, y: 2.2, w: 6.6, h: 2.0, fontSize: 44, bold: true, color: C.background1, valign: "top", align: "left" }, text: "" } },
@@ -51,6 +51,8 @@ async function icon(Comp, color, size = 256) {
     slideNumber: { x: W - M - 0.6, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "8E9AB0", align: "right" },
   });
 
+  const LOGO_MARK = "/Users/riazul/Desktop/Mabin Computer/assets/logo-mark-512.png";
+  const DEV_LOGO = "/Users/riazul/Desktop/Mabin Computer/assets/devriazul.png";
   const shopImg = "/Users/riazul/Desktop/Mabin Computer/assets/storefront.jpg";
   const siteImg = SP + "/site-hero.png";
   const mobImg = SP + "/site-mobile-crop.png";
@@ -74,11 +76,14 @@ async function icon(Comp, color, size = 256) {
   pres.addSection({ title: "Opening" });
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Opening" });
   s.addImage({ path: shopImg, x: 7.4, y: 0, w: 5.933, h: 7.5, sizing: { type: "cover", w: 5.933, h: 7.5 }, objectName: "Storefront photo", altText: "Mabin Computer shop front at night" });
-  txt(s, "PROPOSAL FOR MABIN COMPUTER", { x: M, y: 1.5, w: 6.4, h: 0.4, fontSize: 14, bold: true, color: HEX.sky, charSpacing: 3 });
-  s.addText("Your shop, open 24/7 — online", { placeholder: "title" });
+  s.addImage({ path: LOGO_MARK, x: M, y: 0.6, w: 0.75, h: 0.75, objectName: "Mabin logo", altText: "Mabin Computer logo" });
+  txt(s, "PROPOSAL FOR MABIN COMPUTER · SHARIATPUR SADAR", { x: M, y: 1.6, w: 6.6, h: 0.4, fontSize: 14, bold: true, color: HEX.sky, charSpacing: 3 });
+  s.addText("Shariatpur's first computer shop online", { placeholder: "title" });
   s.addText("A complete e-commerce store and digital growth plan, with a working demo you can try today", { placeholder: "body" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.8, w: 4.9, h: 0.6, rectRadius: 0.1, fill: { color: HEX.sky }, line: { color: HEX.sky }, objectName: "Demo link pill" });
-  txt(s, "Live demo: " + DEMO_URL, { x: M + 0.2, y: 5.8, w: 4.6, h: 0.6, fontSize: 15, bold: true, color: C.background1, valign: "middle", hyperlink: { url: "https://" + DEMO_URL } });
+  txt(s, "Prepared by", { x: M, y: 6.62, w: 1.1, h: 0.36, fontSize: 12, color: "8E9AB0", valign: "middle" });
+  s.addImage({ path: DEV_LOGO, x: M + 1.1, y: 6.62, w: 1.38, h: 0.36, objectName: "Devriazul logo", altText: "Devriazul" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.7, w: 4.9, h: 0.6, rectRadius: 0.1, fill: { color: HEX.sky }, line: { color: HEX.sky }, objectName: "Demo link pill" });
+  txt(s, "Live demo: " + DEMO_URL, { x: M + 0.2, y: 5.7, w: 4.6, h: 0.6, fontSize: 15, bold: true, color: C.background1, valign: "middle", hyperlink: { url: "https://" + DEMO_URL } });
   s.addNotes("Open with the photo of their own shop: they already have a strong brand on the street. The pitch is to put that same brand online. End the opening by saying the demo is live and they can tap through it on their phone during the meeting.");
 
   // ---------- 2. What we see today ----------
@@ -141,6 +146,26 @@ async function icon(Comp, color, size = 256) {
   s.addTable(rows, { x: M, y: 1.6, w: W - 2 * M, colW: [4.0, 2.7, 2.6, 2.833], rowH: 0.62, fontSize: 15, fontFace: "Calibri", border: { type: "solid", pt: 1, color: HEX.line }, fill: { color: HEX.white }, objectName: "Comparison table" });
   txt(s, "National chains include Star Tech, Ryans and Tech Land. Table compares typical capabilities, not a full audit.", { x: M, y: 6.1, w: W - 2 * M, h: 0.4, fontSize: 11, color: HEX.grey });
   s.addNotes("Key message: Mabin doesn't have to beat the chains on scale. It combines their online convenience with what it already has: a local shop, a service centre and personal relationships.");
+
+  // ---------- 4b. First mover ----------
+  s = pres.addSlide({ masterName: "CONTENT_DARK", sectionTitle: "Today" });
+  s.addText("Be the first in Shariatpur to sell online", { placeholder: "title" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 1.6, w: 4.3, h: 4.85, rectRadius: 0.2, fill: { color: HEX.sky }, line: { color: HEX.sky }, objectName: "First mover card" });
+  circleIcon(s, IC.map, M + 0.4, 1.95, 0.9, HEX.ink, "Location");
+  txt(s, "#1", { x: M + 0.4, y: 3.0, w: 3.6, h: 1.3, fontSize: 80, bold: true, color: HEX.white });
+  txt(s, "No computer shop in Shariatpur Sadar takes orders online today. The first one to do it owns the local searches.", { x: M + 0.4, y: 4.35, w: 3.6, h: 1.8, fontSize: 16, color: HEX.white });
+  const fm = [
+    [IC.search, "Own the local searches", "Rank first for 'laptop shop Shariatpur' and 'computer shop near me' on Google and Maps"],
+    [IC.cart, "Beat Dhaka delivery times", "Shoppers ordering from Dhaka websites wait 2 to 3 days. Mabin delivers the same day in Sadar"],
+    [IC.users, "Lock in the reviews early", "The first shop to collect Google reviews and Facebook followers is hard to catch"],
+  ];
+  fm.forEach((f, i) => {
+    const y = 1.7 + i * 1.6;
+    circleIcon(s, f[0], 5.45, y, 0.75, HEX.ink2, f[1]);
+    txt(s, f[1], { x: 6.45, y: y + 0.02, w: 6.2, h: 0.42, fontSize: 20, bold: true, color: HEX.white });
+    txt(s, f[2], { x: 6.45, y: y + 0.48, w: 6.2, h: 0.75, fontSize: 15, color: "C9D6EA" });
+  });
+  s.addNotes("This is the key local point: Mabin would be the first computer shop in Shariatpur Sadar with a full online store. Being first matters because local search results and reviews build up over time and favour whoever starts early. Delivery times from Dhaka sites are typical estimates; confirm with the owner's own experience.");
 
   // ---------- 5. Solution features ----------
   pres.addSection({ title: "Solution" });
@@ -290,8 +315,10 @@ async function icon(Comp, color, size = 256) {
     txt(s, st[1], { x: M + 1.15, y: y + 0.45, w: 6, h: 0.38, fontSize: 15, color: "C9D6EA" });
   });
   s.addImage({ path: shopImg, x: 8.1, y: 1.6, w: 4.63, h: 3.47, sizing: { type: "cover", w: 4.63, h: 3.47 }, objectName: "Shop photo small", altText: "Mabin Computer storefront" });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.1, y: 5.35, w: 4.63, h: 1.05, rectRadius: 0.12, fill: { color: HEX.ink2 }, line: { color: HEX.ink2 }, objectName: "Closing line card" });
-  txt(s, "Same trusted shop. Now open to every customer in the country, day and night.", { x: 8.3, y: 5.35, w: 4.3, h: 1.05, fontSize: 15, italic: true, color: HEX.white, valign: "middle" });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.1, y: 5.3, w: 4.63, h: 1.25, rectRadius: 0.12, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Developer card" });
+  txt(s, "Your developer", { x: 8.35, y: 5.45, w: 2.2, h: 0.3, fontSize: 12, color: HEX.grey });
+  s.addImage({ path: DEV_LOGO, x: 8.35, y: 5.8, w: 1.91, h: 0.5, objectName: "Devriazul logo closing", altText: "Devriazul" });
+  txt(s, [{ text: "github.com/devriazul", options: { hyperlink: { url: "https://github.com/devriazul" }, color: HEX.skyD, bold: true } }], { x: 10.4, y: 5.85, w: 2.25, h: 0.4, fontSize: 13, valign: "middle" });
   s.addNotes("Close by asking for the 30-minute walkthrough rather than a signature. Leave the demo link with them.");
 
   await pres.writeFile({ fileName: OUT });

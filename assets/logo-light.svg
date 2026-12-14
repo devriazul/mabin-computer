@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-label="Mabin Computer">
+  <defs><linearGradient id="mcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#137BB0"/></linearGradient></defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#mcg)"/>
+  <path d="M14 86 C 44 104, 98 94, 106 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="106" cy="40" r="6" fill="#E8A317"/>
+  <path d="M22 40 C 34 22, 62 16, 84 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <text x="58" y="76" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="42" fill="#fff" letter-spacing="-2">MC</text>
+  <text x="138" y="66" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="46" fill="#FFFFFF" letter-spacing="1">MABIN</text>
+  <text x="140" y="102" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="27" fill="#1E9BD7" letter-spacing="9.5">COMPUTER</text>
+</svg>
