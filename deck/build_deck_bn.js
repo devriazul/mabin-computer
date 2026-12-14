@@ -31,7 +31,6 @@ const THEME = {
 };
 const MONO = "Courier New";
 const LBL = "Nirmala UI";
-const bnD = s => String(s).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d]);
 
 async function icon(Comp, color, size = 256) {
   const svg = RDS.renderToStaticMarkup(React.createElement(Comp, { color: "#" + color, size: String(size) }));
@@ -74,14 +73,14 @@ async function icon(Comp, color, size = 256) {
   // ---------- layouts ----------
   const footerObjs = (dark) => [
     ...devParts(M, 6.98, 0.24, dark),
-    { text: { text: "মাবিন কম্পিউটার · ডিজিটাল স্টোর প্রস্তাবনা", options: { x: M + 1.08, y: 6.96, w: 5, h: 0.28, fontSize: 10, fontFace: LBL, color: dark ? HEX.mutedDk : HEX.muted, valign: "middle" } } },
+    { text: { text: "মাবিন কম্পিউটার · অনলাইন স্টোর প্রপোজাল", options: { x: M + 1.08, y: 6.96, w: 5, h: 0.28, fontSize: 10, fontFace: LBL, color: dark ? HEX.mutedDk : HEX.muted, valign: "middle" } } },
   ];
   const titlePh = (color) => ({ placeholder: { options: { name: "title", type: "title", x: M, y: 0.88, w: W - 2 * M, h: 0.85, fontSize: 28, bold: true, fontFace: LBL, color, valign: "middle", align: "left" }, text: "" } });
   pres.defineSlideMaster({
     title: "TITLE_DARK", background: { color: HEX.black },
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: M, y: 2.05, w: 6.1, h: 1.55, fontSize: 34, bold: true, fontFace: LBL, color: C.background1, valign: "top", align: "left" }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 17, fontFace: LBL, lineSpacingMultiple: 1.15, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: M, y: 3.75, w: 5.8, h: 0.9, fontSize: 16, fontFace: LBL, lineSpacingMultiple: 1.15, color: HEX.mutedDk, valign: "top", align: "left" }, text: "" } },
     ],
   });
   pres.defineSlideMaster({
@@ -106,17 +105,17 @@ async function icon(Comp, color, size = 256) {
   const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: LBL, lineSpacingMultiple: 1.12, fontSize: 15, color: C.text1, valign: "top" }, o));
   // Logo-inspired kicker: [ 01 ][ SECTION ] — black block + red block, monospace.
   const kicker = (s, num, label, dark, y = 0.42) => {
-    const lw = 0.4 + label.length * 0.12;
+    const lw = 0.32 + label.length * 0.105;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.52, h: 0.34, fill: { color: dark ? HEX.char2 : HEX.black }, line: { color: dark ? HEX.char2 : HEX.black }, objectName: "Kicker number" });
-    txt(s, num, { x: M, y, w: 0.52, h: 0.34, fontFace: LBL, fontSize: 12, bold: true, color: HEX.white, align: "center", valign: "middle" });
+    txt(s, num, { x: M, y, w: 0.52, h: 0.34, fontFace: MONO, fontSize: 12, bold: true, color: HEX.white, align: "center", valign: "middle" });
     s.addShape(pres.shapes.RECTANGLE, { x: M + 0.52, y, w: lw, h: 0.34, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Kicker label" });
-    txt(s, label, { x: M + 0.52, y, w: lw, h: 0.34, fontFace: LBL, fontSize: 12, bold: true, color: HEX.white, align: "center", valign: "middle" });
+    txt(s, label, { x: M + 0.52, y, w: lw, h: 0.34, fontFace: MONO, fontSize: 12, bold: true, color: HEX.white, align: "center", valign: "middle" });
   };
   // Contact rows: icon in a circle + linked text.
   const contactRows = (s, x, y, dark, gap = 0.58, fs = 16) => {
     [
       [IC.mail, ME.email, "mailto:" + ME.email],
-      [IC.wa, ME.phone + "  (হোয়াটসঅ্যাপ / ফোন)", ME.wa],
+      [IC.wa, ME.phone + "  (WhatsApp / কল)", ME.wa],
       [IC.globe, ME.web, "https://" + ME.web],
     ].forEach(([ic, label, url], i) => {
       const yy = y + i * gap;
@@ -135,16 +134,16 @@ async function icon(Comp, color, size = 256) {
   pres.addSection({ title: "Opening" });
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Opening" });
   s.addImage({ path: LOGO_MARK, x: M, y: 0.6, w: 0.72, h: 0.72, objectName: "Mabin logo", altText: "Mabin Computer logo" });
-  kicker(s, "MC", "শরীয়তপুর সদর", true, 1.5);
+  kicker(s, "MC", "SHARIATPUR SADAR", true, 1.5);
   s.addText([{ text: "শরীয়তপুরের " }, { text: "প্রথম", options: { color: HEX.red } }, { text: " অনলাইন কম্পিউটার শপ" }], { placeholder: "title" });
-  s.addText("সম্পূর্ণ ই-কমার্স স্টোর ও ডিজিটাল গ্রোথ প্ল্যান, সঙ্গে আজই চালিয়ে দেখার মতো একটি লাইভ ডেমো", { placeholder: "body" });
+  s.addText("পুরো একটা ই-কমার্স ওয়েবসাইট আর অনলাইনে বিক্রির প্ল্যান। ডেমো লাইভ, আজই ফোনে চালিয়ে দেখুন।", { placeholder: "body" });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 4.85, w: 5.0, h: 0.62, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block" });
-  txt(s, [{ text: "লাইভ ডেমো  ", options: { fontFace: LBL, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: M + 0.2, y: 4.85, w: 4.7, h: 0.62, fontSize: 14, color: C.background1, valign: "middle" });
-  txt(s, "প্রস্তুত করেছেন", { x: M, y: 5.85, w: 2, h: 0.3, fontFace: LBL, fontSize: 11, bold: true, color: HEX.mutedDk });
+  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: M + 0.2, y: 4.85, w: 4.7, h: 0.62, fontSize: 14, color: C.background1, valign: "middle" });
+  txt(s, "PREPARED BY", { x: M, y: 5.85, w: 2, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.mutedDk });
   devLogo(s, M, 6.2, 0.4, true);
   txt(s, [
     { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, breakLine: true } },
-    { text: "হোয়াটসঅ্যাপ " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, breakLine: true } },
+    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, breakLine: true } },
     { text: ME.web, options: { hyperlink: { url: "https://" + ME.web }, color: HEX.white, bold: true } },
   ], { x: M + 1.8, y: 6.05, w: 3.6, h: 0.8, fontSize: 13, valign: "middle" });
   // product showcase panel (official product photos on white)
@@ -153,22 +152,22 @@ async function icon(Comp, color, size = 256) {
   s.addImage({ path: P(7), x: 7.35, y: 4.5, w: 2.1, h: 2.11, objectName: "Router", altText: "TP-Link Archer C6 router" });
   s.addImage({ path: P(11), x: 9.85, y: 4.95, w: 2.6, h: 1.64, objectName: "Printer", altText: "Epson EcoTank L3210 printer" });
   s.addShape(pres.shapes.RECTANGLE, { x: 7.3, y: 0.85, w: 2.45, h: 0.42, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Location chip" });
-  txt(s, "শরীয়তপুর সদর", { x: 7.3, y: 0.85, w: 2.45, h: 0.42, fontFace: LBL, fontSize: 11, bold: true, color: HEX.white, align: "center", valign: "middle" });
+  txt(s, "SHARIATPUR SADAR", { x: 7.3, y: 0.85, w: 2.45, h: 0.42, fontFace: MONO, fontSize: 11, bold: true, color: HEX.white, align: "center", valign: "middle" });
   s.addShape(pres.shapes.RECTANGLE, { x: 10.6, y: 0.85, w: 1.88, h: 0.42, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Online chip" });
-  txt(s, "অনলাইনে অর্ডার", { x: 10.6, y: 0.85, w: 1.88, h: 0.42, fontFace: LBL, fontSize: 11, bold: true, color: HEX.white, align: "center", valign: "middle" });
-  s.addNotes("শুরুতেই মূল কথা বলুন: মাবিন হবে শরীয়তপুরের প্রথম কম্পিউটার শপ, যেখান থেকে ক্রেতারা অনলাইনে অর্ডার করতে পারবেন। ডেমো লাইভ আছে; মিটিংয়ের সময় তারা নিজের ফোনেই চালিয়ে দেখতে পারবেন। আপনার যোগাযোগের তথ্য এই স্লাইডে এবং শেষ দুটি স্লাইডে আছে।");
+  txt(s, "ORDER ONLINE", { x: 10.6, y: 0.85, w: 1.88, h: 0.42, fontFace: MONO, fontSize: 11, bold: true, color: HEX.white, align: "center", valign: "middle" });
+  s.addNotes("শুরুতেই আসল কথাটা বলুন: মাবিন হবে শরীয়তপুরের প্রথম কম্পিউটার দোকান, যেখান থেকে অনলাইনে অর্ডার করা যাবে। ডেমো লাইভ আছে, মিটিংয়ের মধ্যেই উনারা ফোনে চালিয়ে দেখতে পারবেন। আপনার নম্বর এই স্লাইডে আর শেষের দুইটাতে আছে।");
 
   // ---------- 2. The gap (original store photo) ----------
   pres.addSection({ title: "Today" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Today" });
-  kicker(s, "০১", "বর্তমান", false);
-  s.addText("রাস্তায় শক্তিশালী ব্র্যান্ড, অনলাইনে অদৃশ্য", { placeholder: "title" });
+  kicker(s, "01", "TODAY", false);
+  s.addText("দোকানের নাম সবাই চেনে, কিন্তু অনলাইনে মাবিন নেই", { placeholder: "title" });
   s.addImage({ path: shopImg, x: M, y: 1.95, w: 5.6, h: 4.2, sizing: { type: "cover", w: 5.6, h: 4.2 }, objectName: "Shop photo", altText: "Mabin Computer storefront at night" });
-  txt(s, "আজকের মাবিন কম্পিউটার: তিনটি আলোকিত সাইনবোর্ড, ROG ব্র্যান্ডিং আর পূর্ণ শোকেস", { x: M, y: 6.25, w: 5.6, h: 0.5, fontSize: 12, color: HEX.muted });
+  txt(s, "মাবিন কম্পিউটার এখন: তিনটা লাইটিং সাইনবোর্ড, ROG ব্র্যান্ডিং আর ভরা শোকেস", { x: M, y: 6.25, w: 5.6, h: 0.5, fontSize: 12, color: HEX.muted });
   [
-    ["বিশ্বস্ত ব্র্যান্ডের পণ্য", "ASUS, ROG, TP-Link, Tenda, Epson ও Canon তাকে সাজানো"],
-    ["নিজস্ব সার্ভিস সেন্টার", "রিপেয়ার ও সাপোর্ট, যা শুধু-অনলাইন প্রতিযোগীরা দিতে পারে না"],
-    ["দুটি হটলাইন ও ইমেইল", "ক্রেতারা এখনই ফোনে দোকানে যোগাযোগ করেন"],
+    ["নামী ব্র্যান্ডের প্রোডাক্ট", "ASUS, ROG, TP-Link, Tenda, Epson, Canon সবই আছে"],
+    ["নিজস্ব সার্ভিস সেন্টার", "সার্ভিসিং নিজেরাই দেন, যেটা অনলাইন শপ পারে না"],
+    ["দুইটা হটলাইন, একটা ইমেইল", "কাস্টমাররা এমনিতেই ফোনে যোগাযোগ করেন"],
   ].forEach((r, i) => {
     const y = 2.0 + i * 1.0;
     circleIcon(s, IC.check, 6.75, y, 0.55, HEX.black, "Strength " + (i + 1));
@@ -177,17 +176,17 @@ async function icon(Comp, color, size = 256) {
   });
   s.addShape(pres.shapes.RECTANGLE, { x: 6.75, y: 5.05, w: 5.98, h: 1.1, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Gap callout" });
   circleIcon(s, IC.times, 6.95, 5.32, 0.56, HEX.red, "Gap");
-  txt(s, [{ text: "ঘাটতি: ", options: { bold: true, color: HEX.red } }, { text: "ওয়েব সার্চে মাবিন কম্পিউটারের কোনো ওয়েবসাইট, অনলাইন ক্যাটালগ বা অনলাইন অর্ডারের ব্যবস্থা পাওয়া যায়নি", options: { color: HEX.white } }], { x: 7.7, y: 5.05, w: 4.85, h: 1.1, fontSize: 15, valign: "middle" });
-  s.addNotes("শক্তির দিকগুলো দোকানের সামনে থেকেই দেখা যায়: ব্র্যান্ড সাইনবোর্ড, শোকেসের পণ্য, সার্ভিস সেন্টারের সাইন আর মূল সাইনবোর্ডে যোগাযোগের তথ্য। ঘাটতি: দোকানের নাম দিয়ে ওয়েব সার্চ করে কিছুই পাওয়া যায়নি।");
+  txt(s, [{ text: "সমস্যাটা হলো: ", options: { bold: true, color: HEX.red } }, { text: "গুগলে মাবিন কম্পিউটার লিখে সার্চ দিলে কোনো ওয়েবসাইট, প্রোডাক্ট লিস্ট বা অনলাইনে অর্ডারের সুযোগ আসে না", options: { color: HEX.white } }], { x: 7.7, y: 5.05, w: 4.85, h: 1.1, fontSize: 15, valign: "middle" });
+  s.addNotes("ভালো দিকগুলো দোকানের সামনে দাঁড়ালেই বোঝা যায়: ব্র্যান্ডের সাইনবোর্ড, শোকেস, সার্ভিস সেন্টারের সাইন, সাইনবোর্ডে ফোন নম্বর। আর সমস্যা হলো, দোকানের নাম দিয়ে সার্চ দিলে অনলাইনে কিছুই আসে না।");
 
   // ---------- 3. Market ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Today" });
-  kicker(s, "০২", "বাজার", true);
-  s.addText("বাংলাদেশের ক্রেতারা প্রযুক্তিপণ্য আগে অনলাইনে খোঁজেন", { placeholder: "title" });
+  kicker(s, "02", "MARKET", true);
+  s.addText("কম্পিউটার কেনার আগে মানুষ এখন অনলাইনে দেখে নেয়", { placeholder: "title" });
   [
-    ["$৬.০ বিলিয়ন", "বাংলাদেশের ই-কমার্স আয়, ২০২৫", "ECDB"],
-    ["$১.৪ বিলিয়ন", "এর মধ্যে ইলেকট্রনিক্স থেকে, ২০২৫", "ECDB"],
-    ["৫৭ লাখ", "স্টার টেকের ওয়েবসাইটে মাসিক ভিজিট (ফেব্রুয়ারি ২০২৫)", "ঢাকা ট্রিবিউন (SEMrush-এর তথ্য)"],
+    ["$6.0 বিলিয়ন", "২০২৫ সালে দেশের ই-কমার্স বাজার", "ECDB"],
+    ["$1.4 বিলিয়ন", "এর মধ্যে শুধু ইলেকট্রনিক্স", "ECDB"],
+    ["57 লাখ", "Star Tech-এর ওয়েবসাইটে এক মাসে ভিজিট (ফেব্রুয়ারি ২০২৫)", "Dhaka Tribune (SEMrush)"],
   ].forEach((st, i) => {
     const x = M + i * 4.1;
     s.addShape(pres.shapes.RECTANGLE, { x, y: 1.95, w: 3.8, h: 2.75, fill: { color: HEX.char }, line: { color: HEX.char2 }, objectName: "Stat card " + (i + 1) });
@@ -197,61 +196,61 @@ async function icon(Comp, color, size = 256) {
   });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.05, w: W - 2 * M, h: 1.3, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "So-what banner" });
   circleIcon(s, IC.search, M + 0.3, 5.35, 0.7, HEX.red, "Search");
-  txt(s, [{ text: "এর অর্থ: ", options: { bold: true, color: HEX.redD } }, { text: "ক্রেতা দোকানে যাওয়ার আগে ফোনে দাম ও স্টক দেখে নেন। সেই সার্চ রেজাল্টে মাবিন না থাকলে বিক্রিটা চলে যায় অন্য দোকানে।", options: { color: HEX.black } }], { x: M + 1.3, y: 5.05, w: 10.5, h: 1.3, fontSize: 17, valign: "middle" });
-  s.addNotes("বাজারের আকার ECDB-এর হিসাব; অন্য গবেষণা প্রতিষ্ঠানের হিসাব কিছুটা আলাদা, তাই 'প্রায়' বলে উপস্থাপন করুন। স্টার টেকের সংখ্যা দেখায় একটি অনলাইন কম্পিউটার দোকানে কত ভিজিটর আসে।");
+  txt(s, [{ text: "তাহলে দাঁড়াল: ", options: { bold: true, color: HEX.redD } }, { text: "কাস্টমার দোকানে আসার আগেই ফোনে দাম আর স্টক দেখে নেয়। সেখানে মাবিন না থাকলে বিক্রিটা অন্য দোকানে চলে যায়।", options: { color: HEX.black } }], { x: M + 1.3, y: 5.05, w: 10.5, h: 1.3, fontSize: 17, valign: "middle" });
+  s.addNotes("বাজারের সংখ্যাগুলো ECDB-এর হিসাব, অন্য জায়গায় একটু কমবেশি আছে, তাই 'প্রায়' বলে বলবেন। Star Tech-এর সংখ্যাটা দেখায় একটা অনলাইন কম্পিউটার শপে কত মানুষ ঢোকে।");
 
   // ---------- 4. Competitors ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Today" });
-  kicker(s, "০৩", "প্রতিযোগিতা", false);
-  s.addText("চেইন শপ অনলাইনে এগিয়ে; মাবিন জিততে পারে আস্থায়", { placeholder: "title" });
+  kicker(s, "03", "COMPETITION", false);
+  s.addText("বড় চেইন শপ অনলাইনে এগিয়ে, মাবিনের আছে লোকাল ভরসা", { placeholder: "title" });
   const hdr = (t, red) => ({ text: t, options: { bold: true, color: HEX.white, fill: { color: red ? HEX.red : HEX.black }, align: "center", valign: "middle" } });
   const cell = (t, o = {}) => ({ text: t, options: Object.assign({ align: "center", valign: "middle", color: HEX.black }, o) });
-  const Y = (t = "হ্যাঁ") => cell(t, { bold: true }), N = (t = "না") => cell(t, { color: HEX.redD, bold: true });
-  const hi = (t = "হ্যাঁ") => cell(t, { bold: true, fill: { color: HEX.soft } });
+  const Y = (t = "আছে") => cell(t, { bold: true }), N = (t = "নেই") => cell(t, { color: HEX.redD, bold: true });
+  const hi = (t = "আছে") => cell(t, { bold: true, fill: { color: HEX.soft } });
   s.addTable([
-    [hdr("সুবিধা"), hdr("জাতীয় অনলাইন চেইন"), hdr("মাবিন এখন"), hdr("নতুন স্টোরসহ মাবিন", true)],
-    [cell("দামসহ অনলাইন ক্যাটালগ", { align: "left" }), Y(), N(), hi()],
+    [hdr("সুবিধা"), hdr("ঢাকার বড় অনলাইন শপ"), hdr("মাবিন এখন"), hdr("ওয়েবসাইট চালুর পর", true)],
+    [cell("দামসহ অনলাইন প্রোডাক্ট লিস্ট", { align: "left" }), Y(), N(), hi()],
     [cell("বিকাশ / নগদ / ক্যাশ অন ডেলিভারি", { align: "left" }), Y(), N("শুধু দোকানে"), hi()],
-    [cell("কম্প্যাটিবিলিটি চেকসহ পিসি বিল্ডার", { align: "left" }), Y(), N(), hi()],
-    [cell("লোকাল দোকান থেকে একই দিনে পিকআপ", { align: "left" }), cell("সীমিত শাখা"), Y(), hi("হ্যাঁ + অনলাইনে রিজার্ভ")],
-    [cell("ব্যক্তিগত সেবা ও নিজস্ব রিপেয়ার সেন্টার", { align: "left" }), cell("লাইনে অপেক্ষা"), Y(), hi("হ্যাঁ + অনলাইন টিকিট")],
-    [cell("বাংলা-প্রথম, হোয়াটসঅ্যাপ সাপোর্ট", { align: "left" }), cell("আংশিক"), Y("ফোনে"), hi()],
+    [cell("পিসি বিল্ডার (পার্টস মিলিয়ে দেখা)", { align: "left" }), Y(), N(), hi()],
+    [cell("একই দিনে দোকান থেকে পিকআপ", { align: "left" }), cell("অল্প কিছু ব্রাঞ্চে"), Y(), hi("আছে + অনলাইনে বুকিং")],
+    [cell("নিজের সার্ভিস সেন্টার, চেনা মুখ", { align: "left" }), cell("সিরিয়াল ধরে"), Y(), hi("আছে + অনলাইন টিকিট")],
+    [cell("বাংলায় কথা, WhatsApp-এ সাপোর্ট", { align: "left" }), cell("কিছুটা"), Y("ফোনে"), hi()],
   ], { x: M, y: 1.95, w: W - 2 * M, colW: [4.0, 2.7, 2.6, 2.833], rowH: 0.6, fontSize: 15, fontFace: LBL, border: { type: "solid", pt: 1, color: HEX.line }, fill: { color: HEX.white }, objectName: "Comparison table" });
-  txt(s, "জাতীয় চেইন বলতে স্টার টেক, রায়ানস ও টেক ল্যান্ড। এটি সাধারণ সুবিধার তুলনা, পূর্ণ অডিট নয়।", { x: M, y: 6.35, w: W - 2 * M, h: 0.35, fontSize: 11, color: HEX.muted });
-  s.addNotes("মূল বার্তা: আকারে চেইন শপকে হারানোর দরকার নেই। মাবিন তাদের অনলাইন সুবিধার সঙ্গে নিজের যা আছে তা যোগ করবে: লোকাল দোকান, সার্ভিস সেন্টার আর ব্যক্তিগত সম্পর্ক।");
+  txt(s, "বড় শপ বলতে Star Tech, Ryans, Tech Land। মোটামুটি ধারণা দেওয়ার জন্য তুলনা, পুরো অডিট না।", { x: M, y: 6.35, w: W - 2 * M, h: 0.35, fontSize: 11, color: HEX.muted });
+  s.addNotes("মূল কথা: বড় শপের সাথে সাইজে পাল্লা দেওয়ার দরকার নেই। ওদের মতো অনলাইন সুবিধা আর সাথে মাবিনের নিজের দোকান, সার্ভিস সেন্টার, চেনা কাস্টমার — এই মিলেই মাবিন এগিয়ে।");
 
   // ---------- 5. First mover ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Today" });
-  kicker(s, "০৪", "সুযোগ", true);
-  s.addText("শরীয়তপুরে প্রথম অনলাইনে বিক্রি শুরু করুন", { placeholder: "title" });
+  kicker(s, "04", "OPPORTUNITY", true);
+  s.addText("শরীয়তপুরে সবার আগে অনলাইনে বিক্রির সুযোগ", { placeholder: "title" });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.3, h: 4.6, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "First mover card" });
   circleIcon(s, IC.map, M + 0.4, 2.25, 0.85, HEX.black, "Location");
-  txt(s, "#১", { x: M + 0.4, y: 3.2, w: 3.6, h: 1.3, fontSize: 84, bold: true, color: HEX.white });
-  txt(s, "শরীয়তপুর সদরে কোনো কম্পিউটার শপ এখনো অনলাইনে অর্ডার নেয় না। যে প্রথম শুরু করবে, লোকাল সার্চ তারই দখলে।", { x: M + 0.4, y: 4.6, w: 3.6, h: 1.7, fontSize: 16, color: HEX.white });
+  txt(s, "#1", { x: M + 0.4, y: 3.2, w: 3.6, h: 1.3, fontSize: 84, bold: true, color: HEX.white });
+  txt(s, "সদরে এখনো কোনো কম্পিউটার দোকান অনলাইনে অর্ডার নেয় না। যে আগে শুরু করবে, গুগলে তার নামই আগে আসবে।", { x: M + 0.4, y: 4.6, w: 3.6, h: 1.7, fontSize: 16, color: HEX.white });
   [
-    [IC.search, "লোকাল সার্চে এক নম্বর", "গুগল ও ম্যাপসে 'laptop shop Shariatpur' ও 'computer shop near me' সার্চে সবার আগে থাকুন"],
-    [IC.bolt, "ঢাকার চেয়ে দ্রুত ডেলিভারি", "ঢাকার সাইট থেকে অর্ডার করলে ২–৩ দিন লাগে। মাবিন সদরে একই দিনে ডেলিভারি দেবে"],
-    [IC.users, "আগেভাগে রিভিউ জমান", "যে দোকান আগে গুগল রিভিউ আর ফেসবুক ফলোয়ার জমায়, তাকে ধরা কঠিন"],
+    [IC.search, "গুগলে সবার আগে মাবিন", "'laptop shop Shariatpur' বা 'computer shop near me' লিখলে প্রথমেই যেন মাবিন আসে"],
+    [IC.bolt, "ঢাকার চেয়ে আগে ডেলিভারি", "ঢাকার সাইটে অর্ডার দিলে ২-৩ দিন লাগে, মাবিন সদরে সেদিনই পৌঁছে দেবে"],
+    [IC.users, "রিভিউ আগেভাগে জমান", "যে দোকান আগে গুগল রিভিউ আর ফেসবুক ফলোয়ার পায়, পরে তাকে ধরা কঠিন"],
   ].forEach((f, i) => {
     const y = 2.05 + i * 1.5;
     circleIcon(s, f[0], 5.45, y, 0.75, HEX.char2, f[1]);
     txt(s, f[1], { x: 6.45, y: y + 0.02, w: 6.2, h: 0.42, fontSize: 20, bold: true, color: HEX.white });
     txt(s, f[2], { x: 6.45, y: y + 0.48, w: 6.2, h: 0.75, fontSize: 15, color: HEX.mutedDk });
   });
-  s.addNotes("মূল লোকাল পয়েন্ট: পূর্ণ অনলাইন স্টোরসহ মাবিন হবে শরীয়তপুর সদরের প্রথম কম্পিউটার শপ। লোকাল সার্চ আর রিভিউ সময়ের সঙ্গে জমে, তাই যে আগে শুরু করে সে এগিয়ে থাকে। ঢাকার সাইটের ডেলিভারি সময় সাধারণ অনুমান; মালিকের নিজের অভিজ্ঞতা জেনে নিন।");
+  s.addNotes("লোকাল পয়েন্টটা জোর দিয়ে বলবেন: পুরো অনলাইন স্টোরসহ মাবিন হবে সদরের প্রথম কম্পিউটার দোকান। গুগলের র‍্যাংক আর রিভিউ সময়ের সাথে জমে, যে আগে শুরু করে সে-ই সুবিধা পায়। ঢাকার ডেলিভারির সময়টা আনুমানিক, মালিকের নিজের অভিজ্ঞতা জিজ্ঞেস করে নিন।");
 
   // ---------- 6. Features ----------
   pres.addSection({ title: "Solution" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Solution" });
-  kicker(s, "০৫", "সমাধান", false);
-  s.addText("মাবিন অনলাইন স্টোর: ক্রেতার যা যা দরকার", { placeholder: "title" });
+  kicker(s, "05", "SOLUTION", false);
+  s.addText("মাবিনের অনলাইন স্টোরে যা যা থাকবে", { placeholder: "title" });
   [
-    [IC.cart, "পূর্ণ অনলাইন ক্যাটালগ", "ল্যাপটপ, গেমিং, রাউটার, প্রিন্টার ও এক্সেসরিজ, লাইভ দাম ও স্টকসহ"],
-    [IC.mobile, "লোকাল পেমেন্ট", "বিকাশ, নগদ, রকেট, কার্ড ও ক্যাশ অন ডেলিভারি, নির্দিষ্ট কার্ডে EMI"],
-    [IC.desktop, "পিসি বিল্ডার", "পার্টস বাছাই, অটো কম্প্যাটিবিলিটি চেক, দোকানে অ্যাসেম্বল"],
-    [IC.cog, "সার্ভিস বুকিং", "অনলাইনে রিপেয়ার টিকিট, SMS-এ স্ট্যাটাস আপডেট"],
-    [IC.lang, "বাংলা + ইংরেজি", "এক ট্যাপে ভাষা বদল, মোবাইল-ফার্স্ট ডিজাইন"],
-    [IC.wa, "হোয়াটসঅ্যাপ ও ফেসবুক", "কেনার আগে চ্যাট; পণ্য সরাসরি সোশ্যালে শেয়ার"],
+    [IC.cart, "সব প্রোডাক্ট অনলাইনে", "ল্যাপটপ, গেমিং, রাউটার, প্রিন্টার, এক্সেসরিজ — দাম আর স্টকসহ"],
+    [IC.mobile, "দেশি পেমেন্ট", "বিকাশ, নগদ, রকেট, কার্ড, ক্যাশ অন ডেলিভারি; কিছু কার্ডে EMI"],
+    [IC.desktop, "পিসি বিল্ডার", "কাস্টমার পার্টস বাছবে, সাইট মিলিয়ে দেখবে, দোকান বানিয়ে দেবে"],
+    [IC.cog, "সার্ভিস বুকিং", "অনলাইনে রিপেয়ারের সিরিয়াল, আপডেট যাবে SMS-এ"],
+    [IC.lang, "বাংলা আর ইংরেজি", "এক ট্যাপে ভাষা বদল, মোবাইলে চালানোর মতো করে বানানো"],
+    [IC.wa, "WhatsApp আর ফেসবুক", "কেনার আগে চ্যাট, প্রোডাক্ট সরাসরি শেয়ার"],
   ].forEach((f, i) => {
     const x = M + (i % 3) * 4.1, y = 1.95 + Math.floor(i / 3) * 2.4;
     s.addShape(pres.shapes.RECTANGLE, { x, y, w: 3.8, h: 2.15, fill: { color: HEX.paper }, line: { color: HEX.paper }, objectName: "Feature card " + (i + 1) });
@@ -259,34 +258,34 @@ async function icon(Comp, color, size = 256) {
     txt(s, f[1], { x: x + 0.3, y: y + 1.0, w: 3.3, h: 0.4, fontSize: 18, bold: true });
     txt(s, f[2], { x: x + 0.3, y: y + 1.4, w: 3.3, h: 0.7, fontSize: 14, color: HEX.muted });
   });
-  s.addNotes("এই সব ফিচার ডেমোতে কাজ করে, শুধু পেমেন্ট গেটওয়ে, SMS আর আসল হোয়াটসঅ্যাপ লিংক ছাড়া; এগুলোর জন্য দোকানের মার্চেন্ট অ্যাকাউন্ট লাগবে।");
+  s.addNotes("সব ফিচার ডেমোতে চলে। শুধু পেমেন্ট গেটওয়ে, SMS আর আসল WhatsApp লিংকের জন্য দোকানের মার্চেন্ট অ্যাকাউন্ট লাগবে।");
 
   // ---------- 7. Demo ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Solution" });
-  kicker(s, "০৬", "লাইভ ডেমো", true);
-  s.addText("এখনই চালিয়ে দেখুন: ডেমো লাইভ", { placeholder: "title" });
+  kicker(s, "06", "LIVE DEMO", true);
+  s.addText("ডেমোটা এখনই চালিয়ে দেখুন", { placeholder: "title" });
   txt(s, [{ text: DEMO_URL, options: { bold: true, color: HEX.red, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 6.5, y: 0.88, w: 6.23, h: 0.85, fontSize: 18, align: "right", valign: "middle" });
   s.addImage({ path: siteImg, x: M, y: 1.95, w: 7.36, h: 4.6, objectName: "Desktop screenshot", altText: "Screenshot of the demo store homepage on desktop" });
   s.addImage({ path: mobImg, x: 8.3, y: 1.95, w: 2.3, h: 4.6, objectName: "Mobile screenshot", altText: "Screenshot of the demo store on a phone" });
   txt(s, "ডেস্কটপ", { x: M, y: 6.62, w: 2, h: 0.25, fontSize: 11, color: HEX.mutedDk });
-  txt(s, "ফোন", { x: 8.3, y: 6.62, w: 2, h: 0.25, fontSize: 11, color: HEX.mutedDk });
+  txt(s, "মোবাইল", { x: 8.3, y: 6.62, w: 2, h: 0.25, fontSize: 11, color: HEX.mutedDk });
   s.addShape(pres.shapes.RECTANGLE, { x: 10.85, y: 1.95, w: 1.88, h: 4.6, fill: { color: HEX.char }, line: { color: HEX.char2 }, objectName: "Try this card" });
-  txt(s, "চালিয়ে দেখুন", { x: 11.05, y: 2.15, w: 1.5, h: 0.3, fontFace: LBL, fontSize: 12, bold: true, color: HEX.red });
-  ["পণ্যে ট্যাপ করে কুইক ভিউ", "কার্টে যোগ করে চেকআউট", "বাংলায় বদলান", "পিসি বিল্ড করুন", "রিপেয়ার বুক করুন"].forEach((t, i) => {
-    txt(s, bnD("0" + (i + 1)), { x: 11.05, y: 2.6 + i * 0.75, w: 0.4, h: 0.3, fontFace: LBL, fontSize: 11, bold: true, color: HEX.mutedDk });
+  txt(s, "TRY THIS", { x: 11.05, y: 2.15, w: 1.5, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.red });
+  ["যেকোনো প্রোডাক্টে ট্যাপ করুন", "কার্টে নিয়ে চেকআউট", "বাংলায় সুইচ করুন", "নিজের পিসি বানান", "রিপেয়ার বুক করুন"].forEach((t, i) => {
+    txt(s, "0" + (i + 1), { x: 11.05, y: 2.6 + i * 0.75, w: 0.4, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.mutedDk });
     txt(s, t, { x: 11.05, y: 2.85 + i * 0.75, w: 1.55, h: 0.45, fontSize: 12, color: HEX.white });
   });
-  s.addNotes("ডেমো খোলা অবস্থায় তাদের হাতে একটি ফোন দিন। ধাপগুলো: ROG ল্যাপটপে ট্যাপ করে কুইক ভিউ, কার্টে যোগ, বাংলায় বদল, ভুল CPU দিয়ে পিসি বিল্ড করে কম্প্যাটিবিলিটি সতর্কতা দেখান, তারপর একটি সার্ভিস টিকিট বুক করুন। সবকিছু নমুনা ডেটায় চলে; কোনো টাকা কাটে না।");
+  s.addNotes("ডেমো খুলে উনার হাতে ফোনটা দিন। ROG ল্যাপটপে ট্যাপ করে কুইক ভিউ, কার্টে নেওয়া, বাংলায় সুইচ, ভুল CPU দিয়ে পিসি বানিয়ে ওয়ার্নিংটা দেখানো, তারপর একটা সার্ভিস টিকিট। সব উদাহরণ ডেটা, কোনো টাকা কাটবে না।");
 
   // ---------- 8. Admin ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Solution" });
-  kicker(s, "০৭", "ড্যাশবোর্ড", false);
-  s.addText("পর্দার আড়ালে: দোকান চালানোর একটি ড্যাশবোর্ড", { placeholder: "title" });
+  kicker(s, "07", "DASHBOARD", false);
+  s.addText("দোকান চালানোর জন্য একটাই ড্যাশবোর্ড", { placeholder: "title" });
   [
-    [IC.box, "ইনভেন্টরি ও দাম", "কাউন্টার থেকেই স্টক আপডেট, তাই ওয়েবসাইট সবসময় সঠিক"],
-    [IC.cart, "অর্ডার ও ডেলিভারি", "নতুন অর্ডার অ্যালার্ট, কুরিয়ার বুকিং (পাঠাও, স্টেডফাস্ট, রেডএক্স) ও ইনভয়েস"],
-    [IC.sms, "কাস্টমার মেসেজ", "অর্ডার কনফার্ম, শিপড ও রিপেয়ার রেডি হলে অটো SMS"],
-    [IC.chart, "দৈনিক বিক্রির রিপোর্ট", "বেস্ট সেলার, কম স্টক এবং অনলাইন বনাম দোকানের বিক্রি এক নজরে"],
+    [IC.box, "স্টক আর দাম", "কাউন্টার থেকে স্টক আপডেট, ওয়েবসাইটেও সাথে সাথে"],
+    [IC.cart, "অর্ডার আর ডেলিভারি", "নতুন অর্ডারের নোটিফিকেশন, Pathao/Steadfast/RedX বুকিং, ইনভয়েস"],
+    [IC.sms, "কাস্টমারকে মেসেজ", "অর্ডার কনফার্ম, পাঠানো হলো, রিপেয়ার রেডি — নিজে থেকেই SMS যাবে"],
+    [IC.chart, "প্রতিদিনের সেলস রিপোর্ট", "কোনটা বেশি চলছে, কোনটার স্টক কম, অনলাইন আর দোকানের বিক্রি আলাদা করে"],
   ].forEach((a, i) => {
     const y = 1.95 + i * 1.15;
     circleIcon(s, a[0], M, y, 0.78, HEX.black, a[1]);
@@ -295,117 +294,117 @@ async function icon(Comp, color, size = 256) {
   });
   const dx = 7.2, dy = 1.95;
   s.addShape(pres.shapes.RECTANGLE, { x: dx, y: dy, w: 5.53, h: 4.55, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Dashboard mock frame" });
-  txt(s, "আজ মাবিন কম্পিউটারে", { x: dx + 0.3, y: dy + 0.22, w: 5, h: 0.4, fontSize: 15, bold: true, color: HEX.white });
-  [["২৪", "অনলাইন অর্ডার"], ["১৮", "পণ্যের স্টক কম"], ["৬", "রিপেয়ার টিকিট"]].forEach((k, i) => {
+  txt(s, "আজকের হিসাব · মাবিন কম্পিউটার", { x: dx + 0.3, y: dy + 0.22, w: 5, h: 0.4, fontSize: 15, bold: true, color: HEX.white });
+  [["24", "অনলাইন অর্ডার"], ["18", "প্রোডাক্টের স্টক কম"], ["6", "রিপেয়ার টিকিট"]].forEach((k, i) => {
     const kx = dx + 0.3 + i * 1.7;
     s.addShape(pres.shapes.RECTANGLE, { x: kx, y: dy + 0.75, w: 1.5, h: 1.1, fill: { color: HEX.char }, line: { color: HEX.char2 }, objectName: "KPI tile " + (i + 1) });
     txt(s, k[0], { x: kx + 0.12, y: dy + 0.83, w: 1.3, h: 0.55, fontSize: 24, bold: true, color: HEX.red });
     txt(s, k[1], { x: kx + 0.12, y: dy + 1.42, w: 1.3, h: 0.35, fontSize: 11, color: HEX.mutedDk });
   });
-  s.addChart(pres.charts.BAR, [{ name: "Orders", labels: ["সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি", "রবি"], values: [14, 18, 16, 21, 12, 29, 24] }], {
-    x: dx + 0.2, y: dy + 2.0, w: 5.1, h: 2.4, barDir: "col", chartColors: [HEX.red], showLegend: false, showTitle: true, title: "এই সপ্তাহের অনলাইন অর্ডার (নমুনা)",
+  s.addChart(pres.charts.BAR, [{ name: "Orders", labels: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"], values: [14, 18, 16, 21, 12, 29, 24] }], {
+    x: dx + 0.2, y: dy + 2.0, w: 5.1, h: 2.4, barDir: "col", chartColors: [HEX.red], showLegend: false, showTitle: true, title: "এই সপ্তাহের অনলাইন অর্ডার (উদাহরণ)",
     titleColor: HEX.mutedDk, titleFontSize: 11, titleFontFace: LBL, catAxisLabelColor: HEX.mutedDk, valAxisLabelColor: HEX.mutedDk, catAxisLabelFontSize: 10, valAxisLabelFontSize: 10,
     catAxisLabelFontFace: LBL, valAxisLabelFontFace: LBL, valGridLine: { color: HEX.char2, size: 0.5 }, catGridLine: { style: "none" }, valAxisHidden: true,
     showValue: true, dataLabelPosition: "outEnd", dataLabelColor: HEX.mutedDk, dataLabelFontSize: 10, dataLabelFontFace: LBL, objectName: "Sample orders chart",
   });
-  txt(s, "নমুনা সংখ্যাসহ ড্যাশবোর্ড প্রিভিউ", { x: dx, y: 6.55, w: 5.5, h: 0.3, fontSize: 11, color: HEX.muted });
-  s.addNotes("এটি অ্যাডমিন ভিউয়ের একটি নমুনা। সংখ্যাগুলো লেআউট দেখানোর জন্য, পূর্বাভাস নয়।");
+  txt(s, "সংখ্যাগুলো শুধু উদাহরণ হিসেবে দেওয়া", { x: dx, y: 6.55, w: 5.5, h: 0.3, fontSize: 11, color: HEX.muted });
+  s.addNotes("এটা অ্যাডমিন প্যানেলের একটা নমুনা। সংখ্যাগুলো শুধু দেখানোর জন্য, কোনো প্রজেকশন না।");
 
   // ---------- 9. Growth ----------
   pres.addSection({ title: "Plan" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
-  kicker(s, "০৮", "প্রবৃদ্ধি", false);
-  s.addText("ক্রেতারা কীভাবে স্টোর খুঁজে পাবেন", { placeholder: "title" });
+  kicker(s, "08", "GROWTH", false);
+  s.addText("কাস্টমার স্টোরটা খুঁজে পাবে কীভাবে", { placeholder: "title" });
   [
-    [IC.google, "খুঁজে পাওয়া", "গুগল বিজনেস প্রোফাইল, ম্যাপস আর 'laptop shop near me'-এর মতো সার্চে SEO"],
-    [IC.fb, "নজরে আসা", "ফেসবুক ও ইনস্টাগ্রাম শপ, সাপ্তাহিক ডিল পোস্ট ও বুস্টেড অফার"],
-    [IC.cart, "বিক্রি", "দ্রুত মোবাইল চেকআউট, ক্যাশ অন ডেলিভারি ও হোয়াটসঅ্যাপ চ্যাট"],
-    [IC.star, "ফিরিয়ে আনা", "লয়্যালটি পয়েন্ট, রিভিউ ও সার্ভিস রিমাইন্ডার"],
+    [IC.google, "গুগলে পাওয়া", "Google Business Profile, Maps আর 'laptop shop near me' টাইপ সার্চে SEO"],
+    [IC.fb, "ফেসবুকে নজর", "ফেসবুক-ইনস্টাগ্রাম শপ, প্রতি সপ্তাহে অফার পোস্ট আর বুস্ট"],
+    [IC.cart, "অর্ডার পাওয়া", "মোবাইলে সহজ চেকআউট, ক্যাশ অন ডেলিভারি, WhatsApp চ্যাট"],
+    [IC.star, "বারবার ফেরানো", "পয়েন্ট, রিভিউ আর সার্ভিসিংয়ের রিমাইন্ডার"],
   ].forEach((f, i) => {
     const x = M + i * 3.1, on = i === 2;
     s.addShape(pres.shapes.RECTANGLE, { x, y: 1.95, w: 2.8, h: 3.1, fill: { color: on ? HEX.black : HEX.paper }, line: { color: on ? HEX.black : HEX.paper }, objectName: "Funnel step " + (i + 1) });
     circleIcon(s, f[0], x + 0.3, 2.25, 0.72, on ? HEX.red : HEX.black, f[1]);
-    txt(s, bnD("0" + (i + 1)), { x: x + 1.8, y: 2.3, w: 0.7, h: 0.6, fontFace: LBL, fontSize: 22, bold: true, color: HEX.red, align: "right" });
+    txt(s, "0" + (i + 1), { x: x + 1.8, y: 2.3, w: 0.7, h: 0.6, fontFace: MONO, fontSize: 22, bold: true, color: HEX.red, align: "right" });
     txt(s, f[1], { x: x + 0.3, y: 3.2, w: 2.25, h: 0.45, fontSize: 20, bold: true, color: on ? HEX.white : HEX.black });
     txt(s, f[2], { x: x + 0.3, y: 3.72, w: 2.25, h: 1.25, fontSize: 14, color: on ? HEX.mutedDk : HEX.muted });
   });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.35, w: W - 2 * M, h: 1.1, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Funnel takeaway" });
-  txt(s, [{ text: "দ্রুত ফল  ", options: { bold: true, fontFace: LBL } }, { text: "ছবি ও দুটি ফোন নম্বরসহ ভেরিফায়েড গুগল ম্যাপস লিস্টিং স্টোর চালুর আগেই প্রথম সপ্তাহে কল আনতে পারে।" }], { x: M + 0.3, y: 5.35, w: W - 2 * M - 0.6, h: 1.1, fontSize: 16, color: HEX.white, valign: "middle" });
-  s.addNotes("ওয়েবসাইট কেন্দ্রে, কিন্তু ভিজিটর আসে প্রথমে গুগল ম্যাপস আর ফেসবুক থেকে। তৃতীয় ধাপে নতুন স্টোর আসল কাজটা করে।");
+  txt(s, [{ text: "QUICK WIN  ", options: { bold: true, fontFace: MONO } }, { text: "Google Maps-এ ছবি আর দুইটা নম্বরসহ ভেরিফায়েড লিস্টিং দিলে ওয়েবসাইট চালুর আগেই প্রথম সপ্তাহে কল আসা শুরু হতে পারে।" }], { x: M + 0.3, y: 5.35, w: W - 2 * M - 0.6, h: 1.1, fontSize: 16, color: HEX.white, valign: "middle" });
+  s.addNotes("ওয়েবসাইট মূল জায়গা, কিন্তু কাস্টমার প্রথমে আসবে Google Maps আর ফেসবুক থেকে। তিন নম্বর ধাপে গিয়ে স্টোর আসল কাজটা করে।");
 
   // ---------- 10. Roadmap ----------
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Plan" });
-  kicker(s, "০৯", "রোডম্যাপ", false);
-  s.addText("তিন ধাপে ১২ সপ্তাহে লাইভ", { placeholder: "title" });
+  kicker(s, "09", "ROADMAP", false);
+  s.addText("তিন ধাপে ১২ সপ্তাহে পুরোটা চালু", { placeholder: "title" });
   s.addShape(pres.shapes.LINE, { x: M + 0.3, y: 2.6, w: W - 2 * M - 0.6, h: 0, line: { color: HEX.line, width: 3 }, objectName: "Timeline line" });
   [
-    ["সপ্তাহ ১–৪", "স্টোর চালু", ["পণ্যের ছবি ও ক্যাটালগ", "ডোমেইন, হোস্টিং ও SSL", "ক্যাশ অন ডেলিভারি ও পিকআপ", "গুগল বিজনেস প্রোফাইল"]],
-    ["সপ্তাহ ৫–৮", "পেমেন্ট ও সার্ভিস", ["বিকাশ, নগদ ও কার্ড গেটওয়ে", "কুরিয়ার ইন্টিগ্রেশন", "অনলাইন রিপেয়ার টিকিট ও SMS", "অ্যাডমিন ড্যাশবোর্ড ট্রেনিং"]],
-    ["সপ্তাহ ৯–১২", "প্রবৃদ্ধি", ["ফেসবুক ও ইনস্টাগ্রাম শপ", "লোকাল সার্চের জন্য SEO", "লয়্যালটি পয়েন্ট ও রিভিউ", "মাসিক বিক্রির রিপোর্ট"]],
+    ["WEEKS 1–4", "স্টোর চালু", ["প্রোডাক্টের ছবি আর লিস্ট", "ডোমেইন, হোস্টিং, SSL", "ক্যাশ অন ডেলিভারি ও পিকআপ", "Google Business Profile"]],
+    ["WEEKS 5–8", "পেমেন্ট আর সার্ভিস", ["বিকাশ, নগদ, কার্ড গেটওয়ে", "কুরিয়ার কানেক্ট", "অনলাইন রিপেয়ার টিকিট, SMS", "ড্যাশবোর্ড চালানো শেখানো"]],
+    ["WEEKS 9–12", "বিক্রি বাড়ানো", ["ফেসবুক-ইনস্টাগ্রাম শপ", "লোকাল সার্চের SEO", "পয়েন্ট আর রিভিউ", "মাসিক সেলস রিপোর্ট"]],
   ].forEach((p, i) => {
     const x = M + i * 4.1;
-    txt(s, p[0], { x, y: 1.95, w: 3.8, h: 0.35, fontFace: LBL, fontSize: 13, bold: true, color: HEX.redD });
+    txt(s, p[0], { x, y: 1.95, w: 3.8, h: 0.35, fontFace: MONO, fontSize: 13, bold: true, color: HEX.redD });
     s.addShape(pres.shapes.OVAL, { x: x + 0.1, y: 2.37, w: 0.46, h: 0.46, fill: { color: i === 0 ? HEX.red : HEX.black }, line: { color: HEX.white, width: 3 }, objectName: "Milestone " + (i + 1) });
     s.addShape(pres.shapes.RECTANGLE, { x, y: 3.1, w: 3.8, h: 2.55, fill: { color: HEX.paper }, line: { color: HEX.paper }, objectName: "Phase card " + (i + 1) });
     txt(s, p[1], { x: x + 0.3, y: 3.32, w: 3.3, h: 0.45, fontSize: 20, bold: true });
     txt(s, p[2].map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < p[2].length - 1 } })), { x: x + 0.3, y: 3.9, w: 3.3, h: 1.65, fontSize: 15, color: HEX.black, paraSpaceAfter: 6 });
   });
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 5.9, w: W - 2 * M, h: 0.75, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "Roadmap takeaway" });
-  txt(s, [{ text: "৪র্থ সপ্তাহ থেকেই বিক্রি  ", options: { bold: true, fontFace: LBL, color: HEX.red } }, { text: "আগে ক্যাশ অন ডেলিভারি ও দোকান পিকআপ চালু হবে, তাই পেমেন্ট গেটওয়ের অনুমোদনের অপেক্ষা নেই।", options: { color: HEX.white } }], { x: M + 0.3, y: 5.9, w: W - 2 * M - 0.6, h: 0.75, fontSize: 15, valign: "middle" });
-  s.addNotes("প্রথম ধাপেই ক্যাশ অন ডেলিভারি ও পিকআপ দিয়ে বিক্রি শুরু, তাই পেমেন্ট গেটওয়ের অনুমোদনের (যাতে কয়েক সপ্তাহ লাগতে পারে) জন্য অপেক্ষা করতে হয় না।");
+  txt(s, [{ text: "SELLING FROM WEEK 4  ", options: { bold: true, fontFace: MONO, color: HEX.red } }, { text: "শুরুতেই ক্যাশ অন ডেলিভারি আর দোকান থেকে পিকআপ চালু, গেটওয়ের অনুমোদনের জন্য বসে থাকতে হবে না।", options: { color: HEX.white } }], { x: M + 0.3, y: 5.9, w: W - 2 * M - 0.6, h: 0.75, fontSize: 15, valign: "middle" });
+  s.addNotes("প্রথম ধাপেই ক্যাশ অন ডেলিভারি আর পিকআপ দিয়ে বিক্রি শুরু। পেমেন্ট গেটওয়ের অনুমোদনে কয়েক সপ্তাহ লাগতে পারে, তার জন্য বসে থাকতে হবে না।");
 
   // ---------- 11. Packages (20% off) ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Plan" });
-  kicker(s, "১০", "মূল্য", true);
-  s.addText("প্যাকেজ বেছে নিন: মাবিন কম্পিউটারের জন্য ২০% ছাড়", { placeholder: "title" });
-  const bdt = n => "৳" + bnD(n.toLocaleString("en-IN"));
+  kicker(s, "10", "PRICING", true);
+  s.addText("প্যাকেজ: মাবিন কম্পিউটারের জন্য ২০% ছাড়", { placeholder: "title" });
+  const bdt = n => "৳" + n.toLocaleString("en-IN");
   const off = n => Math.round(n * 0.8);
   [
-    ["স্টার্টার", 45000, 3000, ["৩০০ পণ্যের অনলাইন ক্যাটালগ", "ক্যাশ অন ডেলিভারি ও পিকআপ", "হোয়াটসঅ্যাপে অর্ডার", "গুগল প্রোফাইল সেটআপ"], "ছোট পরিসরে শুরুর জন্য সেরা"],
-    ["গ্রোথ", 85000, 5000, ["স্টার্টারের সবকিছু", "বিকাশ, নগদ ও কার্ড পেমেন্ট", "পিসি বিল্ডার ও সার্ভিস টিকিট", "ড্যাশবোর্ড ও SMS অ্যালার্ট"], "মাবিনের জন্য প্রস্তাবিত"],
-    ["প্রো", 150000, 8000, ["গ্রোথের সবকিছু", "কুরিয়ার ও স্টক সিঙ্ক", "৩ মাস ফেসবুক শপ ও SEO", "লয়্যালটি পয়েন্ট ও রিপোর্ট"], "পূর্ণ গ্রোথ প্যাকেজ"],
+    ["Starter", 45000, 3000, ["৩০০ প্রোডাক্ট পর্যন্ত লিস্ট", "ক্যাশ অন ডেলিভারি ও পিকআপ", "WhatsApp-এ অর্ডার", "Google প্রোফাইল সেটআপ"], "BEST TO START SMALL"],
+    ["Growth", 85000, 5000, ["Starter-এর সব কিছু", "বিকাশ, নগদ, কার্ড পেমেন্ট", "পিসি বিল্ডার, সার্ভিস টিকিট", "ড্যাশবোর্ড আর SMS"], "RECOMMENDED FOR MABIN"],
+    ["Pro", 150000, 8000, ["Growth-এর সব কিছু", "কুরিয়ার আর স্টক সিঙ্ক", "৩ মাস ফেসবুক শপ ও SEO", "পয়েন্ট সিস্টেম আর রিপোর্ট"], "FULL GROWTH PACKAGE"],
   ].forEach(([name, one, mon, feats, foot], i) => {
     const x = M + i * 4.1, y = 1.95, hl = i === 1;
     const fg = hl ? HEX.black : HEX.white, mt = hl ? HEX.muted : HEX.mutedDk;
     s.addShape(pres.shapes.RECTANGLE, { x, y, w: 3.8, h: 4.45, fill: { color: hl ? HEX.white : HEX.char }, line: { color: hl ? HEX.white : HEX.char2 }, objectName: "Package " + name });
     txt(s, name, { x: x + 0.3, y: y + 0.25, w: 2, h: 0.45, fontSize: 22, bold: true, color: fg });
     s.addShape(pres.shapes.RECTANGLE, { x: x + 2.55, y: y + 0.28, w: 0.95, h: 0.34, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Discount tag" });
-    txt(s, "২০% ছাড়", { x: x + 2.55, y: y + 0.28, w: 0.95, h: 0.34, fontFace: LBL, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
+    txt(s, "20% OFF", { x: x + 2.55, y: y + 0.28, w: 0.95, h: 0.34, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
     txt(s, bdt(one), { x: x + 0.3, y: y + 0.85, w: 3.3, h: 0.32, fontSize: 14, color: mt, strike: "sngStrike" });
     txt(s, bdt(off(one)), { x: x + 0.3, y: y + 1.15, w: 3.3, h: 0.6, fontSize: 30, bold: true, color: HEX.red });
     txt(s, [{ text: "এককালীন + " }, { text: bdt(mon), options: { strike: "sngStrike" } }, { text: " " + bdt(off(mon)) + "/মাস", options: { bold: true, color: fg } }], { x: x + 0.3, y: y + 1.8, w: 3.3, h: 0.32, fontSize: 12, color: mt });
     s.addShape(pres.shapes.LINE, { x: x + 0.3, y: y + 2.3, w: 3.2, h: 0, line: { color: hl ? HEX.line : HEX.char2, width: 1 }, objectName: "Divider" });
     txt(s, feats.map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < feats.length - 1 } })), { x: x + 0.3, y: y + 2.45, w: 3.3, h: 1.45, fontSize: 13, color: fg, paraSpaceAfter: 3 });
     s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: hl ? HEX.black : HEX.char2 }, line: { color: hl ? HEX.black : HEX.char2 }, objectName: "Package label" });
-    txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: LBL, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
+    txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
-  txt(s, "মাসিক ফি-তে হোস্টিং, সিকিউরিটি আপডেট ও সাপোর্ট অন্তর্ভুক্ত। ছাড় এককালীন ও মাসিক দুই মূল্যেই প্রযোজ্য।", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
-  s.addNotes("সব দাম মূল তালিকার চেয়ে ২০% কম: স্টার্টার ৳৩৬,০০০ + ৳২,৪০০/মাস, গ্রোথ ৳৬৮,০০০ + ৳৪,০০০/মাস, প্রো ৳১,২০,০০০ + ৳৬,৪০০/মাস। গ্রোথ দিয়ে শুরু করুন, কারণ এটাই তারা ডেমোতে দেখেছেন। বাজেট কম হলে স্টার্টার বিকল্প।");
+  txt(s, "মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
+  s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter।");
 
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
   s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Close" });
-  kicker(s, "১১", "আমার পরিচয়", false);
-  s.addText("আপনার স্টোর কে বানাবেন", { placeholder: "title" });
+  kicker(s, "11", "ABOUT ME", false);
+  s.addText("কে বানাবে আপনার স্টোর", { placeholder: "title" });
   // left: identity card
   s.addShape(pres.shapes.RECTANGLE, { x: M, y: 1.95, w: 4.6, h: 4.7, fill: { color: HEX.black }, line: { color: HEX.black }, objectName: "About card" });
   devLogo(s, M + 0.4, 2.3, 0.6, true);
   txt(s, ME.name, { x: M + 0.4, y: 3.12, w: 3.9, h: 0.5, fontSize: 23, bold: true, color: HEX.white });
-  txt(s, "প্রিন্সিপাল সফটওয়্যার ইঞ্জিনিয়ার", { x: M + 0.4, y: 3.62, w: 3.9, h: 0.3, fontFace: LBL, fontSize: 11, bold: true, color: HEX.red });
-  txt(s, "ফুল-স্ট্যাক ইঞ্জিনিয়ার ও সিস্টেম আর্কিটেক্ট। বাংলাদেশ, যুক্তরাজ্য, অস্ট্রেলিয়া ও ইউরোপের ব্যবসার জন্য অনলাইন স্টোর, কাস্টম CRM, বুকিং প্ল্যাটফর্ম ও মোবাইল অ্যাপ তৈরি করি।", { x: M + 0.4, y: 4.0, w: 3.9, h: 1.1, fontSize: 12, color: HEX.mutedDk });
+  txt(s, "PRINCIPAL SOFTWARE ENGINEER", { x: M + 0.4, y: 3.62, w: 3.9, h: 0.3, fontFace: MONO, fontSize: 11, bold: true, color: HEX.red });
+  txt(s, "ফুল-স্ট্যাক ডেভেলপার। দেশের পাশাপাশি UK, অস্ট্রেলিয়া আর ইউরোপের ক্লায়েন্টদের জন্য অনলাইন শপ, CRM, বুকিং সাইট আর মোবাইল অ্যাপ বানাই। এই ডেমো, লোগো আর প্রপোজাল সব নিজের হাতে করা।", { x: M + 0.4, y: 4.0, w: 3.9, h: 1.1, fontSize: 12, color: HEX.mutedDk });
   txt(s, [
     { text: ME.web, options: { hyperlink: { url: "https://" + ME.web }, color: HEX.red, bold: true, breakLine: true } },
     { text: ME.email, options: { hyperlink: { url: "mailto:" + ME.email }, color: HEX.white, bold: true, breakLine: true } },
-    { text: "হোয়াটসঅ্যাপ " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, bold: true, breakLine: true } },
+    { text: "WhatsApp " + ME.phone, options: { hyperlink: { url: ME.wa }, color: HEX.white, bold: true, breakLine: true } },
     { text: ME.addr1 + ", " + ME.addr2, options: { color: HEX.mutedDk } },
   ], { x: M + 0.4, y: 5.15, w: 3.9, h: 1.35, fontSize: 12, valign: "top", paraSpaceAfter: 3 });
   // right: what I do
-  txt(s, "মাবিনের জন্য যা করব", { x: 5.7, y: 1.95, w: 6, h: 0.3, fontFace: LBL, fontSize: 12, bold: true, color: HEX.redD });
+  txt(s, "WHAT I DO FOR MABIN", { x: 5.7, y: 1.95, w: 6, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   [
-    [IC.code, "অনলাইন স্টোর তৈরি", "ক্যাটালগ, কার্ট, চেকআউট, পিসি বিল্ডার ও সার্ভিস বুকিং, ফোনে দ্রুত"],
-    [IC.paint, "ডিজাইন ও ব্র্যান্ডিং", "লোগো, পণ্যের ছবি আর দোকানের সঙ্গে মানানসই পরিচ্ছন্ন লুক"],
-    [IC.plug, "পেমেন্ট ও ডেলিভারি সংযোগ", "বিকাশ, নগদ, কার্ড, কুরিয়ার বুকিং ও SMS অ্যালার্ট"],
-    [IC.headset, "লঞ্চ ও সাপোর্ট", "গুগল লিস্টিং, ফেসবুক শপ, ট্রেনিং এবং লঞ্চের পরেও নিয়মিত সহায়তা"],
+    [IC.code, "অনলাইন স্টোর বানানো", "লিস্ট, কার্ট, চেকআউট, পিসি বিল্ডার, সার্ভিস বুকিং"],
+    [IC.paint, "ডিজাইন আর ব্র্যান্ডিং", "লোগো, প্রোডাক্টের ছবি, দোকানের সাথে মিলিয়ে পরিষ্কার ডিজাইন"],
+    [IC.plug, "পেমেন্ট আর ডেলিভারি সেটআপ", "বিকাশ, নগদ, কার্ড, কুরিয়ার বুকিং, SMS"],
+    [IC.headset, "চালু করা আর পাশে থাকা", "Google লিস্টিং, ফেসবুক শপ, ট্রেনিং, চালুর পরেও সাপোর্ট"],
   ].forEach((r, i) => {
     const y = 2.4 + i * 0.88;
     circleIcon(s, r[0], 5.7, y, 0.62, i === 0 ? HEX.red : HEX.black, r[1]);
@@ -414,40 +413,40 @@ async function icon(Comp, color, size = 256) {
   });
   // proof row
   [
-    ["৪৫+", "সম্পন্ন প্রজেক্ট"],
-    ["ফুল-স্ট্যাক", "Laravel, Next.js, Flutter, AWS"],
-    ["নির্দিষ্ট মূল্য", "কোডের মালিক আপনি"],
+    ["45+", "প্রজেক্ট ডেলিভার করেছি"],
+    ["Full-stack", "Laravel, Next.js, Flutter, AWS"],
+    ["Fixed price", "কোডের মালিক আপনি"],
   ].forEach((st, i) => {
     const x = 5.7 + i * 2.37;
     s.addShape(pres.shapes.RECTANGLE, { x, y: 5.95, w: 2.24, h: 0.7, fill: { color: HEX.paper }, line: { color: HEX.paper }, objectName: "Proof " + (i + 1) });
     txt(s, st[0], { x: x + 0.15, y: 5.99, w: 2.0, h: 0.32, fontSize: 15, bold: true, color: i === 0 ? HEX.red : HEX.black });
     txt(s, st[1], { x: x + 0.15, y: 6.3, w: 2.05, h: 0.28, fontSize: 10, color: HEX.muted });
   });
-  s.addNotes("সংক্ষেপে নিজের পরিচয় দিন: আপনি কে, আজ যা দেখলেন সবই আপনার তৈরি, আর কীভাবে যোগাযোগ করবেন। চাইলে এখানে অভিজ্ঞতার বছর বা আগের প্রজেক্ট যোগ করুন।");
+  s.addNotes("নিজের পরিচয় ছোট করে দিন: কে আপনি, আজ যা দেখলেন সব আপনার বানানো, আর কীভাবে যোগাযোগ করবেন। চাইলে কত বছর কাজ করছেন বা আগের কোনো প্রজেক্টের কথা বলতে পারেন।");
 
   // ---------- 13. Next steps + contact ----------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Close" });
-  kicker(s, "১২", "পরবর্তী ধাপ", true);
-  s.addText("চলুন মাবিনকে অনলাইনে আনি", { placeholder: "title" });
+  kicker(s, "12", "NEXT STEPS", true);
+  s.addText("চলুন, মাবিনকে অনলাইনে নিয়ে আসি", { placeholder: "title" });
   [
-    ["একসঙ্গে ডেমো দেখা", "দোকানে ৩০ মিনিট, আপনার নিজের ফোনে"],
-    ["পণ্যের তালিকা ও দাম শেয়ার করুন", "একটি এক্সেল শিট বা দামের তালিকার ছবিই শুরুর জন্য যথেষ্ট"],
-    ["প্যাকেজ বেছে নিয়ে শুরু", "৪ সপ্তাহের মধ্যে ক্যাশ অন ডেলিভারিসহ স্টোর লাইভ"],
+    ["একসাথে ডেমোটা দেখি", "দোকানে বসে ৩০ মিনিট, আপনার ফোনেই"],
+    ["প্রোডাক্ট আর দামের লিস্ট দিন", "Excel শিট বা দামের লিস্টের ছবি হলেই চলবে"],
+    ["প্যাকেজ ঠিক করে কাজ শুরু", "৪ সপ্তাহের মধ্যে ক্যাশ অন ডেলিভারিসহ স্টোর চালু"],
   ].forEach((st, i) => {
     const y = 2.05 + i * 1.4;
     s.addShape(pres.shapes.RECTANGLE, { x: M, y, w: 0.85, h: 0.85, fill: { color: i === 0 ? HEX.red : HEX.char2 }, line: { color: i === 0 ? HEX.red : HEX.char2 }, objectName: "Step " + (i + 1) + " block" });
-    txt(s, bnD("0" + (i + 1)), { x: M, y, w: 0.85, h: 0.85, fontFace: LBL, fontSize: 24, bold: true, color: HEX.white, align: "center", valign: "middle" });
+    txt(s, "0" + (i + 1), { x: M, y, w: 0.85, h: 0.85, fontFace: MONO, fontSize: 24, bold: true, color: HEX.white, align: "center", valign: "middle" });
     txt(s, st[0], { x: M + 1.15, y: y + 0.02, w: 5.6, h: 0.42, fontSize: 21, bold: true, color: HEX.white });
     txt(s, st[1], { x: M + 1.15, y: y + 0.46, w: 5.6, h: 0.38, fontSize: 15, color: HEX.mutedDk });
   });
   s.addShape(pres.shapes.RECTANGLE, { x: 7.55, y: 1.95, w: 5.18, h: 4.7, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "Contact card" });
-  txt(s, "যোগাযোগ", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: LBL, fontSize: 12, bold: true, color: HEX.redD });
+  txt(s, "CONTACT", { x: 7.95, y: 2.25, w: 3, h: 0.3, fontFace: MONO, fontSize: 12, bold: true, color: HEX.redD });
   devLogo(s, 7.95, 2.7, 0.55, false);
   txt(s, ME.name + " · সফটওয়্যার ইঞ্জিনিয়ার", { x: 7.95, y: 3.4, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: HEX.black });
   contactRows(s, 7.95, 3.85, false, 0.5, 15);
   s.addShape(pres.shapes.RECTANGLE, { x: 7.95, y: 6.1, w: 4.38, h: 0.4, fill: { color: HEX.red }, line: { color: HEX.red }, objectName: "Demo link block closing" });
-  txt(s, [{ text: "লাইভ ডেমো  ", options: { fontFace: LBL, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 8.1, y: 6.1, w: 4.2, h: 0.4, fontSize: 12, color: HEX.white, valign: "middle" });
-  s.addNotes("শেষে চুক্তি নয়, ৩০ মিনিটের ডেমো দেখার সময় চান। ডেমো লিংক আর আপনার যোগাযোগের তথ্য তাদের কাছে রেখে আসুন।");
+  txt(s, [{ text: "LIVE DEMO  ", options: { fontFace: MONO, bold: true } }, { text: DEMO_URL, options: { bold: true, hyperlink: { url: "https://" + DEMO_URL } } }], { x: 8.1, y: 6.1, w: 4.2, h: 0.4, fontSize: 12, color: HEX.white, valign: "middle" });
+  s.addNotes("শেষে সাইন করাতে চাপ দেবেন না, শুধু ৩০ মিনিট সময় চান ডেমোটা একসাথে দেখার জন্য। ডেমো লিংক আর আপনার নম্বর রেখে আসবেন।");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
