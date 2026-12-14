@@ -362,7 +362,7 @@ async function icon(Comp, color, size = 256) {
   [
     ["Starter", 45000, 3000, ["৩০০ প্রোডাক্ট পর্যন্ত লিস্ট", "ক্যাশ অন ডেলিভারি ও পিকআপ", "WhatsApp-এ অর্ডার", "Google প্রোফাইল সেটআপ"], "BEST TO START SMALL"],
     ["Growth", 85000, 5000, ["Starter-এর সব কিছু", "বিকাশ, নগদ, কার্ড পেমেন্ট", "পিসি বিল্ডার, সার্ভিস টিকিট", "ড্যাশবোর্ড আর SMS"], "RECOMMENDED FOR MABIN"],
-    ["Pro", 150000, 8000, ["Growth-এর সব কিছু", "কুরিয়ার আর স্টক সিঙ্ক", "৩ মাস ফেসবুক শপ ও SEO", "পয়েন্ট সিস্টেম আর রিপোর্ট"], "FULL GROWTH PACKAGE"],
+    ["Pro", 150000, 8000, ["Growth-এর সব কিছু", "Android + iOS মোবাইল অ্যাপ", "কুরিয়ার আর স্টক সিঙ্ক", "৩ মাস ফেসবুক শপ ও SEO", "পয়েন্ট সিস্টেম আর রিপোর্ট"], "FULL PACKAGE + MOBILE APP"],
   ].forEach(([name, one, mon, feats, foot], i) => {
     const x = M + i * 4.1, y = 1.95, hl = i === 1;
     const fg = hl ? HEX.black : HEX.white, mt = hl ? HEX.muted : HEX.mutedDk;
@@ -379,7 +379,7 @@ async function icon(Comp, color, size = 256) {
     txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
   txt(s, "মাসিক খরচে হোস্টিং, সিকিউরিটি আপডেট আর সাপোর্ট ধরা আছে। ছাড়টা এককালীন আর মাসিক দুটোতেই।", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
-  s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter।");
+  s.addNotes("সব দাম আগের লিস্ট থেকে ২০% কম: Starter ৳36,000 + ৳2,400/মাস, Growth ৳68,000 + ৳4,000/মাস, Pro ৳1,20,000 + ৳6,400/মাস। Growth দিয়ে শুরু করবেন, কারণ ডেমোতে উনারা এটাই দেখলেন। বাজেট কম হলে Starter। Pro-তে দোকানের নিজের নামে Android আর iOS অ্যাপও থাকছে, পুরনো কাস্টমাররা বারবার কিনবে।");
 
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });

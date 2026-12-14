@@ -361,7 +361,7 @@ async function icon(Comp, color, size = 256) {
   [
     ["Starter", 45000, 3000, ["Online catalogue (up to 300 products)", "Cash on delivery and pickup", "WhatsApp ordering", "Google Business Profile setup"], "BEST TO START SMALL"],
     ["Growth", 85000, 5000, ["Everything in Starter", "bKash, Nagad and card payments", "PC Builder and service tickets", "Admin dashboard and SMS alerts"], "RECOMMENDED FOR MABIN"],
-    ["Pro", 150000, 8000, ["Everything in Growth", "Courier and stock sync", "Facebook shop and SEO for 3 months", "Loyalty points and reports"], "FULL GROWTH PACKAGE"],
+    ["Pro", 150000, 8000, ["Everything in Growth", "Android + iOS mobile app", "Courier and stock sync", "Facebook shop and SEO for 3 months", "Loyalty points and reports"], "FULL PACKAGE + MOBILE APP"],
   ].forEach(([name, one, mon, feats, foot], i) => {
     const x = M + i * 4.1, y = 1.95, hl = i === 1;
     const fg = hl ? HEX.black : HEX.white, mt = hl ? HEX.muted : HEX.mutedDk;
@@ -373,12 +373,12 @@ async function icon(Comp, color, size = 256) {
     txt(s, bdt(off(one)), { x: x + 0.3, y: y + 1.15, w: 3.3, h: 0.6, fontSize: 30, bold: true, color: HEX.red });
     txt(s, [{ text: "one-time + " }, { text: bdt(mon), options: { strike: "sngStrike" } }, { text: " " + bdt(off(mon)) + "/month", options: { bold: true, color: fg } }], { x: x + 0.3, y: y + 1.8, w: 3.3, h: 0.32, fontSize: 12, color: mt });
     s.addShape(pres.shapes.LINE, { x: x + 0.3, y: y + 2.3, w: 3.2, h: 0, line: { color: hl ? HEX.line : HEX.char2, width: 1 }, objectName: "Divider" });
-    txt(s, feats.map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < feats.length - 1 } })), { x: x + 0.3, y: y + 2.45, w: 3.3, h: 1.45, fontSize: 14, color: fg, paraSpaceAfter: 5 });
+    txt(s, feats.map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < feats.length - 1 } })), { x: x + 0.3, y: y + 2.45, w: 3.3, h: 1.45, fontSize: 13, color: fg, paraSpaceAfter: 3 });
     s.addShape(pres.shapes.RECTANGLE, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fill: { color: hl ? HEX.black : HEX.char2 }, line: { color: hl ? HEX.black : HEX.char2 }, objectName: "Package label" });
     txt(s, foot, { x: x + 0.3, y: y + 3.95, w: 3.2, h: 0.32, fontFace: MONO, fontSize: 10, bold: true, color: HEX.white, align: "center", valign: "middle" });
   });
   txt(s, "Monthly fee covers hosting, security updates and support. Discount applies to both the one-time and the monthly price.", { x: M, y: 6.52, w: W - 2 * M - 0.8, h: 0.3, fontSize: 11, color: HEX.mutedDk });
-  s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight.");
+  s.addNotes("All prices are 20% below the original list: Starter BDT 36,000 + 2,400/month, Growth BDT 68,000 + 4,000/month, Pro BDT 1,20,000 + 6,400/month. Lead with Growth: it matches the demo they just saw. Starter is the fallback if budget is tight. Pro adds a branded Android and iOS app for repeat customers.");
 
   // ---------- 12. About me ----------
   pres.addSection({ title: "Close" });
